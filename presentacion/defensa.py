@@ -227,8 +227,52 @@ def tira_nor(s, ensayo, iti):
     texto(s, x0 + w, y0 + h / 2 - 0.3, 1.08, 0.35, "ITI " + iti, 14, alin=PP_ALIGN.CENTER, mayus=False)
 
 
+def ene(s, t, x=8.35, y=0.98):
+    """el n de la diapositiva, a la vista (junto a la leyenda de colores y no en el pie)"""
+    texto(s, x, y, 4.28, 0.3, [(t, {"negrita": True})], 15, mayus=False)
+
+
+def eje_fichas(s, columnas, rotulo_eje, fichas, bandas=(), veredicto="", yv=5.5):
+    """conclusiones de una prueba: las columnas se ordenan sobre un eje (tiempo, demanda cognitiva, etapas) y en cada una van
+    las fichas de los grupos: (signo, nombre, color, detalle). El recuadro lleva el color del grupo si hay cambio y gris si no lo hay.
+    `bandas`: fichas que ocupan todo el ancho. `veredicto`: la frase para llevarse, en negrita, al pie."""
+    paso = 11.93 / len(columnas)
+    w = min(paso - 0.35, 4.9)
+    for j, (a, b) in enumerate(columnas):
+        x = 0.7 + j * paso
+        texto(s, x, 1.3, paso - 0.25, 0.72, a, 21, fuente=SERIF, ancla=MSO_ANCHOR.BOTTOM, interlinea=1.0)
+        texto(s, x, 2.05, paso - 0.25, 0.3, b, 15, color=GRIS)
+    ye = 2.45
+    linea(s, 0.7, ye, 12.63, ye, grosor=1.5, flecha=True)
+    texto(s, 8.6, ye + 0.05, 4.03, 0.25, rotulo_eje, 13, color=GRIS, alin=PP_ALIGN.RIGHT, mayus=False)
+
+    def ficha(x, y, ancho_f, alto, signo, nombre, color, det, centrada=False):
+        cambio = signo != "="
+        caja(s, x, y, ancho_f, alto, borde=color if cambio else CLARO, grosor=1.75 if cambio else 1.25)
+        if centrada:
+            texto(s, x, y, ancho_f, alto, [(signo + "   ", {"negrita": True, "color": color if cambio else GRIS, "tam": 22}),
+                                           (nombre, {"negrita": True, "color": color}), (det, {})], 18, alin=PP_ALIGN.CENTER,
+                  ancla=MSO_ANCHOR.MIDDLE, mayus=False)
+            return
+        texto(s, x + 0.1, y, 0.5, alto, [(signo, {"negrita": True})], 28, color=color if cambio else GRIS, alin=PP_ALIGN.CENTER,
+              ancla=MSO_ANCHOR.MIDDLE, mayus=False)
+        texto(s, x + 0.68, y, ancho_f - 0.78, alto, [(nombre + "\n", {"negrita": True, "color": color, "tam": 18}), (det, {"tam": 14, "color": GRIS})],
+              18, ancla=MSO_ANCHOR.MIDDLE, interlinea=1.0, mayus=False)
+
+    y0 = ye + 0.4
+    for j, lista in enumerate(fichas):
+        for i, f in enumerate(lista):
+            ficha(0.7 + j * paso, y0 + i * 0.86, w, 0.74, *f)
+    yb = y0 + max(len(lista) for lista in fichas) * 0.86 + 0.05
+    for k, f in enumerate(bandas):
+        ficha(0.7, yb + k * 0.68, 11.93, 0.56, *f, centrada=True)
+    if veredicto:
+        linea(s, 0.7, yv, 3.2, yv)
+        texto(s, 0.7, yv + 0.12, 11.93, 1.1, [("→  ", {}), (veredicto, {"negrita": True})], 22, interlinea=1.1)
+
+
 def resultado(titulo, idea, seccion, fig, items, pie_t="", foco=None, ley=GRUPOS3, notas_orador="", caja_fig=(0.7, 2.05, 7.2, 4.15), icono="",
-              tam_titulo=36, ancho=11.9):
+              tam_titulo=36, ancho=11.9, n=None):
     if not notas_orador:  # si no hay notas propias, el guion es lo mismo que se ve: la idea y cada apunte
         notas_orador = " ".join([idea] + ["%s: %s" % (e, inicial(c)) for e, _, c in items])
     s = base(titulo, idea, seccion, notas_orador, icono=ICONOS.get(seccion) if icono == "" else icono, tam_titulo=tam_titulo, ancho=ancho)
@@ -238,6 +282,9 @@ def resultado(titulo, idea, seccion, fig, items, pie_t="", foco=None, ley=GRUPOS
         leyenda(s, 8.2, y, ley)
         linea(s, 8.2, y + 0.48, 12.63, y + 0.48, color=CLARO)
         y += 0.68
+    if n:
+        ene(s, n, 8.2, y - 0.04)
+        y += 0.44
     if items:
         apuntes(s, items, y=y)
     if pie_t:
@@ -349,7 +396,7 @@ for i, (a, b, c) in enumerate((("Origen", [("Disacárido de origen vegetal", {})
 pie(s, "Fuentes: Farhat et al., Nutrients, 2021; Chatsudthipong y Chatsudthipong, 2009; Anton et al., 2010; Prata et al., 2017.")
 
 s = base("Antecedentes: efectos neurobiológicos a largo plazo de la sacarosa",
-         "La exposición a sacarosa durante la etapa juvenil puede inducir alteraciones neuroconductuales que persisten en la adultez.", "Problema",
+         "En ratas, la exposición a sacarosa durante la etapa juvenil puede inducir alteraciones neuroconductuales que persisten en la adultez.", "Problema",
          "Esto ya está descripto, en parte por este mismo laboratorio. Por eso la sacarosa se usó como tratamiento de referencia: se sabe qué "
          "esperar de ella, y contra eso se compara la stevia.", tam_titulo=27)
 renglones(s, (("Aumento de la conducta de tipo ansioso, del miedo condicionado y de la frustración", "Kruse et al., 2019"),
@@ -375,18 +422,20 @@ renglones(s, (("¿La exposición a stevia induce alteraciones neurobiológicas q
 s = base("Hipótesis y objetivos", "", "Problema",
          "Primero la hipótesis; después el objetivo general y los específicos. El último objetivo es el aporte de bioingeniería.")
 texto(s, 0.7, 1.45, 11.9, 1.1, [("Hipótesis de trabajo\n", {"tam": 17, "color": GRIS}),
-                                ("La exposición a stevia induce efectos neurobiológicos a largo plazo que difieren de los producidos por la sacarosa y "
-                                 "dependen de la etapa del desarrollo en la que ocurre la exposición.", {"fuente": SERIF})], 20, interlinea=1.1)
-texto(s, 0.7, 2.75, 11.9, 0.9, [("Objetivo general\n", {"tam": 17, "color": GRIS}),
+                                ("El consumo de ", {"fuente": SERIF}), ("Stevia rebaudiana", {"fuente": SERIF, "cursiva": True}),
+                                (" durante etapas tempranas del desarrollo no reproducirá los efectos adversos de la sacarosa sobre la conducta y "
+                                 "la neurogénesis hipocampal, pudiendo ejercer efectos neutros o incluso beneficiosos debido a las propiedades "
+                                 "hipoglucemiantes y antiinflamatorias de los glucósidos de esteviol.", {"fuente": SERIF})], 20, interlinea=1.1)
+texto(s, 0.7, 3.3, 11.9, 0.9, [("Objetivo general\n", {"tam": 17, "color": GRIS}),
                                 ("Evaluar los efectos neurobiológicos a largo plazo de la exposición a stevia durante la etapa juvenil y la adultez, y "
                                  "compararlos con los inducidos por la sacarosa.", {"fuente": SERIF})], 20, interlinea=1.1)
-texto(s, 0.7, 3.95, 11.9, 0.35, "Objetivos específicos", 17, color=GRIS)
-linea(s, 0.7, 4.32, 12.63, 4.32, color=CLARO)
+texto(s, 0.7, 4.38, 11.9, 0.35, "Objetivos específicos", 17, color=GRIS)
+linea(s, 0.7, 4.75, 12.63, 4.75, color=CLARO)
 for k, t in enumerate(("Caracterizar el consumo y la preferencia por las soluciones endulzadas.", "Evaluar la conducta de tipo ansioso.",
                        "Estudiar la memoria de reconocimiento.", "Evaluar la capacidad de separación de patrones espaciales.",
                        "Analizar marcadores celulares asociados con la neurogénesis hipocampal.",
                        "Identificar perfiles conductuales mediante herramientas de análisis multivariado y aprendizaje automático.")):
-    texto(s, 0.7 + (k // 3) * 6.05, 4.45 + (k % 3) * 0.72, 5.8, 0.7, t, 17, interlinea=1.05)
+    texto(s, 0.7 + (k // 3) * 6.05, 4.85 + (k % 3) * 0.64, 5.8, 0.7, t, 17, interlinea=1.05)
 
 # ================================================================ 2. diseño
 s = base("Diseño experimental", "Dos edades de exposición y tres bebidas. Las pruebas se realizan 25 días después del último consumo.", "Diseño",
@@ -422,10 +471,12 @@ linea(s, 8.85, 3.05 + 1.5 * ALTO, 8.85, 4.75 + 1.5 * ALTO, color=GRIS)
 linea(s, 8.85, 4.14, 9.45, 4.14, color=GRIS, flecha=True)
 texto(s, 9.65, 2.36, 3.0, 0.3, "Al final, las mediciones", 17)
 linea(s, 9.65, 2.78, 12.63, 2.78, color=CLARO)
-for i, (a, b, cur) in enumerate((("Open field", "conducta tipo ansiosa", True), ("NOR", "memoria de reconocimiento", False),
-                                 ("SLR", "separación de patrones", False), ("Inmunocitoquímica", "PCNA y DCX en el giro dentado", False))):
-    texto(s, 9.65, 2.88 + i * 0.66, 3.0, 0.6, [(a + "\n", {"tam": 19, "cursiva": cur, "fuente": SERIF}), (b, {"tam": 13, "color": GRIS})], 19,
-          interlinea=1.05)
+for i, (a, b, cur, n) in enumerate((("Open field", "conducta tipo ansiosa", True, "n = 7–17 por grupo"),
+                                    ("NOR", "memoria de reconocimiento", False, "n = 9–10 por grupo"),
+                                    ("SLR", "separación de patrones", False, "n = 9–10 por grupo y tarea"),
+                                    ("Inmunocitoquímica", "PCNA o Ki67 y DCX en el giro dentado", False, "n = 5–7 por grupo"))):
+    texto(s, 9.65, 2.86 + i * 0.88, 3.0, 0.86, [(a + "\n", {"tam": 19, "cursiva": cur, "fuente": SERIF}), (b + "\n", {"tam": 13, "color": GRIS}),
+                                               (n, {"tam": 15, "negrita": True})], 19, interlinea=1.05, mayus=False)
 pie(s, "Ratas macho Sprague-Dawley, tres por caja. Protocolo aprobado por el CICUAL del IByME-CONICET (19/2025).")
 
 s = base("Las bebidas", "Sacarosa al 10% (p/v) y un extracto acuoso de hojas de stevia, preparado en el laboratorio, al 4% (v/v).", "Diseño",
@@ -476,13 +527,14 @@ figura(s, "consumo_curso", 0.7, 1.85, 11.9, 3.3)
 for i, it in enumerate((("Sacarosa", ROJO, "muy por encima del agua del control, en las dos edades y todos los días."),
                         ("Stevia", VERDE, "por encima del control solo al principio: PD27 en juveniles y PD89 en adultos."))):
     apuntes(s, (it,), x=0.7 + i * 6.05, y=5.2, w=5.7)
-pie(s, "ANOVA MR de dos vías, interacción tratamiento × tiempo: juvenil F(44, 288) = 5,341; adulto F(44, 330) = 2,339; p < 0,0001. Media ± SEM; n = 7 cajas.")
+pie(s, "ANOVA MR de dos vías, interacción tratamiento × tiempo: juvenil F(44, 288) = 5,341; adulto F(44, 330) = 2,339; p < 0,0001. Media ± SEM.")
+ene(s, "n = 7 cajas por grupo", 10.2, 0.62)
 resultado("Dosis según la edad", "Los juveniles consumieron entre 2,4 y 2,8 veces más solución por unidad de peso corporal.", "Consumo", "consumo_promedio",
           (("Sacarosa", ROJO, "2,4 veces más en juveniles. En una persona equivale a 12 veces (juvenil) y 5 veces (adulto) el máximo de azúcares libres que recomienda la OMS."),
            ("Stevia", VERDE, "2,8 veces más en juveniles. En una persona equivale a 0,8 veces (juvenil) y 0,3 veces (adulto) la ingesta diaria admisible (IDA).")),
-          "Promedio del período de tratamiento. ANOVA de dos vías, interacción edad × tratamiento: F(1, 64) = 63,19; p < 0,0001; n = 7 cajas. "
+          "Promedio del período de tratamiento. ANOVA de dos vías, interacción edad × tratamiento: F(1, 64) = 63,19; p < 0,0001. "
           "Dosis humana equivalente: dosis en rata × 6/37 (FDA, 2005). IDA de glucósidos de esteviol: 4 mg/kg por día (EFSA, 2010); OMS: azúcares libres < 10% de la energía (2015), adulto de 70 kg.",
-          ley=None,
+          ley=None, n="n = 7 cajas por grupo",
           notas_orador="Barras con la media ± SEM, juveniles y adultos, un color por bebida. Lo que hay que destacar: por gramo de peso, los juveniles "
           "consumieron entre 2,4 y 2,8 veces más. Para llevarlo a una persona se usa la conversión por superficie corporal de la FDA (dosis en rata "
           "por 6/37). Sacarosa: 54 g/kg por día en juveniles y 23 en adultos, que en una persona equivalen a unas 12 y 5 veces el máximo de azúcares "
@@ -491,15 +543,15 @@ resultado("Preferencia", "En porcentaje, la preferencia fue la misma en las dos 
           (("Sacarosa", ROJO, "0,96 en juveniles y 0,95 en adultos."),
            ("Stevia", VERDE, "0,75 en juveniles y 0,79 en adultos."),
            ("Edad", None, "sin efecto (p = 0,57).")),
-          "Índice de preferencia: solución endulzada dividida por el líquido total. ANOVA de dos vías, diferencias por tratamiento: F(1, 24) = 37,80; p < 0,0001; n = 7 cajas.",
-          ley=((ROJO, "Sacarosa"), (VERDE, "Stevia")), caja_fig=(1.0, 2.05, 6.4, 4.15))
+          "Índice de preferencia: solución endulzada dividida por el líquido total. ANOVA de dos vías, diferencias por tratamiento: F(1, 24) = 37,80; p < 0,0001.",
+          ley=((ROJO, "Sacarosa"), (VERDE, "Stevia")), caja_fig=(1.0, 2.05, 6.4, 4.15), n="n = 7 cajas por grupo")
 
 resultado("Después del tratamiento", "Al retirar los endulzantes, solo los juveniles presentan alteraciones en el consumo de agua.", "Consumo", "agua",
           (("Stevia juvenil", VERDE, "Días 1 a 9: 25% menos agua que su control (p = 0,003). Días 11 a 25: 25% más (p = 0,00024)."),
            ("Sacarosa juvenil", ROJO, "vuelve de a poco a los valores del control."),
            ("Adultos", None, "sin diferencias en todo el período.")),
-          "Consumo de agua como porcentaje del control de la misma edad (línea azul = 100%). ANOVA MR, interacción edad × tratamiento × tiempo: F(9,46; 170,30) = 7,52; p < 0,0001; n = 7 cajas.",
-          ley=None, notas_orador="La línea azul es el control, 100%. Líneas punteadas: juveniles. Líneas llenas: adultos. Primera señal de que la "
+          "Consumo de agua como porcentaje del control de la misma edad (línea azul = 100%). ANOVA MR, interacción edad × tratamiento × tiempo: F(9,46; 170,30) = 7,52; p < 0,0001.",
+          ley=None, n="n = 7 cajas por grupo", notas_orador="La línea azul es el control, 100%. Líneas punteadas: juveniles. Líneas llenas: adultos. Primera señal de que la "
           "exposición juvenil deja algo que la adulta no.")
 
 # ============================================================ 4. open field
@@ -511,11 +563,15 @@ figura(s, "of_zonas", 0.7, 2.2, 5.8, 4.4)
 apuntes(s, (("La prueba", None, "arena de 75 × 75 cm; 5 minutos por animal."),
             ("Tres zonas", None, "1 central, 2 intermedia y 3 periférica."),
             ("Qué se midió", None, "número de entradas, tiempo y distancia recorrida en cada zona.")), x=7.0, y=2.25, w=5.6)
+linea(s, 7.0, 4.95, 9.5, 4.95)
+texto(s, 7.0, 5.07, 5.63, 1.3, [("Cómo se lee\n", {"tam": 15, "color": GRIS}),
+                                ("Más centro  →  ", {"negrita": True}), ("menor conducta de tipo ansioso\n", {}),
+                                ("Más periferia  →  ", {"negrita": True}), ("mayor conducta de tipo ansioso", {})], 18, interlinea=1.15, tras=2)
 
 s = base("ANY-maze tracking software (Stoelting Co., USA)", "", "Open field",
          "Esto vale para las tres pruebas. Del mismo video salen dos tipos de medidas. Análisis automatizado: el software realiza un seguimiento "
-         "de la posición del animal a lo largo de la prueba, permitiendo cuantificar la distancia recorrida, el número de entradas y la distancia "
-         "recorrida en cada zona. Análisis manual a ciegas: un experimentador, sin conocimiento del grupo experimental, registra mediante el "
+         "de la posición del animal a lo largo de la prueba, permitiendo cuantificar la distancia recorrida, el número de entradas, la distancia "
+         "recorrida y el tiempo en cada zona. Análisis manual a ciegas: un experimentador, sin conocimiento del grupo experimental, registra mediante el "
          "análisis de los videos el tiempo de exploración de cada objeto (distancia entre el hocico y el objeto de 2 cm o menos) y la conducta "
          "de exploración vertical (rearing), manteniendo apretada una tecla mientras ocurre. Justificación: la proximidad del animal al objeto, "
          "o pararse sobre él, no se considera conducta exploratoria.", tam_titulo=32)
@@ -533,8 +589,8 @@ figura(s, "anymaze_of_seguimiento", 2.6, 1.9, 1.9, 1.9)
 linea(s, 4.6, Y1, 4.95, Y1, color=GRIS, grosor=1.25, flecha=True)
 figura(s, "anymaze_of_recorrido", 5.05, 1.9, 1.9, 1.9)
 linea(s, 7.05, Y1, 7.4, Y1, color=GRIS, grosor=1.25, flecha=True)
-texto(s, 7.55, 2.0, 5.1, 1.8, "Distancia recorrida\nEntradas a cada zona\nDistancia en cada zona", 22, fuente=SERIF,
-      ancla=MSO_ANCHOR.MIDDLE, interlinea=1.2)
+texto(s, 7.55, 2.0, 5.1, 1.8, "Distancia recorrida\nEntradas a cada zona\nDistancia en cada zona\nTiempo en cada zona", 21, fuente=SERIF,
+      ancla=MSO_ANCHOR.MIDDLE, interlinea=1.12)
 # camino 2: manual
 linea(s, 2.6, 4.12, 12.63, 4.12, color=CLARO)
 texto(s, 2.6, 4.25, 10.0, 0.4, [("Análisis manual a ciegas", {"negrita": True}),
@@ -549,25 +605,43 @@ texto(s, 0.7, 6.38, 11.9, 0.4, [("Por qué a mano: ", {"negrita": True}),
                                ("la proximidad del animal al objeto, o pararse sobre él, no se considera conducta exploratoria.", {})], 17)
 texto(s, 0.7, 6.78, 11.9, 0.3, "Imágenes: ANY-maze, Stoelting Co. Reproducidas con autorización.", 12, color=GRIS)
 
-s = base(OF + [(": resultados", {})], "", "Open field",
-         "Primera columna: distancia total, igual en los seis grupos (tratamiento p = 0,41; edad p = 0,58), así que lo que sigue no es locomoción; "
-         "debajo, las zonas visitadas. Segunda columna, zonas 1+2: entradas y distancia. La stevia sube en las dos edades (control vs. stevia "
-         "p < 0,0001 en entradas); la sacarosa baja solo en juveniles. Tercera columna: la zona 1 sola, con el mismo sentido pero más débil.")
-leyenda(s, 8.35, 0.62)
-PANELES = (("of_dist_total", "Distancia total"), ("of_entradas12", "Entradas a las zonas 1+2"), ("of_dist12", "Distancia en las zonas 1+2"),
-           ("of_zonas_visitadas", "Zonas visitadas"), ("of_entradas1", "Entradas a la zona 1"), ("of_dist1", "Distancia en la zona 1"))
-LUGAR = {0: (0, 0), 1: (1, 0), 4: (2, 0), 3: (0, 1), 2: (1, 1), 5: (2, 1)}  # (columna, fila): A B E arriba; D C F abajo
-for k, (f, t) in enumerate(PANELES):
-    c, r = LUGAR[k]
-    x, y = 0.7 + c * 4.0, 1.3 + r * 2.6
-    texto(s, x, y, 3.9, 0.3, [(chr(65 + k) + "  ", {"negrita": True}), (t, {})], 15)
-    figura(s, f, x, y + 0.3, 3.9, 2.25)
-pie(s, "ANOVA de dos vías; Tukey: * p < 0,05; ** p < 0,01; *** p < 0,001; **** p < 0,0001. Media ± SEM; n = 7–17.")
+# los seis gráficos van en dos diapositivas de tres, con el resultado de cada uno escrito debajo (ayuda de memoria)
+ST, SA = {"negrita": True, "color": VERDE}, {"negrita": True, "color": ROJO}
+PANELES = ((("of_dist_total", "Distancia total", [("Igual en los seis grupos\n", {"negrita": True}), ("tratamiento: p = 0,41; edad: p = 0,58", {})]),
+            ("of_entradas12", "Entradas a las zonas 1+2", [("Stevia ↑ ", ST), ("en las dos edades (p < 0,0001)\n", {}),
+                                                         ("Sacarosa juvenil ↓ ", SA), ("(p < 0,01)", {})]),
+            ("of_dist12", "Distancia en las zonas 1+2", [("Stevia ↑ ", ST), ("en las dos edades (p < 0,01)\n", {}),
+                                                         ("Sacarosa juvenil ↓ ", SA), ("(p < 0,001)", {})])),
+           (("of_zonas_visitadas", "Zonas visitadas", [("Stevia ↑ ", ST), ("en las dos edades (p < 0,0001)\n", {}),
+                                                      ("Sacarosa juvenil ↓ ", SA), ("(p < 0,05)", {})]),
+            ("of_entradas1", "Entradas a la zona 1", [("Stevia ↑ ", ST), ("solo en adultos (p < 0,01)\n", {}),
+                                                      ("Juveniles: ", {"negrita": True}), ("sin diferencias", {})]),
+            ("of_dist1", "Distancia en la zona 1", [("Sin diferencias significativas\n", {"negrita": True}),
+                                                    ("mismo sentido (tratamiento: p = 0,067)", {})])))
+for d, (titulo, idea, notas) in enumerate((
+        (": locomoción y zonas 1+2", "La locomoción no cambia. La stevia explora más las zonas centrales; la sacarosa juvenil, menos.",
+         "Panel A: distancia total, igual en los seis grupos (tratamiento p = 0,41; edad p = 0,58), así que lo que sigue no es locomoción. "
+         "Paneles B y C, zonas 1+2: entradas y distancia. La stevia sube en las dos edades (control vs. stevia p < 0,0001 en entradas); "
+         "la sacarosa baja solo en juveniles."),
+        (": zonas visitadas y zona 1", "La stevia recorre más zonas de la arena. En la zona 1 sola, el efecto va en el mismo sentido, pero es más débil.",
+         "Panel D: zonas visitadas; la stevia visita más zonas en las dos edades y la sacarosa juvenil, menos. Paneles E y F: la zona 1 sola, "
+         "con el mismo sentido pero más débil: en las entradas la diferencia es significativa solo en adultos; en la distancia no llega a serlo."))):
+    s = base(OF + [(titulo, {})], idea, "Open field", notas, ancho=7.45, tam_titulo=28, tam_idea=19)
+    leyenda(s, 8.35, 0.62)
+    ene(s, "n = 7–17 por grupo")
+    texto(s, 8.35, 1.36, 4.28, 0.3, "Más centro = menor conducta de tipo ansioso", 14, color=GRIS)
+    for k, (f, t, res) in enumerate(PANELES[d]):
+        x = 0.7 + k * 4.0
+        texto(s, x, 2.15, 3.9, 0.3, [(chr(65 + 3 * d + k) + "  ", {"negrita": True}), (t, {})], 16)
+        figura(s, f, x, 2.5, 3.9, 2.85)
+        texto(s, x, 5.45, 3.9, 0.75, res, 15, interlinea=1.12, mayus=False)
+    pie(s, "ANOVA de dos vías; Tukey: * p < 0,05; ** p < 0,01; *** p < 0,001; **** p < 0,0001. Media ± SEM.")
 
 s = base(OF + [(": ", {}), ("rearing", {"cursiva": True})], "Exploración vertical: la rata se para sobre las patas traseras para explorar el entorno.", "Open field",
          "El rearing es una conducta exploratoria: el animal se para en dos patas para explorar el ambiente. Menos rearing indica menor exploración "
          "vertical. En juveniles lo redujeron los dos endulzantes; en adultos, solo la stevia.")
 leyenda(s, 8.35, 0.62)
+ene(s, "n = 7–17 por grupo")
 for k, (f, t) in enumerate((("of_rearing_n", "número de eventos"), ("of_rearing_t", "tiempo"))):
     x = 0.7 + k * 3.85
     texto(s, x, 2.15, 3.7, 0.35, [(chr(65 + k) + "  ", {"negrita": True}), ("Rearing", {"cursiva": True}), (": " + t, {})], 17)
@@ -577,7 +651,7 @@ apuntes(s, (("Qué indica", None, "es una conducta exploratoria: menos rearing, 
             ("Juveniles", None, "lo redujeron los dos endulzantes (p < 0,0001)."),
             ("Adultos", VERDE, "solo la stevia (tiempo: p < 0,05).")), x=8.55, y=3.45, w=4.08, tam=15, sep=6)
 pie(s, "ANOVA de dos vías. Número: interacción edad × tratamiento F(2, 73) = 6,67; p = 0,0022. Tiempo: diferencias por tratamiento "
-       "F(2, 72) = 8,81; p = 0,0004. Media ± SEM; n = 7–17.")
+       "F(2, 72) = 8,81; p = 0,0004. Media ± SEM.")
 
 s = base(OF + [(": conclusiones", {})], "", "Open field",
          "Cierre del open field: la stevia, perfil de tipo ansiolítico en las dos edades; la sacarosa juvenil, ansiogénico. Transición: cambió la "
@@ -601,47 +675,51 @@ apuntes(s, (("Fundamento", None, "la prueba se basa en la tendencia espontánea 
              "La ausencia de esta preferencia sugiere una alteración de la memoria de reconocimiento."),
             ("Habituación", None, "3 días, 5 min por día, sin objetos."),
             ("Fase de muestreo (T1)", None, "dos objetos idénticos, 5 min."),
-            ("Ensayos de elección (T2, T3 y T4)", None, "un objeto familiar y uno novedoso, 5 min; 2 h, 24 h y 7 días después de T1.")),
+            ("Ensayos de elección (T2, T3 y T4)", None, "un objeto familiar y uno novedoso, 5 min; 2 h, 24 h y 7 días después de T1. "
+             "Cada animal hizo los cuatro ensayos, con un objeto novedoso distinto cada vez.")),
         x=7.35, y=1.95, w=5.28, tam=15, sep=7)
 texto(s, 0.7, 5.8, 2.75, 0.6, "Tasa de exploración  =", 19, fuente=SERIF, ancla=MSO_ANCHOR.MIDDLE)
-texto(s, 3.3, 5.55, 4.0, 0.4, "tiempo en el objeto nuevo", 15, fuente=SERIF, alin=PP_ALIGN.CENTER, ancla=MSO_ANCHOR.BOTTOM)
-linea(s, 3.3, 6.08, 7.3, 6.08, grosor=1)
-texto(s, 3.2, 6.14, 4.2, 0.4, "tiempo en el nuevo + tiempo en el familiar", 15, fuente=SERIF, alin=PP_ALIGN.CENTER)
+texto(s, 3.4, 5.55, 3.7, 0.4, "tiempo en el objeto nuevo", 14, fuente=SERIF, alin=PP_ALIGN.CENTER, ancla=MSO_ANCHOR.BOTTOM)
+linea(s, 3.42, 6.08, 7.08, 6.08, grosor=1)
+texto(s, 3.4, 6.14, 3.7, 0.4, "tiempo en el nuevo + tiempo en el familiar", 14, fuente=SERIF, alin=PP_ALIGN.CENTER)
 
 resultado("NOR: fase de muestreo", "En T1, el tratamiento no cambió cuánto exploraron los objetos.", "NOR", "nor_t1",
           (("Tratamiento", None, "sin efecto (p = 0,96)."), ("Edad", None, "los juveniles exploraron más que los adultos (p < 0,0001).")),
-          "Barras llenas: objeto izquierdo; rayadas: objeto derecho. ANOVA de tres vías (edad × tratamiento × posición); n = 9–10.",
-          icono="nor_foto_t1",
+          "Barras llenas: objeto izquierdo; rayadas: objeto derecho. ANOVA de tres vías (edad × tratamiento × posición).",
+          icono="nor_foto_t1", n="n = 9–10 por grupo",
           notas_orador="En T1 el animal explora dos objetos idénticos, así que no se espera preferencia por ninguno: es la fase en la que adquiere "
           "la memoria de los objetos. Sirve además de control: todos los grupos exploraron lo mismo (tratamiento p = 0,96) y sin preferencia por un "
           "lado, de modo que una diferencia en los ensayos de elección refleja la memoria y no cuánto exploró. Los juveniles exploraron más que los adultos.")
 for t, iti, titulo, tf, items, pie_t, notas in (
         ("T2", "2 h", "NOR ITI 2 h: memoria a corto plazo", "nor_t2_edad",
          (("Sacarosa juvenil", ROJO, "tasa menor que la de su control (p = 0,0017)."), ("Stevia adulta", VERDE, "tasa menor que la de su control (p = 0,0003).")),
-         "Memoria a corto plazo. ANOVA de dos vías, interacción edad × tratamiento: F(2, 49) = 10,13; p = 0,0002 (n = 9–10).",
+         "Memoria a corto plazo. ANOVA de dos vías, interacción edad × tratamiento: F(2, 49) = 10,13; p = 0,0002.",
          "Dos horas después de T1. Los juveniles expuestos a sacarosa y los adultos expuestos a stevia tuvieron una tasa menor que la de su control, "
          "lo que indica una alteración de la memoria de reconocimiento a corto plazo."),
         ("T3", "24 h", "NOR ITI 24 h: memoria a largo plazo", "nor_t3_edad",
          (("Sacarosa juvenil", ROJO, "tasa menor que la de su control (p = 0,0008)."), ("Stevia juvenil", VERDE, "tasa menor que la de su control (p = 0,0005).")),
-         "Memoria a largo plazo. ANOVA de dos vías, interacción edad × tratamiento: F(2, 49) = 11,67; p < 0,0001 (n = 9–10).",
+         "Memoria a largo plazo. ANOVA de dos vías, interacción edad × tratamiento: F(2, 49) = 11,67; p < 0,0001.",
          "Veinticuatro horas después de T1. El consumo juvenil de sacarosa y también el de stevia afectaron la memoria de reconocimiento a largo plazo. "
          "En los adultos no hubo diferencias."),
         ("T4", "7 días", "NOR ITI 7 días: memoria consolidada", "nor_t4_edad",
          (("Sacarosa juvenil", ROJO, "tasa menor que la de su control (p = 0,0009)."),),
-         "Memoria consolidada. ANOVA de dos vías, interacción edad × tratamiento: F(2, 49) = 7,82; p = 0,0011 (n = 9–10).",
+         "Memoria consolidada. ANOVA de dos vías, interacción edad × tratamiento: F(2, 49) = 7,82; p = 0,0011.",
          "Siete días después de T1. Solo el consumo juvenil de sacarosa afectó la memoria consolidada; la stevia no difirió de su control en ninguna edad.")):
-    s = resultado(titulo, "", "NOR", tf, items, pie_t, icono=None, tam_titulo=30, ancho=7.6, notas_orador=notas)
+    s = resultado(titulo, "", "NOR", tf, items, pie_t, icono=None, tam_titulo=30, ancho=7.6, notas_orador=notas, n="n = 9–10 por grupo")
     tira_nor(s, t, iti)
 s = base("NOR: conclusiones", "", "NOR",
-         "Este es el resultado que impide decir que la stevia es inocua. Transición: el NOR mide memoria de objetos; la SLR pregunta algo más fino, separar dos lugares parecidos.")
-tabla(s, ("2 h\ncorto plazo", "24 h\nlargo plazo", "7 días\nconsolidada"),
-      (("Sacarosa juvenil", ROJO, ("↓", "↓", "↓")), ("Sacarosa adulta", ROJO, ("=", "=", "=")),
-       ("Stevia juvenil", VERDE, ("=", "↓", "=")), ("Stevia adulta", VERDE, ("↓", "=", "="))), y=1.2, ancho=2.0, alto=0.5, tam=24)
-texto(s, 9.4, 2.45, 3.3, 1.2, "↓  Menor que el control de su edad\n=  Sin diferencias", 15, color=GRIS, interlinea=1.3)
-texto(s, 0.7, 4.55, 11.9, 2.0, "Los efectos sobre la memoria de reconocimiento dependieron de la edad de exposición. Los animales expuestos a sacarosa durante "
-      "la etapa juvenil presentaron déficits persistentes en la memoria de reconocimiento en todos los intervalos de retención evaluados. En contraste, "
-      "la exposición a stevia durante la adultez afectó la memoria a corto plazo, mientras que la exposición durante la etapa juvenil afectó la memoria "
-      "a largo plazo.", 20, interlinea=1.12)
+         "Leer de izquierda a derecha, siguiendo el tiempo. Los efectos sobre la memoria de reconocimiento dependieron de la edad de exposición. "
+         "Los animales expuestos a sacarosa durante la etapa juvenil presentaron déficits persistentes en la memoria de reconocimiento en todos los "
+         "intervalos de retención evaluados. En contraste, la exposición a stevia durante la adultez afectó la memoria a corto plazo, mientras que la "
+         "exposición durante la etapa juvenil afectó la memoria a largo plazo. Este es el resultado que impide decir que la stevia es inocua. "
+         "Transición: el NOR mide memoria de objetos; la SLR pregunta algo más fino, separar dos lugares parecidos.")
+eje_fichas(s, (("2 h", "memoria a corto plazo"), ("24 h", "memoria a largo plazo"), ("7 días", "memoria consolidada")), "tiempo desde la fase de muestreo (T1)",
+           ((("↓", "Sacarosa juvenil", ROJO, "p = 0,0017"), ("↓", "Stevia adulta", VERDE, "p = 0,0003")),
+            (("↓", "Sacarosa juvenil", ROJO, "p = 0,0008"), ("↓", "Stevia juvenil", VERDE, "p = 0,0005")),
+            (("↓", "Sacarosa juvenil", ROJO, "p = 0,0009"),)),
+           bandas=(("=", "Sacarosa adulta", ROJO, ": sin diferencias con su control en ninguna demora"),),
+           veredicto="Sacarosa juvenil: alteración en las tres demoras. Stevia: en una sola, y nunca en la memoria consolidada.")
+pie(s, "↓ Tasa de exploración menor que la del control de su edad (Tukey).")
 
 # ==================================================================== 6. SLR
 s = base("Prueba de reconocimiento espontáneo de posición (SLR)", "", "SLR",
@@ -664,54 +742,59 @@ texto(s, 4.05, 6.14, 4.0, 0.4, "tiempo total de exploración", 16, fuente=SERIF,
 resultado("SLR: fase de muestreo", "El día 1, los grupos con endulzantes no exploraron menos que los controles.", "SLR", "slr_dia1_obj",
           (("d-SLR", None, "los tres objetos se exploraron por igual, sin efecto del tratamiento."),
            ("s-SLR", None, "sacarosa juvenil y stevia adulta exploraron más que su control (p < 0,01).")),
-          "Tiempo de exploración de cada objeto (A1, A2, A3) en el día 1. ANOVA de tres vías (edad × tratamiento × objeto); n = 9–10.",
-          caja_fig=(0.7, 2.2, 7.3, 3.9))
+          "Tiempo de exploración de cada objeto (A1, A2, A3) en el día 1. ANOVA de tres vías (edad × tratamiento × objeto).",
+          caja_fig=(0.7, 2.2, 7.3, 3.9), n="n = 9–10 por grupo y tarea", icono="icono_slr_ambas")
 resultado("SLR: distancia recorrida el día 1", "Los grupos con endulzantes tampoco se movieron menos: en la s-SLR recorrieron más distancia.", "SLR", "slr_dia1_dist",
           (("d-SLR", None, "efecto del tratamiento (p = 0,006), sin diferencias con el control en el post hoc."),
            ("s-SLR", None, "sacarosa: más que el control en juveniles (p < 0,05) y en adultos (p < 0,01). Stevia: más en adultos (p < 0,01).")),
-          "Distancia recorrida por minuto en el día 1. ANOVA de dos vías; n = 6–10.", caja_fig=(0.7, 2.2, 7.3, 3.9))
+          "Distancia recorrida por minuto en el día 1. ANOVA de dos vías.", caja_fig=(0.7, 2.2, 7.3, 3.9), n="n = 6–10 por grupo y tarea", icono="icono_slr_ambas")
 resultado("d-SLR: objetos separados", "Con baja demanda cognitiva, solo la sacarosa consumida en la etapa juvenil alteró la discriminación.", "SLR", "slr_di_d",
           (("Sacarosa juvenil", ROJO, "DI menor que el de su control (p = 0,009)."), ("Adultos", None, "sin diferencias entre tratamientos."),
            ("Stevia", VERDE, "igual que el control (juvenil: p = 0,87).")),
-          "ANOVA de dos vías, diferencias por tratamiento: F(2, 52) = 4,58; p = 0,015; n = 9–10.", foco=(1,))
+          "ANOVA de dos vías, diferencias por tratamiento: F(2, 52) = 4,58; p = 0,015.", foco=(1,), n="n = 9–10 por grupo", icono="icono_dslr")
 resultado("s-SLR: objetos cercanos", "Con alta demanda cognitiva, la sacarosa alteró la discriminación en las dos edades; la stevia, no.", "SLR", "slr_di_s",
           (("Sacarosa juvenil", ROJO, "DI menor que el de su control (p = 0,041)."), ("Sacarosa adulta", ROJO, "DI menor que el de su control (p = 0,032)."),
            ("Stevia", VERDE, "sin diferencias con su control (juvenil: p = 0,97; adulta: p = 0,29).")),
-          "ANOVA de dos vías, diferencias por tratamiento: F(2, 53) = 6,67; p = 0,003; n = 9–10.", foco=(1, 4))
+          "ANOVA de dos vías, diferencias por tratamiento: F(2, 53) = 6,67; p = 0,003.", foco=(1, 4), n="n = 9–10 por grupo", icono="icono_sslr")
 s = base("SLR: conclusiones", "", "SLR",
+         "Leer de izquierda a derecha, de menor a mayor demanda cognitiva. Sacarosa: la exposición durante la etapa juvenil afecta la memoria espacial "
+         "tanto en condiciones de baja como de alta demanda cognitiva, mientras que la exposición durante la adultez compromete el desempeño únicamente "
+         "en condiciones de alta demanda cognitiva. Stevia: no se detectan alteraciones significativas en la capacidad de discriminación espacial, "
+         "independientemente de la edad de exposición y de la demanda cognitiva de la tarea. A diferencia de la sacarosa, la exposición a stevia no "
+         "produce alteraciones significativas a largo plazo en la capacidad de separación de patrones espaciales, una función cognitiva estrechamente "
+         "vinculada con la plasticidad del giro dentado. "
          "Cierre oral: considerando la participación de la neurogénesis hipocampal en la separación de patrones espaciales, nos propusimos "
          "investigar si los efectos conductuales observados se acompañan de modificaciones en la proliferación celular y en la población de "
          "neuronas inmaduras del giro dentado.")
-puntos(s, (("Sacarosa", "la exposición durante la etapa juvenil afecta la memoria espacial tanto en condiciones de baja como de alta demanda cognitiva, "
-            "mientras que la exposición durante la adultez compromete el desempeño únicamente en condiciones de alta demanda cognitiva.", ""),
-           ("Stevia", "no se detectan alteraciones significativas en la capacidad de discriminación espacial, independientemente de la edad de "
-            "exposición y de la demanda cognitiva de la tarea.", "")), y=1.9, tam=22, sep=18,
-       cierre="A diferencia de la sacarosa, la exposición a stevia no produce alteraciones significativas a largo plazo en la capacidad de separación "
-              "de patrones espaciales, una función cognitiva estrechamente vinculada con la plasticidad del giro dentado.", tam_cierre=20)
+eje_fichas(s, (("d-SLR", "objetos separados: baja demanda cognitiva"), ("s-SLR", "objetos cercanos: alta demanda cognitiva")), "demanda cognitiva",
+           ((("↓", "Sacarosa juvenil", ROJO, "p = 0,009"),),
+            (("↓", "Sacarosa juvenil", ROJO, "p = 0,041"), ("↓", "Sacarosa adulta", ROJO, "p = 0,032"))),
+           bandas=(("=", "Stevia", VERDE, ": sin diferencias con su control, en las dos edades y en las dos tareas"),),
+           veredicto="A diferencia de la sacarosa, la exposición a stevia no altera a largo plazo la separación de patrones espaciales.")
+pie(s, "↓ Índice de discriminación menor que el del control de su edad (Tukey).")
 
 # =========================================================== 7. neurogénesis
-s = base("Neurogénesis en el giro dentado (GD) hipocampal",
-         "En el GD se generan neuronas nuevas a lo largo de la vida: las células progenitoras proliferan, se diferencian en neuroblastos y neuronas "
-         "inmaduras, y maduran hasta integrarse al circuito.", "Neurogénesis",
-         "Primero, qué es la neurogénesis. Después, el antecedente: el efecto de la sacarosa. Y por último la pregunta de esta etapa: qué sucede con "
+s = base("Neurogénesis en el giro dentado (GD) hipocampal", "", "Neurogénesis",
+         "Primero, qué es la neurogénesis: en el GD se generan neuronas nuevas a lo largo de la vida. Las células madre de la zona subgranular "
+         "proliferan, se diferencian en neuronas inmaduras y maduran hasta integrarse al circuito. PCNA y Ki67 marcan las células en proliferación; "
+         "DCX, las neuronas inmaduras. Después, el antecedente: el efecto de la sacarosa. Y por último la pregunta de esta etapa: qué sucede con "
          "la stevia. Con la stevia, la proliferación se midió con Ki67, porque el anticuerpo de PCNA se venció y el único que funcionó fue uno de Ki67.",
-         tam_titulo=34, tam_idea=19)
-figura(s, "cascada", 0.7, 2.2, 7.0, 3.3)
-texto(s, 0.7, 5.65, 7.0, 0.9, "Aquí se estudiaron las poblaciones de células en proliferación y de neuronas inmaduras mediante inmunohistoquímica "
-      "seguida de microscopía confocal.", 18, fuente=SERIF, interlinea=1.1)
-apuntes(s, (("PCNA y Ki67", None, "células en proliferación."), ("DCX", None, "neuroblastos y neuronas inmaduras."),
-            ("PCNA+ / DCX+", None, "neuroblastos que todavía se dividen."),
-            ("Grupos analizados", None, "control y sacarosa (PCNA y DCX); control y stevia (Ki67 y DCX).")), x=8.1, y=2.25, w=4.5, sep=9)
+         tam_titulo=34)
+figura(s, "gd_neurogenesis_sol", 0.7, 1.45, 11.93, 4.0)
+apuntes(s, (("PCNA+ / DCX+ o Ki67+ / DCX+", None, "neuroblastos que todavía se dividen."),), x=0.7, y=5.65, w=5.6, sep=6)
+apuntes(s, (("Grupos analizados", None, "control y sacarosa (PCNA y DCX); control y stevia (Ki67 y DCX)."),), x=6.8, y=5.65, w=5.83, sep=6)
 s = base("Cuantificación de células positivas para PCNA y/o DCX", "", "Neurogénesis",
          "Cortes coronales del hipocampo dorsal, marcados con anticuerpos contra PCNA y DCX y observados en un microscopio confocal. "
          "Se toman 5 cortes por animal, uno de cada cuatro cortes seriados de 70 µm, es decir, separados por 280 µm: así se recorre el hipocampo "
-         "dorsal sin contar dos veces la misma célula. En Fiji se delimita el área (la línea blanca, en un labio) y se cuentan las células "
+         "dorsal sin contar dos veces la misma célula. En Fiji se delimita el área de cada labio y se cuentan las células "
          "positivas. El resultado se expresa en células por milímetro cuadrado.", tam_titulo=32)
-for k, (f, t) in enumerate((("gd_pcna", "Ki67"), ("gd_dcx", "DCX"), ("fiji_roi", "Área delimitada en un labio"))):
-    x = 0.7 + k * 2.42
-    figura(s, f, x, 1.6, 2.3, 2.3)
-    texto(s, x, 3.95, 2.3, 0.6, t, 14, color=GRIS, interlinea=1.05)
-texto(s, 0.7, 4.6, 7.05, 0.7, "El mismo campo del giro dentado en cada canal y en la superposición. Imagen ilustrativa.", 14, color=GRIS, interlinea=1.1)
+for k, (f, t) in enumerate((("gd_pcna", "Ki67"), ("gd_dcx", "DCX"))):
+    x = 0.7 + k * 3.6
+    figura(s, f, x, 1.6, 3.4, 3.4)
+    texto(s, x, 5.08, 3.4, 0.4, t, 14, color=GRIS, interlinea=1.05)
+texto(s, 0.7, 5.55, 7.0, 0.7, "El mismo campo del giro dentado en cada canal. Imagen ilustrativa.", 14, color=GRIS, interlinea=1.1)
+apuntes(s, (("Área DCX+", None, "porcentaje del área de la capa granular ocupado por la marca de DCX, por encima de un umbral "
+            "automático de Fiji."),), x=0.7, y=5.95, w=7.0, tam=14, sep=4)
 apuntes(s, (("Tejido", None, "cortes coronales de 70 µm del hipocampo dorsal; 5 por animal, separados por 280 µm."),
             ("Marcación", None, "anticuerpos contra PCNA o Ki67 (verde) y DCX (rojo); núcleos con DAPI."),
             ("Imágenes", None, "los cortes histológicos se examinaron mediante un microscopio confocal de disco giratorio (Olympus IX81-DSU), "
@@ -732,28 +815,49 @@ s = base("Neurogénesis: control y sacarosa", "Resultados previos demostraron qu
          "células en proliferación con sacarosa en las dos edades (p = 0,0004 en ambas). B: doble marca, menos neuroblastos en proliferación (juvenil "
          "p < 0,0001; adulto p = 0,0005): el mismo patrón que el déficit en la s-SLR, en las dos edades. C: DCX, sin efectos (tratamiento p = 0,33).")
 leyenda(s, 8.35, 0.62, L2)
+ene(s, "n = 5 animales por grupo", 8.35, 0.27)
 for k, (f, t) in enumerate((("ihc_pcna_sinY", "PCNA+: proliferación"), ("ihc_pcna_dcx_sinY", "PCNA+ / DCX+: doble marca"), ("ihc_dcx_sinY", "DCX+: neuronas inmaduras"))):
     x = 0.95 + k * 3.95
     texto(s, x, 2.25, 3.5, 0.35, [(chr(65 + k) + "  ", {"negrita": True}), (t, {})], 17)
     figura(s, f, x, 2.7, 3.4, 3.4)
-pie(s, "ANOVA de dos vías, diferencia por tratamiento. Media ± SEM; N = 5 secciones, n = 5 animales.")
+pie(s, "ANOVA de dos vías, diferencia por tratamiento. Media ± SEM; 5 secciones por animal.")
 
 s = base("Neurogénesis: control y stevia", "En esta etapa se evaluaron los efectos de la stevia sobre la neurogénesis hipocampal: su consumo en la etapa juvenil "
-         "aumenta el número de neuronas inmaduras (DCX+), sin modificar el número de células en proliferación.",
+         "aumenta el número de neuronas inmaduras (DCX+) y el área que ocupan, sin modificar la proliferación ni los neuroblastos en división.",
          "Neurogénesis", "En esta etapa quisimos saber qué sucede con la stevia. Se promediaron las 5 secciones de cada animal. La proliferación se midió con Ki67. "
          "Hay un solo grupo control, por eso es un ANOVA de una vía con tres grupos, y no de dos vías como con la sacarosa. "
          "A: Ki67, sin diferencias. B: DCX, la stevia juvenil tiene más células DCX+ que el control y que la stevia adulta. "
-         "Es lo contrario de la sacarosa: la sacarosa bajó la proliferación; la stevia no la cambió, pero dejó más neuronas inmaduras. "
-         "Eso sugiere un efecto en etapas posteriores a la proliferación: diferenciación, supervivencia o maduración.", tam_idea=19)
+         "C: el porcentaje del área de la capa granular ocupado por la marca de DCX, otra forma de medir lo mismo sin contar células: "
+         "da el mismo resultado, mayor en la stevia juvenil. D: células Ki67+/DCX+ en la zona subgranular, los neuroblastos que todavía se dividen: "
+         "sin diferencias; son muy pocas células, así que esta medida tiene poca potencia. "
+         "Es lo contrario de la sacarosa: la sacarosa bajó la proliferación y los neuroblastos en división; la stevia no los cambió, pero dejó más "
+         "neuronas inmaduras. Eso sugiere un efecto en etapas posteriores a la proliferación: diferenciación, supervivencia o maduración.", tam_idea=19)
 leyenda(s, 8.35, 0.62, ((AZUL, "Control"), (VERDE, "Stevia")))
-for k, (f, t) in enumerate((("ihc_stevia_ki67", "Ki67+: proliferación"), ("ihc_stevia_dcx", "DCX+: neuronas inmaduras"))):
-    x = 0.7 + k * 4.0
-    texto(s, x, 2.4, 3.9, 0.35, [(chr(65 + k) + "  ", {"negrita": True}), (t, {})], 17)
-    figura(s, f, x, 2.8, 3.9, 3.5)
-apuntes(s, (("Stevia juvenil", VERDE, "más células DCX+ que el control (p = 0,002) y que la stevia adulta (p = 0,0005)."),
-            ("Stevia adulta", VERDE, "igual que el control (p = 0,80)."),
-            ("Proliferación", None, "sin diferencias entre los grupos (p = 0,39).")), x=8.9, y=2.45, w=3.73, sep=9)
-pie(s, "ANOVA de una vía, diferencia por tratamiento. Media ± SEM; N = 5 secciones, n = 6–7 animales.")
+ene(s, "n = 6–7 animales por grupo", 8.35, 0.27)
+for k, (f, t) in enumerate((("ihc_stevia4_ki67", "Ki67+: proliferación"), ("ihc_stevia4_dcx", "DCX+: neuronas inmaduras"),
+                            ("ihc_stevia4_area", "Área DCX+ (%)"), ("ihc_stevia4_dobles", "Ki67+ / DCX+ en la SGZ"))):
+    x = 0.7 + k * 3.0
+    texto(s, x, 2.3, 2.9, 0.55, [(chr(65 + k) + "  ", {"negrita": True}), (t, {})], 15, interlinea=1.0)
+    figura(s, f, x, 2.85, 2.9, 3.05)
+texto(s, 0.7, 5.98, 11.93, 0.6, [("Stevia juvenil: ", {"negrita": True, "color": VERDE}),
+                                 ("más células DCX+ y mayor área DCX+ que el control (p = 0,002 y p = 0,004) y que la stevia adulta.   ", {}),
+                                 ("Stevia adulta: ", {"negrita": True, "color": VERDE}), ("igual que el control.   ", {}),
+                                 ("Ki67+ y Ki67+ / DCX+: ", {"negrita": True}), ("sin diferencias (p = 0,39 y p = 0,38).", {})], 15, interlinea=1.05)
+pie(s, "ANOVA de una vía, diferencia por tratamiento. Media ± SEM; 5 secciones por animal.")
+
+s = base("Neurogénesis: conclusiones", "", "Neurogénesis",
+         "Leer de izquierda a derecha, siguiendo las etapas de la neurogénesis. La sacarosa reduce la proliferación celular y los neuroblastos en "
+         "proliferación, en las dos edades, sin modificar el número total de neuronas inmaduras. La stevia no modifica la proliferación ni los "
+         "neuroblastos en proliferación, pero la exposición juvenil aumenta el número de neuronas inmaduras y el área que ocupan. Es decir, los dos "
+         "endulzantes actúan sobre etapas distintas. Transición: hasta acá, cada medida por separado; ahora, todas juntas.")
+eje_fichas(s, (("Proliferación", "PCNA+ o Ki67+"), ("Neuroblastos en proliferación", "PCNA+ / DCX+ o Ki67+ / DCX+"), ("Neuronas inmaduras", "DCX+")),
+           "etapas de la neurogénesis",
+           ((("↓", "Sacarosa", ROJO, "juvenil y adulta: p = 0,0004"), ("=", "Stevia", VERDE, "sin diferencias (p = 0,39)")),
+            (("↓", "Sacarosa", ROJO, "juvenil y adulta: p ≤ 0,0005"), ("=", "Stevia", VERDE, "sin diferencias (p = 0,38)")),
+            (("↑", "Stevia juvenil", VERDE, "p = 0,002 (área DCX+: p = 0,004)"), ("=", "Stevia adulta", VERDE, "sin diferencias (p = 0,80)"),
+             ("=", "Sacarosa", ROJO, "sin diferencias (p = 0,33)"))),
+           veredicto="La sacarosa y la stevia actúan sobre etapas distintas: la sacarosa reduce la proliferación; la stevia juvenil aumenta las neuronas inmaduras.",
+           yv=5.62)
 
 # =========================================================== 8. multivariado
 s = base("Análisis multivariado", "¿Es posible identificar el grupo experimental al que pertenece cada animal a partir de su perfil neurobiológico?", "Multivariado",
@@ -777,22 +881,26 @@ for i, it in enumerate((("PCA", None, "resume las medidas que varían juntas en 
                         ("Random Forest", None, "muchos árboles de decisión votan el grupo de un animal que no vieron al entrenarse."))):
     apuntes(s, (it,), x=0.7 + i * 4.05, y=4.95, w=3.75, tam=17)
 
-resultado("PCA: dos dimensiones", "Explorar más no implica discriminar mejor.", "Multivariado", "ml_pca",
+resultado("PCA: dos dimensiones", "CP1 y CP2 son independientes  →  explorar más no implica discriminar mejor.", "Multivariado", "ml_pca",
           (("Eje horizontal, CP1", None, "cuánto explora los objetos (49,7% de la varianza)."),
            ("Eje vertical, CP2", None, "cuánto discrimina la posición nueva (19,6%)."),
            ("Cada punto", None, "un animal. Los símbolos grandes son la media de cada grupo.")),
-          "Panel B: peso de cada medida en cada componente. n = 117 animales (18–20 por grupo).", caja_fig=(0.7, 2.2, 7.3, 4.0))
+          "Panel B: peso de cada medida en cada componente.", caja_fig=(0.7, 2.2, 7.3, 4.0), n="n = 18–20 por grupo (d-SLR + s-SLR)")
 resultado("PCA: dónde queda cada grupo", "La sacarosa queda abajo; la stevia, junto a los controles.", "Multivariado", "ml_pca",
           (("Sacarosa", ROJO, "los valores más bajos de CP2, en las dos edades (p = 0,0024): discrimina menos."),
            ("Stevia", VERDE, "en CP2, junto a los controles. Se separa por exploración, no por discriminación."),
            ("Clustering", None, "los animales no se agrupan solos por tratamiento (ARI ≤ 0,10).")),
           "ANOVA de dos vías sobre cada componente. Sin diferencias entre cohortes (CP1: p = 0,37; CP2: p = 0,32).", caja_fig=(0.7, 2.2, 7.3, 4.0))
-resultado("Random Forest", "Un clasificador reconoce el grupo por encima del azar, y la medida que más pesa es el DI.", "Multivariado", "ml_rf",
+resultado("Random Forest", "Un clasificador reconoce el grupo por encima del azar, y la medida que más pesa es el DI.", "Multivariado", "ml_rf_aciertos",
           (("Seis grupos", None, "exactitud de 0,30; el azar es 0,17 (p = 0,006)."),
-           ("Mejor clasificados", None, "sacarosa juvenil (54%) y control juvenil (50%)."),
-           ("Peor clasificado", None, "stevia juvenil (6%): se reparte entre los demás grupos.")),
-          "Panel A: matriz de confusión (la diagonal son los aciertos). Panel B: importancia de cada medida. Validación cruzada de 5 particiones × 10.",
-          ley=None, caja_fig=(0.7, 2.2, 7.3, 4.0))
+           ("Con perfil reconocible", None, "sacarosa juvenil (54%) y control juvenil (50%)."),
+           ("Sin perfil propio", VERDE, "stevia juvenil (6%): se reparte entre los demás grupos.")),
+          "A: animales de cada grupo bien clasificados; línea punteada: azar. B: importancia de cada medida. Validación cruzada de 5 particiones × 10.",
+          caja_fig=(0.7, 2.2, 7.3, 4.0), n="n = 18–20 por grupo (d-SLR + s-SLR)",
+          notas_orador="Panel A: de cada grupo, qué porcentaje de los animales reconoció el modelo. La línea punteada es el azar: con seis grupos, 17%. "
+          "La sacarosa juvenil y el control juvenil se reconocen bien, la mitad de las veces; la stevia juvenil casi nunca, porque no tiene un perfil "
+          "propio y se reparte entre los demás grupos. Panel B: la medida que más pesa es el índice de discriminación. En conjunto, la exactitud es "
+          "de 0,30 contra 0,17 del azar, y la prueba de permutación confirma que no es casualidad (p = 0,006).")
 s = base("Random Forest: de a dos tratamientos", "Cada endulzante se distingue del control, pero ningún grupo es un perfil aparte.", "Multivariado",
          "Efectos reales pero sutiles, como se espera de una intervención nutricional. Recaudo: saqué del modelo la distancia del día 1 porque "
          "delataba la cohorte, no el tratamiento.")
@@ -822,81 +930,136 @@ puntos(s, (("Durante la exposición", "el consumo de stevia no modifica la condu
        cierre="Los efectos de la stevia y la sacarosa sobre la conducta de tipo ansioso presentan perfiles temporales contrastantes, lo que sugiere "
               "mecanismos neurobiológicos diferenciales.")
 
-s = base("Discusión: stevia y memoria de tipo episódico (NOR)", "La exposición a stevia produce alteraciones acotadas de la memoria de reconocimiento "
-         "a largo plazo, que dependen de la edad de exposición y del intervalo de retención.", "Conclusiones",
-         "Casi todos los trabajos miden la memoria mientras el animal todavía consume. Acá se midió a largo plazo. Una pista para el mecanismo: "
-         "durante la exposición juvenil, la stevia modifica la calretinina de la corteza prefrontal medial.", tam_titulo=30, tam_idea=19)
-puntos(s, (("Antecedentes", "la mayoría de los estudios evalúan la memoria durante el período de consumo de stevia, con resultados dispares. "
-            "Existe escasa evidencia sobre sus efectos a largo plazo.", ""),
-           ("Contraste con la sacarosa", "mientras que la exposición juvenil a sacarosa compromete la memoria de reconocimiento a corto y largo plazo "
-            "y la memoria consolidada, las alteraciones asociadas a la stevia son más acotadas, sin cambios significativos en la memoria consolidada.", ""),
-           ("Posibles mecanismos neurobiológicos", "durante la exposición juvenil, la stevia incrementa la expresión de calretinina en la corteza "
-            "prefrontal medial, mientras que la sacarosa modifica la expresión de calretinina y parvalbúmina tanto en la corteza prefrontal medial "
-            "como en el hipocampo.", "Marchena-Rey et al., en prensa (IJMS)"),
-           ("Implicancias funcionales", "estas poblaciones de interneuronas GABAérgicas desempeñan un papel relevante en la modulación de los circuitos "
-            "neuronales involucrados en los procesos de memoria.", "")), y=2.15, tam=16, sep=8,
-       cierre="Perspectivas: resta determinar si las modificaciones del sistema GABAérgico observadas durante la exposición persisten a largo plazo y "
-              "contribuyen a los efectos diferenciales de la stevia y la sacarosa sobre la memoria de reconocimiento.", tam_cierre=16)
+# En las diapositivas de discusión y conclusiones va lo esencial, como ayuda de memoria; la redacción completa (revisada por Sol) queda en las notas.
+s = base("Discusión: stevia y memoria de tipo episódico (NOR)", "Las alteraciones de la memoria de reconocimiento asociadas a la stevia son acotadas: "
+         "dependen de la edad de exposición y del intervalo de retención.", "Conclusiones",
+         "Antecedentes: la mayoría de los estudios evalúan la memoria durante el período de consumo de stevia, con resultados dispares; existe escasa "
+         "evidencia sobre sus efectos a largo plazo. Contraste con la sacarosa: mientras que la exposición juvenil a sacarosa compromete la memoria de "
+         "reconocimiento a corto y largo plazo y la memoria consolidada, las alteraciones asociadas a la stevia son más acotadas, sin cambios "
+         "significativos en la memoria consolidada. Posibles mecanismos neurobiológicos: durante la exposición juvenil, la stevia incrementa la expresión "
+         "de calretinina en la corteza prefrontal medial, mientras que la sacarosa modifica la expresión de calretinina y parvalbúmina tanto en la corteza "
+         "prefrontal medial como en el hipocampo (Marchena-Rey et al., en prensa, IJMS). Implicancias funcionales: estas poblaciones de interneuronas "
+         "GABAérgicas desempeñan un papel relevante en la modulación de los circuitos neuronales involucrados en los procesos de memoria. Perspectivas: "
+         "resta determinar si las modificaciones del sistema GABAérgico observadas durante la exposición persisten a largo plazo y contribuyen a los "
+         "efectos diferenciales de la stevia y la sacarosa sobre la memoria de reconocimiento.", tam_titulo=30, tam_idea=19)
+puntos(s, (("Antecedentes", "casi todos los estudios evalúan la memoria durante el consumo; a largo plazo, la evidencia es escasa.", ""),
+           ("Stevia frente a sacarosa", "una sola demora alterada y memoria consolidada conservada; con sacarosa juvenil, las tres demoras.", ""),
+           ("Posible mecanismo", "interneuronas GABAérgicas. Durante la exposición juvenil, la stevia aumenta la calretinina en la corteza prefrontal medial.",
+            "Marchena-Rey et al., en prensa (IJMS)")), y=2.3, tam=20, sep=16,
+       cierre="Resta determinar si los cambios del sistema GABAérgico persisten a largo plazo.", tam_cierre=22)
 
-s = base("Discusión: SLR y neurogénesis hipocampal", "La exposición a sacarosa y stevia ejerce efectos diferenciales a largo plazo sobre la separación "
-         "de patrones espaciales y la neurogénesis hipocampal.", "Conclusiones",
-         "La separación de patrones depende de las neuronas nuevas del giro dentado. La sacarosa bajó los neuroblastos en proliferación y la "
-         "discriminación en la s-SLR, en las dos edades. La stevia no alteró la separación de patrones, y la exposición juvenil aumentó las neuronas "
-         "inmaduras. El NOR depende menos de la neurogénesis: eso explicaría, al menos en parte, la disociación entre las dos pruebas.",
+s = base("Discusión: SLR y neurogénesis hipocampal", "La separación de patrones espaciales depende de la neurogénesis del giro dentado, sobre todo "
+         "con alta demanda cognitiva.", "Conclusiones",
+         "Sustrato neurobiológico: la neurogénesis del giro dentado desempeña un papel relevante en la separación de patrones espaciales, particularmente "
+         "en condiciones de alta demanda cognitiva. Sacarosa: la exposición durante ambas etapas de la vida compromete la discriminación espacial en "
+         "condiciones de alta demanda cognitiva (s-SLR), acompañada de una disminución del número de neuroblastos en proliferación. Stevia: no se detectan "
+         "alteraciones significativas en la separación de patrones espaciales, independientemente de la edad de exposición y de la demanda cognitiva; "
+         "asimismo, la exposición juvenil incrementa el número de neuronas inmaduras (DCX+) y el área que ocupan, sin modificar la proliferación celular "
+         "ni el número de neuroblastos en proliferación (Ki67+/DCX+). Antecedentes: los resultados obtenidos con sacarosa concuerdan parcialmente con los "
+         "de Reichelt et al. (2016), quienes describieron alteraciones en la separación de patrones espaciales en condiciones de alta demanda cognitiva. "
+         "Especificidad funcional: la diferente participación de la neurogénesis hipocampal en la SLR y la NOR podría explicar, al menos en parte, la "
+         "disociación entre los resultados de ambas pruebas. Cierre: los resultados sugieren que la sacarosa y la stevia modulan diferencialmente "
+         "distintas etapas de la neurogénesis hipocampal, con posibles implicancias sobre la capacidad de separación de patrones espaciales.",
          tam_titulo=32, tam_idea=19)
-puntos(s, (("Sustrato neurobiológico", "la neurogénesis del giro dentado desempeña un papel relevante en la separación de patrones espaciales, "
-            "particularmente en condiciones de alta demanda cognitiva.", ""),
-           ("Sacarosa", "la exposición durante ambas etapas de la vida compromete la discriminación espacial en condiciones de alta demanda cognitiva "
-            "(s-SLR), acompañada de una disminución del número de neuroblastos en proliferación.", ""),
-           ("Stevia", "no se detectan alteraciones significativas en la separación de patrones espaciales, independientemente de la edad de exposición "
-            "y de la demanda cognitiva. Asimismo, la exposición juvenil incrementa el número de neuronas inmaduras (DCX+), sin modificar la "
-            "proliferación celular.", ""),
-           ("Antecedentes", "los resultados obtenidos con sacarosa concuerdan parcialmente con los de Reichelt et al. (2016), quienes describieron "
-            "alteraciones en la separación de patrones espaciales en condiciones de alta demanda cognitiva.", ""),
-           ("Especificidad funcional", "la diferente participación de la neurogénesis hipocampal en la SLR y la NOR podría explicar, al menos en "
-            "parte, la disociación entre los resultados de ambas pruebas.", "")), y=2.15, tam=15, sep=6,
-       cierre="Los resultados sugieren que la sacarosa y la stevia modulan diferencialmente distintas etapas de la neurogénesis hipocampal, con "
-              "posibles implicancias sobre la capacidad de separación de patrones espaciales.", tam_cierre=16)
+XA, XB, WC = 3.1, 8.05, 4.55  # columnas: conducta y células
+texto(s, XA, 2.2, WC, 0.4, "Separación de patrones (SLR)", 17, color=GRIS)
+texto(s, XB, 2.2, WC, 0.4, "Neurogénesis hipocampal", 17, color=GRIS)
+linea(s, 0.7, 2.62, 12.63, 2.62, grosor=1)
+for i, (nombre, col, a, b) in enumerate((
+        ("Sacarosa", ROJO, [("↓  ", {"negrita": True, "color": ROJO}), ("discriminación en la s-SLR, en las dos edades", {})],
+         [("↓  ", {"negrita": True, "color": ROJO}), ("proliferación y neuroblastos en proliferación", {})]),
+        ("Stevia", VERDE, [("=  ", {"negrita": True, "color": GRIS}), ("sin alteraciones, en ninguna edad ni demanda", {})],
+         [("↑  ", {"negrita": True, "color": VERDE}), ("neuronas inmaduras (juvenil); proliferación sin cambios", {})]))):
+    y = 2.72 + i * 1.0
+    texto(s, 0.7, y, 2.3, 0.9, [(nombre, {"negrita": True})], 24, color=col, ancla=MSO_ANCHOR.MIDDLE)
+    texto(s, XA, y, WC, 0.9, a, 20, ancla=MSO_ANCHOR.MIDDLE, interlinea=1.05, mayus=False)
+    texto(s, XB - 0.45, y, 0.4, 0.9, "↔", 24, color=GRIS, alin=PP_ALIGN.CENTER, ancla=MSO_ANCHOR.MIDDLE, mayus=False)
+    texto(s, XB, y, WC, 0.9, b, 20, ancla=MSO_ANCHOR.MIDDLE, interlinea=1.05, mayus=False)
+    linea(s, 0.7, y + 0.95, 12.63, y + 0.95, color=CLARO)
+texto(s, 0.7, 4.9, 11.93, 0.7, [("El NOR depende menos de la neurogénesis:", {"negrita": True}),
+                                (" eso explicaría, al menos en parte, la disociación entre las dos pruebas.", {}),
+                                ("   Sacarosa: coincide en parte con Reichelt et al., 2016", {"color": GRIS, "tam": 14})], 19, interlinea=1.1)
+linea(s, 0.7, 5.85, 3.2, 5.85)
+texto(s, 0.7, 5.97, 11.93, 0.9, [("→  ", {}), ("La sacarosa y la stevia modulan etapas distintas de la neurogénesis hipocampal.", {"negrita": True})], 22,
+      interlinea=1.1)
 
-s = base("Discusión general: efectos a largo plazo de la stevia y la sacarosa", "Los efectos neurobiológicos de ambos endulzantes trascienden el período "
-         "de consumo y presentan perfiles diferenciales en función de la edad de exposición y del dominio neuroconductual evaluado.", "Conclusiones",
-         "Discusión general: efectos neurobiológicos a largo plazo de la exposición a stevia y sacarosa. Cerrar con la reflexión integradora: la etapa "
-         "juvenil es una ventana de particular susceptibilidad.", tam_titulo=28, tam_idea=18)
-puntos(s, (("Conducta de tipo ansioso", "la stevia ejerce un efecto de tipo ansiolítico a largo plazo, en contraste con el efecto de tipo ansiogénico "
-            "asociado a la exposición juvenil a sacarosa.", ""),
-           ("Memoria de reconocimiento", "las alteraciones asociadas a la stevia son acotadas, mientras que la exposición juvenil a sacarosa compromete "
-            "diferentes etapas de la memoria.", ""),
-           ("Separación de patrones espaciales", "la sacarosa compromete la discriminación espacial, particularmente en condiciones de alta demanda "
-            "cognitiva, mientras que la stevia no produce alteraciones significativas.", ""),
-           ("Plasticidad hipocampal", "ambos endulzantes parecen modular diferencialmente distintas etapas de la neurogénesis, afectando la sacarosa la "
-            "proliferación celular y aumentando la stevia el número de neuronas inmaduras tras la exposición juvenil.", "")), y=2.05, tam=15, sep=6)
-linea(s, 0.7, 4.72, 3.2, 4.72)
-texto(s, 0.7, 4.8, 11.93, 1.6, [("Reflexión integradora. ", {"negrita": True}),
-                                ("Los resultados sugieren que la etapa juvenil constituye una ventana de particular susceptibilidad a los efectos de los "
-                                 "endulzantes. Esta susceptibilidad se manifiesta en modificaciones persistentes del patrón de consumo de agua, en una mayor "
-                                 "amplitud de las alteraciones neuroconductuales inducidas por la sacarosa y en cambios en la neuroplasticidad hipocampal "
-                                 "asociados a la exposición a stevia.", {"negrita": True}),
-                                ("\nEn conjunto, estos hallazgos ponen de manifiesto la importancia de considerar la edad de exposición al evaluar los efectos "
-                                 "neurobiológicos a largo plazo de los componentes de la dieta.", {"negrita": True})], 15, interlinea=1.08, tras=4)
+s = base("Discusión general: efectos a largo plazo de la stevia y la sacarosa", "", "Conclusiones",
+         "Los efectos neurobiológicos de ambos endulzantes trascienden el período de consumo y presentan perfiles diferenciales en función de la edad de "
+         "exposición y del dominio neuroconductual evaluado. Conducta de tipo ansioso: la stevia ejerce un efecto de tipo ansiolítico a largo plazo, en "
+         "contraste con el efecto de tipo ansiogénico asociado a la exposición juvenil a sacarosa. Memoria de reconocimiento: las alteraciones asociadas "
+         "a la stevia son acotadas, mientras que la exposición juvenil a sacarosa compromete diferentes etapas de la memoria. Separación de patrones "
+         "espaciales: la sacarosa compromete la discriminación espacial, particularmente en condiciones de alta demanda cognitiva, mientras que la stevia "
+         "no produce alteraciones significativas. Plasticidad hipocampal: ambos endulzantes parecen modular diferencialmente distintas etapas de la "
+         "neurogénesis, afectando la sacarosa la proliferación celular y los neuroblastos en proliferación, y aumentando la stevia el número de neuronas "
+         "inmaduras tras la exposición juvenil, sin modificar la proliferación.", tam_titulo=28)
+puntos(s, (("Conducta de tipo ansioso", "stevia, efecto de tipo ansiolítico; sacarosa juvenil, de tipo ansiogénico.", ""),
+           ("Memoria de reconocimiento", "stevia, alteraciones acotadas; sacarosa juvenil, todas las etapas de la memoria.", ""),
+           ("Separación de patrones espaciales", "la sacarosa la compromete, sobre todo con alta demanda cognitiva; la stevia, no.", ""),
+           ("Plasticidad hipocampal", "sacarosa, menos proliferación; stevia juvenil, más neuronas inmaduras.", "")), y=1.6, tam=20, sep=16,
+       cierre="Los efectos de ambos endulzantes trascienden el período de consumo, con perfiles distintos según la edad de exposición y el dominio evaluado.",
+       tam_cierre=21)
+
+s = base("Discusión general: la etapa juvenil", "La etapa juvenil constituye una ventana de particular susceptibilidad a los efectos de los endulzantes.",
+         "Conclusiones",
+         "Reflexión integradora. Los resultados sugieren que la etapa juvenil constituye una ventana de particular susceptibilidad a los efectos de los "
+         "endulzantes. Esta susceptibilidad se manifiesta en modificaciones persistentes del patrón de consumo de agua, en una mayor amplitud de las "
+         "alteraciones neuroconductuales inducidas por la sacarosa y en cambios en la neuroplasticidad hipocampal asociados a la exposición a stevia. "
+         "En conjunto, estos hallazgos ponen de manifiesto la importancia de considerar la edad de exposición al evaluar los efectos neurobiológicos a "
+         "largo plazo de los componentes de la dieta.", tam_titulo=34)
+for i, (a, col, b) in enumerate((("Consumo de agua", NEGRO, "modificaciones persistentes del patrón de consumo, después de retirar los endulzantes"),
+                                 ("Sacarosa", ROJO, "mayor amplitud de las alteraciones neuroconductuales"),
+                                 ("Stevia", VERDE, "cambios en la neuroplasticidad hipocampal: más neuronas inmaduras"))):
+    x = 0.7 + i * 4.1
+    if i:
+        linea(s, x - 0.35, 2.45, x - 0.35, 4.55, color=CLARO)
+    texto(s, x, 2.4, 3.6, 0.6, a, 30, fuente=SERIF, color=col)
+    texto(s, x, 3.15, 3.5, 1.5, b, 20, interlinea=1.15)
+texto(s, 0.7, 4.8, 11.93, 0.4, "Posible contribución: los juveniles consumieron entre 2,4 y 2,8 veces más por unidad de peso corporal.", 17, color=GRIS)
+linea(s, 0.7, 5.45, 3.2, 5.45)
+texto(s, 0.7, 5.57, 11.93, 1.1, [("→  ", {}), ("Es importante considerar la edad de exposición al evaluar los efectos neurobiológicos a largo plazo "
+                                             "de los componentes de la dieta.", {"negrita": True})], 22, interlinea=1.1)
 
 # ============================================================ 9. conclusiones
-s = base("Conclusiones", "", "Conclusiones", "Cuatro ideas para llevarse.")
-CONCLUSIONES = (("La exposición a stevia no reproduce las alteraciones a largo plazo inducidas por la sacarosa sobre la memoria de reconocimiento "
-               "consolidada ni sobre la capacidad de separación de patrones espaciales.", ""),
-              ("Sin embargo, la exposición a stevia produce modificaciones neurobiológicas persistentes, caracterizadas por un efecto de tipo ansiolítico "
-               "y alteraciones acotadas de la memoria de reconocimiento, independientemente de la edad de exposición.", ""),
-              ("La etapa juvenil constituye una ventana de particular susceptibilidad a los efectos de ambos endulzantes, evidenciada por una mayor amplitud "
-               "de las alteraciones neuroconductuales inducidas por la sacarosa y por el aumento del número de neuronas inmaduras asociado a la exposición a "
-               "stevia. Esta mayor susceptibilidad podría estar relacionada, al menos en parte, con las mayores dosis de endulzantes consumidas por unidad "
-               "de peso corporal durante la etapa juvenil en condiciones de libre acceso.", ""),
-              ("La sacarosa y la stevia modulan diferencialmente la neurogénesis hipocampal: mientras que la sacarosa disminuye la proliferación celular, "
-               "la exposición juvenil a stevia incrementa el número de neuronas inmaduras sin modificar la proliferación.", ""))
-partes = []
-for k, (t, _) in enumerate(CONCLUSIONES):
-    partes += [(("\n" if k else "") + "%d.  " % (k + 1), {"negrita": True, "fuente": SERIF}), (t, {"fuente": SERIF})]
-tb = texto(s, 0.7, 1.45, 11.93, 5.2, partes, 19, interlinea=1.1)
-for p in tb.text_frame.paragraphs:
-    p.space_after = Pt(14)
+s = base("Conclusiones", "", "Conclusiones",
+         "Cuatro ideas para llevarse. 1. La exposición a stevia no reproduce las alteraciones a largo plazo inducidas por la sacarosa sobre la memoria de "
+         "reconocimiento consolidada ni sobre la capacidad de separación de patrones espaciales. 2. Sin embargo, la exposición a stevia produce "
+         "modificaciones neurobiológicas persistentes, caracterizadas por un efecto de tipo ansiolítico y alteraciones acotadas de la memoria de "
+         "reconocimiento, independientemente de la edad de exposición. 3. La etapa juvenil constituye una ventana de particular susceptibilidad a los "
+         "efectos de ambos endulzantes, evidenciada por una mayor amplitud de las alteraciones neuroconductuales inducidas por la sacarosa y por el "
+         "aumento del número de neuronas inmaduras asociado a la exposición a stevia. Esta mayor susceptibilidad podría estar relacionada, al menos en "
+         "parte, con las mayores dosis de endulzantes consumidas por unidad de peso corporal durante la etapa juvenil en condiciones de libre acceso. "
+         "4. La sacarosa y la stevia modulan diferencialmente la neurogénesis hipocampal: la sacarosa disminuye la proliferación celular y los "
+         "neuroblastos en proliferación, mientras que la exposición juvenil a stevia incrementa las neuronas inmaduras sin modificar la proliferación.")
+CONCLUSIONES = (("La stevia no reproduce los efectos a largo plazo de la sacarosa",
+                 "Memoria de reconocimiento consolidada y separación de patrones espaciales: sin alteraciones."),
+                ("La stevia produce modificaciones neurobiológicas persistentes",
+                 "Efecto de tipo ansiolítico y alteraciones acotadas de la memoria de reconocimiento, en las dos edades de exposición."),
+                ("La etapa juvenil es una ventana de particular susceptibilidad",
+                 "Sacarosa: alteraciones más amplias. Stevia: más neuronas inmaduras. Posible contribución de la mayor dosis por unidad de peso corporal."),
+                ("La sacarosa y la stevia modulan etapas distintas de la neurogénesis",
+                 "Sacarosa: ↓ proliferación celular y neuroblastos en proliferación. Stevia juvenil: ↑ neuronas inmaduras, sin cambios en la proliferación."))
+for k, (a, b) in enumerate(CONCLUSIONES):
+    y = 1.5 + k * 1.3
+    texto(s, 0.7, y - 0.05, 0.6, 0.6, str(k + 1), 34, fuente=SERIF, color=GRIS)
+    texto(s, 1.4, y, 11.2, 1.2, [(a + "\n", {"fuente": SERIF, "tam": 25}), (b, {"tam": 18, "color": GRIS})], 25, interlinea=1.08, tras=3)
+    if k:
+        linea(s, 0.7, y - 0.1, 12.63, y - 0.1, color=CLARO)
+
+s = base("Lo que falta investigar", "Estos resultados abren preguntas que este trabajo no responde.", "Conclusiones",
+         "Hace falta más investigación. Que la stevia sea natural y no aporte calorías no alcanza para decir que es segura, sobre todo durante el "
+         "desarrollo, que es cuando más se consume por unidad de peso. Falta estudiarla en hembras a largo plazo, a distintas dosis, y entender los "
+         "mecanismos. El detalle está en la diapositiva de respaldo «Perspectivas».")
+for i, (a, b) in enumerate((("Hembras", "efectos neurobiológicos a largo plazo y comparación con los machos"),
+                            ("Dosis", "distintas dosis de stevia y su contribución a la mayor susceptibilidad de la etapa juvenil"),
+                            ("Mecanismos", "sistema GABAérgico a largo plazo; diferenciación, maduración y supervivencia de las neuronas nuevas"))):
+    x = 0.7 + i * 4.1
+    if i:
+        linea(s, x - 0.35, 2.45, x - 0.35, 4.75, color=CLARO)
+    texto(s, x, 2.4, 3.6, 0.6, a, 30, fuente=SERIF)
+    texto(s, x, 3.15, 3.5, 1.7, b, 20, interlinea=1.15)
+linea(s, 0.7, 5.3, 3.2, 5.3)
+texto(s, 0.7, 5.42, 11.93, 1.1, [("→  ", {}), ("La seguridad de la stevia como alternativa al azúcar, sobre todo durante el desarrollo, necesita una "
+                                             "evaluación más profunda.", {"negrita": True})], 22, interlinea=1.1)
 
 s = base("En síntesis", "", "Conclusiones", "Dejar esta diapositiva en pantalla durante las preguntas.")
 for j, (t, c) in enumerate((("Stevia", VERDE), ("Sacarosa", ROJO))):
@@ -905,7 +1068,7 @@ linea(s, 0.7, 2.1, 12.63, 2.1, grosor=1)
 for i, (a, b, c) in enumerate((("Conducta tipo ansiosa", "Menor, en las dos edades", "Mayor, solo con exposición juvenil"),
                                ("Memoria de reconocimiento", "Alterada en una demora: 24 h (juvenil) o 2 h (adulta)", "Alterada en las tres demoras, solo con exposición juvenil"),
                                ("Separación de patrones", "Conservada", "Alterada: juvenil, en las dos tareas; adulta, en la difícil"),
-                               ("Neurogénesis", "Más neuronas inmaduras, solo con exposición juvenil", "Menos proliferación, en las dos edades"))):
+                               ("Neurogénesis", "Más neuronas inmaduras (juvenil); proliferación sin cambios", "Menos proliferación, en las dos edades"))):
     y = 2.22 + i * 0.92
     texto(s, 0.7, y, 3.5, 0.85, a, 22, fuente=SERIF, ancla=MSO_ANCHOR.MIDDLE)
     texto(s, 4.3, y, 4.0, 0.85, b, 19, ancla=MSO_ANCHOR.MIDDLE)
@@ -933,21 +1096,23 @@ renglones(s, (("Solo machos: falta estudiarlo en hembras.", ""),
 s = base("Resumen de resultados", "Cada grupo tratado, comparado con el control de su edad.", "Respaldo",
          "Leer por filas. La sacarosa juvenil afecta todo. La sacarosa adulta, solo lo que depende de la neurogénesis. La stevia, la conducta "
          "tipo ansiosa y la memoria de reconocimiento, pero no la separación de patrones.")
-tabla(s, ("Centro\n(OF)", "Rearing", "NOR\n2 h", "NOR\n24 h", "NOR\n7 días", "d-SLR", "s-SLR", "PCNA /\nKi67", "DCX+"),
-      (("Stevia juvenil", VERDE, ("↑", "↓", "=", "↓", "=", "=", "=", "=", "↑")),
-       ("Stevia adulta", VERDE, ("↑", "↓", "↓", "=", "=", "=", "=", "=", "=")),
-       ("Sacarosa juvenil", ROJO, ("↓", "↓", "↓", "↓", "↓", "↓", "↓", "↓", "=")),
-       ("Sacarosa adulta", ROJO, ("=", "=", "=", "=", "=", "=", "↓", "↓", "="))), ancho=1.0)
+tabla(s, ("Centro\n(OF)", "Rearing", "NOR\n2 h", "NOR\n24 h", "NOR\n7 días", "d-SLR", "s-SLR", "PCNA /\nKi67", "Doble marca", "DCX+"),
+      (("Stevia juvenil", VERDE, ("↑", "↓", "=", "↓", "=", "=", "=", "=", "=", "↑")),
+       ("Stevia adulta", VERDE, ("↑", "↓", "↓", "=", "=", "=", "=", "=", "=", "=")),
+       ("Sacarosa juvenil", ROJO, ("↓", "↓", "↓", "↓", "↓", "↓", "↓", "↓", "↓", "=")),
+       ("Sacarosa adulta", ROJO, ("=", "=", "=", "=", "=", "=", "↓", "↓", "↓", "="))), ancho_rot=2.9, ancho=0.9)
 texto(s, 0.7, 6.3, 11.9, 0.4, "↑  Mayor que el control          ↓  Menor          =  Sin diferencias", 19)
 
 s = base("Hipótesis", "Se cumplió solo en parte.", "Respaldo",
          "La seguridad de la stevia como alternativa al azúcar, sobre todo durante el desarrollo, necesita una evaluación más profunda.")
 texto(s, 0.7, 2.3, 5.5, 2.6, [("Lo que se cumplió\n", {"tam": 18, "color": GRIS}),
-                              ("La stevia no reprodujo los déficits de la sacarosa en la memoria consolidada ni en la separación de patrones.", {"fuente": SERIF})], 24,
+                              ("La stevia no reprodujo los efectos adversos de la sacarosa sobre la memoria consolidada, la separación de patrones "
+                               "ni la proliferación celular.", {"fuente": SERIF})], 24,
       interlinea=1.18, tras=6)
 linea(s, 6.6, 2.35, 6.6, 4.9, color=CLARO)
 texto(s, 7.0, 2.3, 5.5, 2.6, [("Lo que no\n", {"tam": 18, "color": GRIS}),
-                              ("No fue inocua: cambió la conducta tipo ansiosa y la memoria de reconocimiento, y en la etapa juvenil aumentó las neuronas inmaduras.",
+                              ("Sus efectos no fueron neutros: cambió la conducta tipo ansiosa y la memoria de reconocimiento, y en la etapa juvenil "
+                               "aumentó las neuronas inmaduras.",
                                {"fuente": SERIF})], 24, interlinea=1.18, tras=6)
 
 s = base("Objetivos: qué se cumplió", "", "Respaldo", "Los de mínima se cumplieron, incluida la neurogénesis del grupo stevia. Los de máxima, sobre la SLR.")
