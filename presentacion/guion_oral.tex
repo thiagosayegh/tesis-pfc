@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\definecolor{gris}{RGB}{238,238,238}
+\definecolor{azul}{RGB}{0,70,160}
+\definecolor{tiempo}{RGB}{120,120,120}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.12}
+\titleformat{\section}{\Large\bfseries\color{azul}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{tiempo}Guion oral de la defensa}
+\fancyhead[R]{\small\color{tiempo}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+% diapositiva: número, título, minuto acumulado
+\newcommand{\diapo}[3]{\Needspace{6\baselineskip}\vspace{8pt}{\large\bfseries Diapositiva #1 --- #2}\hfill{\small\color{tiempo}#3}\par\vspace{-2pt}}
+% qué señalar
+\newcommand{\senalar}[1]{\colorbox{gris}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Señalar:} #1}}\par}
+% duda pendiente para Sol
+\definecolor{duda}{RGB}{255,243,205}
+\newcommand{\duda}[1]{\colorbox{duda}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Duda para Sol:} #1}}\par}
+% texto para decir
+\newenvironment{decir}{\par}{\par}
+\newcommand{\pausa}{{\color{tiempo}\small[pausa]}}
+
+\begin{document}
+
+{\LARGE\bfseries Guion oral de la defensa}\par\vspace{4pt}
+{\large Efectos neurobiológicos a largo plazo de la exposición a \textit{Stevia rebaudiana} durante la etapa juvenil y la adultez}\par\vspace{4pt}
+{\color{tiempo}Versión de 50 diapositivas + 8 de respaldo. Duración prevista: unos 37 minutos (29--32 de texto hablado más pausas, cambios de diapositiva y el video).}
+
+\section*{Cómo usar este guion}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item El texto normal es lo que decís. No hace falta repetirlo palabra por palabra: es una forma de decirlo con tus palabras, y está escrito para que suene natural en voz alta.
+\item El recuadro gris dice adónde señalar con el puntero antes de hablar.
+\item A la derecha de cada diapositiva figura el minuto en el que tendrías que estar al terminarla. Si vas atrasado, recortá en el consumo y en el análisis multivariado, no en los resultados de memoria.
+\item Los valores de $p$ están en las diapositivas. En voz alta, decí el resultado y su significado; nombrá un valor de $p$ solo cuando sea el central.
+\item Palabras que conviene cuidar (criterios de la Dra. Kruse): decir \emph{alteración}, nunca ``falla''; ``efecto \emph{de tipo} ansiolítico'', no ``la stevia es buena''; la memoria se \emph{estudia}; la sacarosa es el \emph{tratamiento de referencia}.
+\end{itemize}
+
+\section*{Qué quiere escuchar el jurado}
+Un jurado de biólogos y bioingenieros va a escuchar buscando seis cosas. Si las tenés claras, el resto sale solo:
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{La pregunta, en una frase.} ``¿La stevia, consumida de joven o de adulto, deja efectos en el cerebro y la conducta que persisten después de dejar de consumirla, y se parecen a los del azúcar?'' Decila al principio y repetila en el cierre.
+\item \textbf{Por qué el diseño responde la pregunta.} Dos edades, tres bebidas y 25 días \emph{sin} endulzantes antes de medir: así lo que se mide es lo que persiste, no el efecto del consumo en curso. La sacarosa es el control positivo, con efectos ya conocidos.
+\item \textbf{Que los resultados no son artefactos.} Las fases de muestreo (T1 del NOR y día 1 de la SLR) muestran que los grupos exploraron igual o más. Por eso, una diferencia en la prueba es memoria y no falta de exploración o de motivación. Es el argumento más fuerte de la charla: no lo apures.
+\item \textbf{Una lectura honesta.} La stevia no es inocua: tiene un efecto de tipo ansiolítico y alteraciones acotadas de la memoria de reconocimiento. Pero no reproduce los déficits de la sacarosa en la memoria consolidada ni en la separación de patrones. Ni ``la stevia es segura'' ni ``la stevia es tan mala como el azúcar''.
+\item \textbf{La coherencia entre niveles.} La separación de patrones (s-SLR) y la proliferación en el giro dentado van juntas con la sacarosa. Es la historia que une conducta y células.
+\item \textbf{El aporte de bioingeniería.} La cuantificación de la conducta con ANY-maze y el registro manual a ciegas, el recuento en Fiji y el análisis multivariado en Python, con sus recaudos: validación cruzada, permutaciones y la exclusión de la variable que delataba la cohorte.
+\end{enumerate}
+
+\newpage
+%=====================================================================
+\section*{Introducción (diapositivas 1 a 8, unos 5 minutos)}
+
+\diapo{1}{Carátula}{min 0:45}
+\begin{decir}
+Buenos días. Gracias por estar acá. Mi nombre es Thiago Sayegh, y voy a presentar mi proyecto final de carrera, que hice en el Laboratorio de Neurobiología del IByME, bajo la dirección de la Dra. María Sol Kruse.
+
+En una frase, la pregunta fue esta: si un animal consume stevia, o azúcar, durante un tiempo, de joven o de adulto, ¿qué le queda en la conducta y en el cerebro cuando ya dejó de consumirla?
+\end{decir}
+
+\diapo{2}{Consumo de azúcar: un problema de salud pública}{min 1:15}
+\senalar{los tres números, de izquierda a derecha.}
+\begin{decir}
+Empiezo por el problema. El consumo excesivo de azúcar es un problema de salud pública en la Argentina. Tres números para dimensionarlo: el argentino promedio consume unas 35 cucharaditas de azúcar por día; los niños y adolescentes toman unos 127 litros de bebidas azucaradas por año; y a esas bebidas se les atribuyen más de 4.400 muertes por año.
+\end{decir}
+
+\diapo{3}{Edulcorantes}{min 2:00}
+\senalar{``+200\%'' y ``1 de cada 4 niños''.}
+\begin{decir}
+La respuesta de la industria y de los consumidores fue reemplazar el azúcar por edulcorantes, y ese mercado crece todos los años. Lo que me interesa remarcar es que la población más joven no está exenta: en Estados Unidos, el consumo de edulcorantes en los chicos aumentó más de un 200\% entre 1999 y 2012, y hoy uno de cada cuatro niños los consume. O sea que la exposición empieza temprano, en plena etapa de desarrollo.
+\end{decir}
+
+\diapo{4}{Sacarosa y stevia}{min 2:45}
+\senalar{la tabla, fila por fila: aporte energético y glucemia.}
+\begin{decir}
+Entre todos los edulcorantes, elegimos la stevia porque es la que se percibe como más saludable, por su origen natural: se obtiene de las hojas de \textit{Stevia rebaudiana}, una planta de la familia de las Asteráceas.
+
+Si la comparamos con la sacarosa, que es el azúcar de mesa: la sacarosa es calórica y sube la glucemia después de comer, y su consumo excesivo se asocia con alteraciones metabólicas e inflamación. La stevia es prácticamente no calórica, tiene potenciales efectos antihiperglucemiantes, y experimentalmente se le describen propiedades antioxidantes y antiinflamatorias. Sobre el papel, es la alternativa ideal. La pregunta es qué pasa en el cerebro.
+\end{decir}
+
+\diapo{5}{Antecedentes: sacarosa}{min 3:30}
+\senalar{los tres antecedentes, de arriba hacia abajo.}
+\begin{decir}
+De la sacarosa ya sabemos bastante, en parte gracias a este mismo laboratorio. La exposición a sacarosa durante la etapa juvenil deja alteraciones que persisten en la adultez: más conducta de tipo ansioso, alteraciones de la memoria de reconocimiento y, según Reichelt y colaboradores, un déficit en la separación de patrones espaciales junto con menos proliferación celular en el giro dentado.
+
+Por eso, en este trabajo, la sacarosa es el \emph{tratamiento de referencia}: sabemos qué esperar de ella, y contra eso comparamos la stevia.
+\end{decir}
+
+\diapo{6}{Antecedentes: stevia}{min 4:00}
+\begin{decir}
+De la stevia sabemos mucho menos. El laboratorio mostró que el mismo extracto produce efectos persistentes sobre la función reproductiva y la conducta en ratas hembra. Pero sus efectos neurobiológicos a largo plazo en machos casi no se estudiaron. Ese es el vacío que viene a llenar esta tesina.
+\end{decir}
+
+\diapo{7}{Preguntas de investigación}{min 4:30}
+\senalar{las cuatro preguntas, numeradas.}
+\begin{decir}
+De ahí salen cuatro preguntas. Primero: ¿la stevia induce alteraciones que persisten después de dejar de consumirla? Segundo: ¿esos efectos se parecen a los de la sacarosa? Tercero: ¿modifica la neurogénesis del hipocampo? Y cuarto: ¿depende de la edad a la que se consume? Les pido que las tengan presentes, porque al final vuelvo a ellas.
+\end{decir}
+
+\diapo{8}{Hipótesis y objetivos}{min 5:15}
+\senalar{la hipótesis; después, el último objetivo específico.}
+\begin{decir}
+Nuestra hipótesis fue que la exposición a stevia induce efectos neurobiológicos a largo plazo que difieren de los de la sacarosa y que dependen de la etapa del desarrollo.
+
+El objetivo general es evaluar esos efectos y compararlos con los de la sacarosa. Los objetivos específicos siguen el orden de la charla: el consumo, la conducta de tipo ansioso, la memoria de reconocimiento, la separación de patrones, la neurogénesis y, por último, el aporte de bioingeniería: usar herramientas de análisis multivariado y de aprendizaje automático para ver si se pueden identificar perfiles conductuales.
+\end{decir}
+
+%=====================================================================
+\section*{Diseño y bebidas (diapositivas 9 a 12, unos 3 minutos y medio)}
+
+\diapo{9}{Diseño experimental}{min 6:45}
+\senalar{primero la línea ``Juvenil'', de PD25 a PD50 (barra de colores) y de PD50 a PD75 (``Solo agua''); después la línea ``Adulto''; por último la columna de la derecha.}
+\begin{decir}
+Este es el corazón del trabajo, así que me detengo. Usamos ratas macho Sprague-Dawley, tres por caja.
+
+Hay dos ventanas de edad. Los juveniles empiezan en el día postnatal 25, recién destetados; los adultos, en el día 75. Dentro de cada edad hay tres grupos: el control toma solo agua; los otros dos tienen dos botellas, agua y sacarosa al 10\%, o agua y extracto de stevia al 4\%, con acceso libre. Eso dura 25 días, y durante ese período registramos cuánto toman.
+
+Y acá está la clave del diseño: después vienen otros 25 días en los que todos toman solo agua. Recién entonces medimos. Lo que vamos a ver no es el efecto de estar consumiendo, sino lo que persiste.
+
+Al final, las mediciones: el \textit{open field} para la conducta de tipo ansioso, el NOR para la memoria de reconocimiento, la SLR para la separación de patrones y la inmunohistoquímica del giro dentado. El protocolo fue aprobado por el CICUAL del IByME.
+\end{decir}
+
+\diapo{10}{Las bebidas}{min 7:15}
+\senalar{los cinco pasos de la preparación, en orden.}
+\begin{decir}
+La stevia que usamos no es un edulcorante comercial: es un extracto acuoso de hojas secas, preparado en el laboratorio, sin aditivos. Se hierven 20 gramos de hojas en un litro de agua, se deja reposar, se filtra, se vuelve a hervir hasta reducir a 300 mililitros y se guarda en alícuotas. Cada alícuota se lleva a un litro, y eso es la bebida al 4\%. Las dos soluciones son dulces, pero solo la sacarosa aporta calorías.
+\end{decir}
+
+\diapo{11}{Composición del extracto}{min 7:45}
+\senalar{``Glucósidos de esteviol totales''; después fenoles y flavonoides.}
+\begin{decir}
+El extracto está caracterizado químicamente por la Universidad Nacional de Misiones. Tiene unos 5,5 miligramos por mililitro de glucósidos de esteviol, que son los que dan el dulzor, pero también fenoles, flavonoides y taninos, con actividad antioxidante. Esto importa para la interpretación: los efectos que vamos a ver son del extracto, no se pueden atribuir solo a los glucósidos.
+\end{decir}
+
+\diapo{12}{Prefieren lo dulce}{min 8:45}
+\senalar{el video: la rata que va a la botella endulzada.}
+\begin{decir}
+Antes de los números, una imagen: con las dos botellas en la caja, los animales eligen la endulzada. Lo que registramos es el volumen de cada botella, por caja, y lo expresamos en mililitros por gramo de peso por día. Para el consumo, la unidad experimental es la caja.
+\end{decir}
+
+%=====================================================================
+\section*{Consumo (diapositivas 13 a 16, unos 3 minutos)}
+
+\diapo{13}{Consumo durante el tratamiento}{min 9:30}
+\senalar{los ejes (días postnatales y consumo por gramo de peso); la línea roja llena; la línea verde llena al principio.}
+\begin{decir}
+Primero, cómo leer el gráfico. En el eje horizontal, los días; en el vertical, el consumo por gramo de peso. A la izquierda los juveniles, a la derecha los adultos. Ojo con la escala: en los juveniles llega a 1 y en los adultos a 0,3.
+
+La línea roja llena es la sacarosa: los animales la tomaron en gran cantidad, muy por encima del agua del control, en las dos edades y todos los días. La stevia, en verde, estuvo por encima del control solo al principio del tratamiento.
+\end{decir}
+
+\diapo{14}{Dosis según la edad}{min 10:15}
+\senalar{las barras de juveniles contra las de adultos, en cada color.}
+\begin{decir}
+Esto es importante para la discusión. Por gramo de peso, los juveniles tomaron entre 2,4 y 2,8 veces más que los adultos. O sea que, con acceso libre, los juveniles recibieron una dosis mucho mayor.
+
+¿Cuánto es eso para una persona? Usando la conversión por superficie corporal de la FDA, la sacarosa equivale a unas 12 veces, en juveniles, y 5 veces, en adultos, el máximo de azúcares libres que recomienda la OMS. La stevia, en cambio, queda por debajo de la ingesta diaria admisible: 0,8 y 0,3 veces. Es decir, es una dosis de stevia realista.
+\end{decir}
+
+\diapo{15}{Preferencia}{min 10:45}
+\senalar{los valores de preferencia de cada bebida.}
+\begin{decir}
+La preferencia, en cambio, no dependió de la edad: la sacarosa representó un 95\% del líquido que tomaron, y la stevia, entre un 75 y un 80\%. Entonces los juveniles no toman más porque les guste más, sino por su edad.
+\end{decir}
+
+\diapo{16}{Después del tratamiento}{min 11:30}
+\senalar{la línea azul del control (100\%); la línea verde punteada (stevia juvenil): primero abajo, después arriba.}
+\begin{decir}
+Cuando se retiran los endulzantes, todos toman solo agua. Acá el consumo de agua está como porcentaje del control de su edad; la línea azul es el 100\%. Las punteadas son los juveniles y las llenas, los adultos.
+
+Los adultos no cambian. Pero la stevia juvenil, en verde punteado, primero toma un 25\% menos de agua que su control y, a partir del día 11, un 25\% más. La sacarosa juvenil vuelve de a poco a los valores del control. Es la primera señal de algo que se va a repetir en toda la charla: la exposición juvenil deja marcas que la adulta no deja.
+\end{decir}
+
+%=====================================================================
+\section*{\textit{Open field} (diapositivas 17 a 21, unos 5 minutos)}
+
+\diapo{17}{\textit{Open field}: la prueba}{min 12:45}
+\senalar{las tres zonas en el esquema: central, intermedia y periférica.}
+\begin{decir}
+Pasamos a la conducta. La primera prueba es el \textit{open field}, y se basa en un conflicto. Para la rata, el centro de una arena abierta es un lugar nuevo que le dan ganas de explorar, pero también es un lugar expuesto, sin resguardo. Las paredes, en cambio, la protegen. Por eso, espontáneamente, tiende a quedarse cerca de las paredes. Cuánto se anima a ir al centro refleja el balance entre explorar y evitar: más exploración del centro indica menos conducta de tipo ansioso. De hecho, la prueba está validada con fármacos: los ansiolíticos aumentan la exploración del centro.
+
+La arena es de 75 por 75 centímetros, cada animal está 5 minutos, y el piso se divide en tres zonas: central, intermedia y periférica. En cada zona medimos entradas, tiempo y distancia.
+\end{decir}
+
+\diapo{18}{ANY-maze: cómo se cuantificó la conducta}{min 13:45}
+\senalar{``Video de la prueba''; el camino de arriba (seguimiento y recorrido); el camino de abajo (``tecla''); la frase de abajo, ``Por qué a mano''.}
+\begin{decir}
+Esta diapositiva vale para las tres pruebas, y es parte del aporte de bioingeniería, así que me detengo.
+
+De cada video salen dos tipos de medidas. Arriba, el análisis automatizado: el software ANY-maze sigue la posición del animal cuadro a cuadro y nos da la distancia recorrida, las entradas a cada zona y la distancia en cada zona.
+
+Abajo, el análisis manual a ciegas. Un experimentador, sin saber a qué grupo pertenece el animal, mira el video y mantiene apretada una tecla mientras ocurre la conducta: la exploración de cada objeto, definida como el hocico a 2 centímetros o menos, y el \textit{rearing}.
+
+¿Por qué a mano? Porque que el animal esté cerca del objeto, o se pare sobre él, no es exploración. El software sabe dónde está el animal, pero no qué está haciendo.
+\end{decir}
+
+\diapo{19}{\textit{Open field}: resultados}{min 15:00}
+\senalar{panel A (distancia total, todas las barras iguales); paneles B y C (barras verdes altas en las dos edades; roja baja en juveniles); paneles E y F.}
+\begin{decir}
+Los resultados. Primero, el panel A: la distancia total es igual en los seis grupos. Eso es importante, porque significa que lo que sigue no es que se muevan más o menos: es \emph{dónde} se mueven.
+
+En los paneles B y C, las zonas centrales. Las barras verdes, la stevia, están muy por encima del control en las dos edades: más entradas y más distancia en el centro. En el panel D también visitan más zonas: recorren la arena entera. En términos de conducta, los animales que tomaron stevia se animan más a la zona expuesta. En cambio, la sacarosa juvenil, en rojo, queda por debajo de su control: esos animales evitan el centro y se quedan más cerca de las paredes, que es la conducta típica de un animal más ansioso. En la zona 1 sola, a la derecha, el efecto va en el mismo sentido, pero más débil.
+\end{decir}
+
+\diapo{20}{\textit{Open field}: \textit{rearing}}{min 15:30}
+\senalar{las barras de juveniles (roja y verde bajas); en adultos, solo la verde.}
+\begin{decir}
+El \textit{rearing} es cuando la rata se para sobre las patas traseras: es su forma de levantar la cabeza y relevar el entorno, de juntar información de lo que la rodea. Por eso lo interpretamos como una medida de exploración. En los juveniles, los dos endulzantes lo redujeron; en los adultos, solo la stevia. Es decir, esos animales exploran menos el ambiente en sentido vertical.
+\end{decir}
+
+\diapo{21}{\textit{Open field}: conclusiones}{min 16:30}
+\senalar{la frase con la flecha, al final.}
+\begin{decir}
+Entonces, en el \textit{open field}: la stevia aumenta la exploración del centro en las dos edades, lo que indica un efecto de tipo ansiolítico a largo plazo, y reduce la exploración vertical. La sacarosa juvenil va en el sentido opuesto: un efecto de tipo ansiogénico.
+
+Traducido a conducta: un mes después de haber dejado de consumirla, los animales que tomaron stevia evitan menos los lugares expuestos, pero relevan menos el entorno parándose. Los que tomaron sacarosa de jóvenes son más cautelosos. Y quiero subrayar el ``de tipo'': es una alteración de la conducta respecto del control, no un beneficio. Un animal que evita menos un lugar expuesto no está necesariamente mejor.
+
+Cambió la conducta de tipo ansioso. ¿Qué pasa con la memoria?
+\end{decir}
+
+%=====================================================================
+\section*{NOR (diapositivas 22 a 27, unos 5 minutos)}
+
+\diapo{22}{Reconocimiento de objeto novedoso}{min 18:15}
+\senalar{las fases (habituación, T1, T2--T4); después la fórmula de la tasa.}
+\begin{decir}
+El NOR estudia la memoria de reconocimiento: la capacidad de recordar que algo ya se vio. Es el componente ``qué'' de la memoria episódica. Se sabe que depende sobre todo de la corteza perirrinal, y en menor medida del hipocampo; esto va a importar en la discusión.
+
+La prueba se basa en que los roedores, espontáneamente, exploran más un objeto nuevo que uno conocido. Si el animal recuerda el objeto que ya vio, se va a dedicar al nuevo. Si no hay preferencia por lo nuevo, es porque trata a los dos como desconocidos: la memoria de reconocimiento está alterada.
+
+El protocolo: tres días de habituación sin objetos. Después, la fase de muestreo, T1, con dos objetos idénticos. Y después tres ensayos de elección, en los que uno de los objetos se reemplaza por uno nuevo: a las 2 horas, a las 24 horas y a los 7 días. Ese intervalo entre la muestra y la prueba se llama ITI.
+
+Medimos la tasa de exploración: el tiempo en el objeto nuevo dividido por el tiempo total. Un valor de 0,5 significa que explora los dos por igual, que no los distingue; por encima de 0,5, que reconoce la novedad.
+\end{decir}
+
+\diapo{23}{NOR: fase de muestreo}{min 19:00}
+\senalar{las barras llenas contra las rayadas en cada grupo (iguales); los juveniles contra los adultos.}
+\begin{decir}
+Antes de los resultados de memoria, un control que considero clave. En T1 hay dos objetos idénticos: es la fase en la que el animal adquiere la memoria, y no debería preferir ninguno.
+
+Y eso es lo que se ve: el tratamiento no cambió cuánto exploraron, y no hubo preferencia por ningún lado. Los juveniles exploraron más que los adultos, pero por igual en todos los tratamientos. Esto quiere decir que si después aparece una diferencia en los ensayos de elección, se debe a la memoria, no a que el animal haya explorado menos o haya estado menos motivado.
+\end{decir}
+
+\diapo{24}{NOR, ITI 2 h: memoria a corto plazo}{min 19:45}
+\senalar{la barra roja de juveniles y la barra verde de adultos, cada una con su corchete al control azul.}
+\begin{decir}
+A las 2 horas, memoria a corto plazo. Los juveniles expuestos a sacarosa, en rojo, y los adultos expuestos a stevia, en verde, tuvieron una tasa menor que la de su control. En términos de conducta: dos horas después de haber visto el objeto, esos animales exploran el conocido casi tanto como el nuevo, como si no lo recordaran. Es una alteración de la memoria de reconocimiento a corto plazo.
+\end{decir}
+
+\diapo{25}{NOR, ITI 24 h: memoria a largo plazo}{min 20:15}
+\senalar{en juveniles, la barra roja y la verde contra la azul.}
+\begin{decir}
+A las 24 horas, memoria a largo plazo: para recordar al día siguiente, la memoria tiene que haberse consolidado. Acá los afectados son los juveniles: tanto la sacarosa como la stevia tuvieron una tasa menor que la de su control, es decir que al día siguiente no reconocen el objeto. En los adultos no hubo diferencias.
+\end{decir}
+
+\diapo{26}{NOR, ITI 7 días: memoria consolidada}{min 20:45}
+\senalar{la barra roja de juveniles; la verde, igual al control.}
+\begin{decir}
+A los 7 días, la memoria consolidada, la más duradera: el control todavía recuerda un objeto que vio una sola vez, hace una semana. Solo la sacarosa juvenil la pierde. La stevia no difirió de su control en ninguna de las dos edades: esos animales conservan el recuerdo.
+\end{decir}
+
+\diapo{27}{NOR: conclusiones}{min 21:45}
+\senalar{la tabla, fila por fila: la sacarosa juvenil con tres flechas; la stevia con una flecha cada una.}
+\begin{decir}
+Resumido en una tabla. La sacarosa juvenil altera la memoria en los tres intervalos: corto plazo, largo plazo y consolidada. La sacarosa adulta no la altera. La stevia altera una sola demora: en los adultos, el corto plazo; en los juveniles, el largo plazo. Y ninguna de las dos edades de stevia afecta la memoria consolidada.
+
+Traducido a conducta: el animal que tomó sacarosa de joven no logra reconocer lo que ya conoce, a ninguna distancia en el tiempo. La stevia produce un olvido puntual, en un solo intervalo, y el recuerdo de largo plazo se conserva. Esto es lo que nos impide decir que la stevia es inocua: hay alteraciones, pero son más acotadas que las de la sacarosa.
+
+El NOR mide memoria de objetos. La siguiente prueba hace una pregunta más fina: ¿el animal puede distinguir dos lugares parecidos?
+\end{decir}
+
+%=====================================================================
+\section*{SLR (diapositivas 28 a 33, unos 4 minutos)}
+
+\diapo{28}{La prueba SLR}{min 23:30}
+\senalar{el esquema: día 1 con tres objetos; día 2 con dos, arriba la d-SLR (separados) y abajo la s-SLR (cercanos); después, la flecha de demanda cognitiva y la fórmula del índice.}
+\begin{decir}
+La SLR, reconocimiento espontáneo de posición, evalúa la separación de patrones: la capacidad de distinguir dos experiencias o recuerdos muy parecidos. Un ejemplo cotidiano: recordar dónde dejaste el auto hoy, en el mismo estacionamiento de todos los días, sin confundirlo con dónde lo dejaste ayer. Las dos situaciones se parecen mucho, y aun así hay que guardarlas como recuerdos distintos.
+
+Esa función la cumple el giro dentado, una región del hipocampo sobre la que vuelvo en la parte de neurogénesis. Cuando la discriminación es difícil, depende en particular de las neuronas nuevas que se generan ahí. Por eso es la prueba que conecta con la histología.
+
+El día 1, el animal explora tres objetos iguales. Al día siguiente quedan dos: uno en una posición familiar y otro en una posición nueva. Hay dos configuraciones. En la d-SLR, los objetos están separados: es fácil, baja demanda. En la s-SLR, están cerca: es difícil, alta demanda, y depende más de las neuronas nuevas. Cada animal hizo una sola configuración.
+
+Medimos el índice de discriminación: la diferencia entre el tiempo en la posición nueva y en la familiar, dividida por el total. Mayor que cero significa que el animal se da cuenta de que un objeto cambió de lugar y va a investigarlo. Cero significa que trata las dos posiciones como iguales: no distingue el lugar nuevo del conocido.
+\end{decir}
+
+\diapo{29}{SLR: fase de muestreo}{min 24:00}
+\senalar{las barras de los grupos con endulzantes, iguales o más altas que las azules.}
+\begin{decir}
+De nuevo, primero el control. El día 1, los grupos con endulzantes no exploraron menos que los controles: en la configuración separada, todos igual; en la cercana, la sacarosa juvenil y la stevia adulta exploraron incluso más.
+\end{decir}
+
+\diapo{30}{SLR: distancia el día 1}{min 24:15}
+\begin{decir}
+Y tampoco se movieron menos: en la s-SLR, los grupos con endulzantes recorrieron más distancia. Así que, si después discriminan peor, no es por falta de exploración ni de actividad.
+\end{decir}
+
+\diapo{31}{d-SLR: objetos separados}{min 24:45}
+\senalar{la barra roja de juveniles, por debajo de cero.}
+\begin{decir}
+Con la tarea fácil, los objetos separados: solo la sacarosa juvenil alteró la discriminación. Fíjense que su índice está incluso por debajo de cero: esos animales no registran que el objeto cambió de lugar, aun cuando el cambio es grande. En los adultos no hubo diferencias, y la stevia juvenil quedó igual que su control.
+\end{decir}
+
+\diapo{32}{s-SLR: objetos cercanos}{min 25:15}
+\senalar{las dos barras rojas, juvenil y adulta; después, las verdes, iguales al control.}
+\begin{decir}
+Con la tarea difícil, los objetos cercanos: la sacarosa alteró la discriminación en las dos edades, juvenil y adulta. Es decir, cuando las dos posiciones se parecen mucho, los animales que tomaron sacarosa las confunden, aunque la hayan tomado de adultos. La stevia no la alteró en ninguna edad: esos animales distinguen las posiciones como el control.
+\end{decir}
+
+\diapo{33}{SLR: conclusiones}{min 26:00}
+\begin{decir}
+Entonces: la sacarosa juvenil altera la memoria espacial en las dos tareas, y la sacarosa adulta solo en la difícil, la que más depende de la neurogénesis. La stevia no alteró la separación de patrones, en ninguna edad ni en ninguna demanda. Traducido a conducta: después de la sacarosa, los animales confunden lugares parecidos; después de la stevia, no.
+
+Como la separación de patrones depende de la neurogénesis del giro dentado, nos preguntamos si estos efectos conductuales se acompañan de cambios en las células del giro dentado.
+\end{decir}
+
+%=====================================================================
+\section*{Neurogénesis (diapositivas 34 a 38, unos 4 minutos)}
+
+\diapo{34}{Neurogénesis en el giro dentado}{min 27:30}
+\senalar{la cascada, de izquierda a derecha; después, los tres marcadores.}
+\begin{decir}
+Primero, qué es el giro dentado. El hipocampo es la estructura del cerebro clave para la memoria, en especial la espacial. El giro dentado es una región del hipocampo y funciona como su puerta de entrada: recibe la información que llega desde la corteza, y ahí se separan los patrones, es decir, dos experiencias parecidas quedan guardadas como recuerdos distintos.
+
+Y tiene algo especial: es una de las pocas regiones del cerebro donde se siguen generando neuronas durante toda la vida. Las células progenitoras proliferan, se diferencian en neuroblastos y neuronas inmaduras, y maduran hasta integrarse al circuito. Mientras son jóvenes, esas neuronas nuevas son más excitables, y se considera que son clave para separar recuerdos parecidos.
+
+Estudiamos dos etapas. La proliferación, con PCNA o Ki67, que marcan células que se están dividiendo. Y las neuronas inmaduras, con DCX. Cuando una célula tiene las dos marcas, es un neuroblasto que todavía se divide.
+
+Con la sacarosa usamos PCNA, y con la stevia, Ki67, porque el anticuerpo de PCNA se venció. Los dos marcan lo mismo: células en proliferación.
+\end{decir}
+
+\diapo{35}{Cuantificación}{min 28:15}
+\senalar{la imagen de la derecha, la línea blanca que delimita el área en un labio.}
+\begin{decir}
+Cómo se cuantificó: cortes coronales del hipocampo dorsal, 5 cortes por animal, separados por 280 micrones para recorrerlo entero sin contar dos veces la misma célula. Se marcan con anticuerpos fluorescentes, se fotografían en un microscopio confocal con los mismos parámetros en todas las muestras y, en Fiji, se delimita el área de la zona subgranular, que es esta línea blanca, y se cuentan las células positivas. El resultado se expresa en células por milímetro cuadrado.
+\end{decir}
+
+\diapo{36}{Inmunofluorescencia}{min 28:30}
+\senalar{las flechas en la columna del control juvenil.}
+\begin{decir}
+Así se ven: proliferación en verde, DCX en rojo. Las flechas marcan células con las dos marcas. Ya a simple vista, los grupos sacarosa tienen menos células marcadas en verde.
+\end{decir}
+
+\diapo{37}{Neurogénesis: control y sacarosa}{min 29:15}
+\senalar{panel A (rojas más bajas); panel B (rojas más bajas); panel C (sin diferencias).}
+\begin{decir}
+Resultados previos demostraron lo siguiente con la sacarosa. En el panel A, la proliferación baja en las dos edades. En el panel B, los neuroblastos que todavía se dividen también bajan en las dos edades. Y en el panel C, el total de neuronas inmaduras no cambia.
+
+Fíjense la coherencia con la conducta: la s-SLR, la tarea que depende de la neurogénesis, estaba alterada en las dos edades, y la proliferación también baja en las dos edades.
+\end{decir}
+
+\diapo{38}{Neurogénesis: control y stevia}{min 30:00}
+\senalar{panel A (sin diferencias); panel B, la barra verde de stevia juvenil, más alta.}
+\begin{decir}
+En esta etapa estudiamos qué pasa con la stevia. Promediamos los 5 cortes de cada animal y, como hay un solo grupo control, comparamos los tres grupos con un ANOVA de una vía.
+
+En el panel A, la proliferación no cambia. Pero en el panel B, la stevia juvenil tiene más neuronas inmaduras que el control y que la stevia adulta. Es el patrón opuesto al de la sacarosa: la sacarosa baja la proliferación; la stevia no la toca, pero deja más neuronas inmaduras. Eso sugiere que actúa en una etapa posterior a la división: diferenciación, supervivencia o maduración.
+\end{decir}
+\duda{¿Se aclara que estos resultados no están en la tesina? Lo recomendado es decirlo, porque el jurado leyó el escrito, donde la inmunohistoquímica es solo de control y sacarosa, y alguien lo va a notar. Frase propuesta, al empezar la diapositiva: ``Estos resultados no llegaron a incluirse en el escrito, porque los terminamos después de la entrega, pero los quería mostrar porque completan la pregunta sobre la stevia''. Hasta que Sol responda, no decirla: Sol pidió no poner ``después de la tesina'' en las diapositivas.}
+
+%=====================================================================
+\section*{Análisis multivariado (diapositivas 39 a 44, unos 3 minutos)}
+
+\diapo{39}{Análisis multivariado}{min 30:30}
+\senalar{``117 animales $\times$ 5 medidas''; los tres métodos con su pregunta.}
+\begin{decir}
+Hasta acá analizamos cada medida por separado. El aporte de bioingeniería es mirarlas todas juntas y preguntarnos: ¿se puede identificar el grupo de un animal a partir de su perfil? Lo hicimos con la SLR, que es la prueba con todas las medidas de cada animal: 117 animales y 5 medidas. Tres métodos, cada uno con su pregunta.
+\end{decir}
+
+\diapo{40}{Qué hace cada método}{min 31:00}
+\begin{decir}
+El PCA resume las medidas que varían juntas en pocos ejes. El clustering agrupa a los animales por parecido, sin saber su tratamiento. Y el Random Forest aprende con unos animales y predice el grupo de otros que nunca vio: si acierta más que el azar, las medidas llevan información del tratamiento.
+\end{decir}
+
+\diapo{41}{PCA: dos dimensiones}{min 31:30}
+\senalar{el eje horizontal (CP1) y el vertical (CP2); en el panel B, la barra larga del DI en CP2.}
+\begin{decir}
+El PCA muestra que las cinco medidas se resumen en dos dimensiones. El eje horizontal es cuánto explora el animal; el vertical, cuánto discrimina la posición nueva. Y son independientes: explorar más no implica discriminar mejor.
+\end{decir}
+
+\diapo{42}{PCA: dónde queda cada grupo}{min 32:00}
+\senalar{los símbolos grandes rojos, abajo; los verdes, a la altura de los azules.}
+\begin{decir}
+Los grupos sacarosa quedan abajo, en el eje de la discriminación: discriminan menos. La stevia queda a la altura de los controles: se separa por cuánto explora, no por cuánto discrimina. Y el clustering no agrupa a los animales por tratamiento: los efectos existen, pero no definen grupos separados.
+\end{decir}
+
+\diapo{43}{Random Forest}{min 32:30}
+\senalar{la diagonal de la matriz; en el panel B, la barra del DI.}
+\begin{decir}
+El Random Forest reconoce el grupo por encima del azar: acierta un 30\%, cuando el azar con seis grupos es 17\%, y una prueba de permutación confirma que no es casualidad. La medida que más pesa es el índice de discriminación. El grupo mejor reconocido es la sacarosa juvenil; el peor, la stevia juvenil, que se confunde con los demás.
+\end{decir}
+
+\diapo{44}{Random Forest: de a dos tratamientos}{min 33:00}
+\senalar{los dos 0,67; después, el recaudo de abajo.}
+\begin{decir}
+Comparando de a dos, el modelo distingue cada endulzante del control con una exactitud de 0,67, frente a 0,50 del azar. Son efectos reales, pero sutiles, como se espera de una intervención nutricional. Un recaudo metodológico: saqué del modelo la distancia del día 1, porque permitía identificar la cohorte del animal, no su tratamiento.
+\end{decir}
+
+%=====================================================================
+\section*{Discusión y conclusiones (diapositivas 45 a 50, unos 4 minutos)}
+
+\diapo{45}{Discusión: conducta de tipo ansioso}{min 33:45}
+\begin{decir}
+Para discutir, me quedo con lo central. En la conducta de tipo ansioso, lo interesante es el perfil temporal. Mientras consumen stevia, los machos juveniles no cambian su conducta de tipo ansioso; el efecto de tipo ansiolítico aparece a largo plazo. En hembras, el mismo extracto ya es ansiolítico durante la exposición. Y la sacarosa hace lo inverso: es ansiolítica mientras se consume y ansiogénica a largo plazo. Eso sugiere mecanismos distintos.
+\end{decir}
+
+\diapo{46}{Discusión: memoria de reconocimiento}{min 34:15}
+\begin{decir}
+En la memoria, casi todos los trabajos la miden mientras el animal todavía consume, con resultados dispares; nosotros la medimos a largo plazo. Las alteraciones de la stevia son más acotadas que las de la sacarosa. Una pista para el mecanismo: durante la exposición juvenil, la stevia aumenta la calretinina en la corteza prefrontal medial, y estas interneuronas modulan los circuitos de memoria. Queda por ver si ese cambio persiste.
+\end{decir}
+
+\diapo{47}{Discusión: SLR y neurogénesis}{min 35:00}
+\begin{decir}
+En la separación de patrones y la neurogénesis está la historia más coherente: la sacarosa altera la s-SLR y baja la proliferación en las dos edades, en línea con lo descripto por Reichelt y colaboradores. La stevia no altera la separación de patrones y, en juveniles, aumenta las neuronas inmaduras. Y como el NOR depende menos de la neurogénesis, eso explicaría, al menos en parte, por qué la stevia altera el NOR y no la SLR.
+\end{decir}
+
+\diapo{48}{Discusión general}{min 35:30}
+\senalar{la reflexión integradora, abajo.}
+\begin{decir}
+En conjunto, los efectos de los dos endulzantes trascienden el período de consumo, y la etapa juvenil aparece como una ventana de particular susceptibilidad: en el consumo de agua, en la amplitud de los efectos de la sacarosa y en la neuroplasticidad con la stevia.
+\end{decir}
+
+\diapo{49}{Conclusiones}{min 36:15}
+\senalar{las cuatro conclusiones, una por una.}
+\begin{decir}
+Vuelvo a las preguntas del principio. Uno: la stevia no reproduce las alteraciones de la sacarosa en la memoria consolidada ni en la separación de patrones. Dos: sin embargo, no es inocua: produce un efecto de tipo ansiolítico y alteraciones acotadas de la memoria de reconocimiento, que persisten. Tres: la etapa juvenil es una ventana de mayor susceptibilidad, en parte, probablemente, porque los juveniles consumen más por gramo de peso. Y cuatro: los dos endulzantes actúan sobre etapas distintas de la neurogénesis.
+\end{decir}
+
+\diapo{50}{En síntesis}{min 37:15}
+\senalar{la tabla, primero la columna de stevia y después la de sacarosa.}
+\begin{decir}
+En síntesis, la stevia no es equivalente al azúcar, pero tampoco es neutra para el cerebro en desarrollo. Esto muestra la importancia de considerar la edad de exposición al evaluar los efectos a largo plazo de lo que comemos.
+
+Y quiero cerrar con una conclusión más, que para mí es importante: hace falta más investigación. Que la stevia sea natural y no aporte calorías no alcanza para decir que es segura, sobre todo durante el desarrollo, que es cuando más se consume por gramo de peso. Falta estudiarla en hembras, a distintas dosis, y entender los mecanismos, antes de recomendarla como reemplazo del azúcar en chicos.
+
+Quiero agradecer a la Dra. Sol Kruse, al Laboratorio de Neurobiología del IByME y al ITBA. Muchas gracias; quedo a disposición para sus preguntas.
+\end{decir}
+\senalar{dejar esta diapositiva en pantalla durante las preguntas.}
+
+\section*{Dudas para Sol}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Inmunohistoquímica de la stevia (diapositiva 38).} ¿Se dice en voz alta que estos resultados no están en el escrito? Recomendación: sí, en una frase, porque el jurado tiene la tesina y va a notar la diferencia (ver el recuadro de la diapositiva 38).
+\item \textbf{``Hace falta más investigación'' (diapositiva 50).} Por ahora solo se dice en voz alta. ¿Lo sumamos como quinta conclusión en la diapositiva 49?
+\end{enumerate}
+
+\section*{Si vas largo de tiempo}
+Los minutos marcados suman unos 37: el texto hablado son 29 a 32 minutos y el resto son pausas, cambios de diapositiva y el video. Cronometralo en un ensayo en voz alta. Si pasás de 40, recortá así, sin tocar los resultados de memoria:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Diapositivas 10 y 11: una sola frase cada una (``extracto preparado en el laboratorio, caracterizado químicamente'').
+\item Diapositiva 15: saltearla con una frase dicha en la 14.
+\item Diapositiva 30: una frase dicha en la 29.
+\item Diapositivas 40 y 41: decir los métodos solo en la 39 y pasar directo a dónde queda cada grupo.
+\item Diapositivas 45 a 47: elegir dos ideas y nombrar la tercera.
+\end{itemize}
+
+\section*{Respuestas cortas para las preguntas más probables}
+\begin{description}[leftmargin=0pt,itemsep=3pt,font=\normalfont\bfseries]
+\item[¿La dosis es relevante para una persona?] Con la conversión por superficie corporal de la FDA, la stevia queda por debajo de la ingesta diaria admisible (0,8 y 0,3 veces) y la sacarosa equivale a 12 y 5 veces el máximo de la OMS. Diapositiva 14.
+\item[¿El déficit de memoria no es falta de exploración?] No: en T1 del NOR el tratamiento no cambió la exploración (p = 0,96) y el día 1 de la SLR los grupos con endulzantes exploraron y se movieron igual o más. Diapositivas 23, 29 y 30.
+\item[¿``Ansiolítico'' significa que la stevia es buena?] No: es una alteración de la conducta respecto del control. La distancia total no cambió, cambió dónde exploran, y además bajó el \textit{rearing}.
+\item[¿Por qué la stevia afecta el NOR y no la SLR?] La SLR depende de la neurogénesis del giro dentado; el NOR depende menos. Durante la exposición, la stevia cambia la calretinina en la corteza prefrontal medial.
+\item[¿Por qué solo machos?] En hembras el laboratorio ya había descripto efectos del mismo extracto; faltaban los machos a largo plazo. Las hembras a largo plazo quedan como perspectiva.
+\item[¿Por qué Ki67 con la stevia y PCNA con la sacarosa?] Miden lo mismo, la proliferación; el anticuerpo de PCNA se venció.
+\item[¿Una exactitud de 0,30 no es baja?] El azar con seis grupos es 0,17 y la permutación da p = 0,006. El objetivo no era clasificar bien, sino saber si las medidas llevan información del tratamiento.
+\item[¿Cuál es tu aporte de bioingeniería?] La cuantificación de la conducta con ANY-maze y el registro a ciegas, el recuento en Fiji y el análisis multivariado en Python, con validación cruzada y pruebas de permutación.
+\end{description}
+Las respuestas completas están en \textit{Preguntas probables del jurado}. Las limitaciones, la hipótesis, los objetivos y las perspectivas están en las diapositivas de respaldo (52 a 56).
+
+\end{document}
