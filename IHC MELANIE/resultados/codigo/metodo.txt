@@ -1,0 +1,45 @@
+CÓMO SE HIZO LA CUANTIFICACIÓN
+Se siguió el "Protocolo de cuantificación en Fiji" (texto y figura final). La medición la hizo un programa con un mismo criterio para todas las imágenes; no es un conteo manual. Cada medida se puede verificar en la carpeta "superposiciones":
+- Izquierda: la ROI de PCNA (GCL/SGZ, en blanco) y los núcleos contados (círculos violetas).
+- Derecha: la ROI de DCX (GCL/SGZ en blanco + capa molecular en celeste), los píxeles DCX+ en amarillo y el cuadrado de fondo en verde.
+
+QUÉ PIDE EL PROTOCOLO Y CÓMO SE CUMPLIÓ
+1. Imágenes con los mismos parámetros y calibradas en µm. Se usaron solo las de 20x: objetivo UPLSAPO 20x (apertura numérica 0,75), microscopio Olympus IX81-DSU, exposición DAPI 0,03 s, PCNA 0,3 s y DCX 3 s, iguales en todas las fotos. La calibración es de 0,65 µm/píxel (1024 × 1024 píxeles, 16 bits), así que las áreas quedan en µm². Las mediciones de intensidad de DCX se hicieron en Fiji abriendo cada .vsi con el plugin oficial de Olympus (EvidentViewer 2.6.3); con Bio-Formats los valores son idénticos.
+2. Separación de canales. C0 = DAPI (UV); C1 = PCNA (RFP; cumple el papel de Ki67 en el protocolo); C2 = DCX (Cy5). Brillo y contraste no se modificaron para medir.
+3. ROI de PCNA = GCL + SGZ, cada labio por separado. La capa granular se delimitó con DAPI, como la banda continua de núcleos densos: imagen suavizada, dividida por su fondo (apertura morfológica, equivalente al "rolling ball" de Fiji) y umbral de Otsu. La ROI es la GCL más 5 µm de borde, más una franja de 25 µm del lado del hilus, que es la zona subgranular (ver el punto 7 para saber cómo se identifica el lado del hilus). Las neuronas DCX+ se cuentan en esta misma ROI.
+4. Área de la ROI en µm² y en mm² (µm² / 1.000.000).
+5. Conteo de células PCNA+. Se contaron solo los núcleos claramente positivos, es decir los "puntos muy brillosos". Este canal tiene una marca débil en todos los núcleos neuronales y, sobre ella, algunos núcleos mucho más intensos, a menudo en grupitos en la SGZ junto a las células DCX+. Criterio: un núcleo (máximo local) cuenta si su intensidad sobre el fondo es al menos 2,5 veces la mediana de los núcleos vecinos del mismo labio (radio de 50 µm). El 2,5 sale de la distribución: los núcleos comunes llegan hasta unas 2 veces la mediana y desde 2,5 hay una cola aparte. El mismo criterio se aplicó a todas las muestras. Si dos núcleos de un grupito están muy pegados (menos de ~7 µm), pueden contarse como uno.
+6. Normalización: PCNA+ / mm² = n / área de la ROI (µm²) × 10⁶.
+6b. Neuronas DCX+ (pedido de Sol). Se contaron los somas DCX+ dentro de la ROI GCL/SGZ con un detector de manchas del tamaño de un soma (~10 µm), que responde poco a las dendritas finas. Un soma cuenta si su señal sobre el fondo supera 8 veces el ruido de esa misma imagen (desvío robusto). Así el criterio no depende del nivel de fondo, que es más alto en los controles. Los somas pegados se separan si sus centros están a más de ~8 µm. Densidad = n / área de la ROI × 10⁶. En las superposiciones son los círculos naranjas.
+6c. PCNA+/DCX+ (como en la tesis). Son los núcleos PCNA+ muy brillantes que caen sobre un soma DCX+.
+7. ROI de DCX = GCL + SGZ + capa molecular (ML), como en la figura del protocolo ("ROI DCX: incluye GCL + SGZ y las dendritas DCX+ que se proyectan hacia la Molecular Layer"). La ML es la franja de 100 µm del lado opuesto al hilus; las dendritas DCX+ detectadas no pasan de unos 90 µm. Para saber de qué lado está el hilus se usó, en este orden: el otro labio (el hilus está entre los dos); el lado con los somas DCX+ (están en la SGZ); el lado con más neuronas (el hilus las tiene y la ML casi no). La columna "Lado de la ML según" dice cuál se usó en cada labio, y los casos sin el otro labio se revisaron a ojo. La columna "DCX: área positiva solo GCL/SGZ" da el mismo valor con la ROI de PCNA, por si se prefiere el criterio del párrafo "Methods" del protocolo (que dice GCL/SGZ).
+8. Umbral de DCX con el mismo método en todas las imágenes: un píxel es DCX+ si su señal es ≥ 1,5 veces el fondo local del canal DCX (apertura morfológica de 40 µm).
+9. Mediciones: Area, Area fraction (%), Mean gray value, Integrated density (= media × área, como la IntDen de Fiji), Min y Max, y la etiqueta de la imagen.
+10. Variable principal de DCX: % de área DCX+ = píxeles DCX+ de la ROI / píxeles de la ROI × 100.
+11. Fondo (como dice el protocolo: "una pequeña región sin señal específica dentro de la misma imagen"). Para cada labio se tomó un cuadrado de 40 µm al lado del labio: su borde queda a menos de 20 µm de la ROI, fuera de cualquier ROI y con como máximo 1 % de píxeles DCX+. Si hay varios lugares posibles, se elige el más cercano al centro del labio. En las superposiciones es el recuadro verde "fondo L1" / "fondo L2".
+MFI corregida = media de la ROI − media del cuadrado de fondo de ese labio.
+ATENCIÓN: la MFI corregida da negativa en la mayoría de los labios. El campo circular del microscopio está más iluminado en el centro (en el tejido sin DCX, el centro brilla ~35 % más que el borde). El cuadrado suele caer en el hilus, cerca del centro, mientras que la ROI llega hasta los bordes más oscuros del campo. Además, la señal DCX ocupa solo el 1–9 % del área de la ROI, así que sube poco la media.
+Como referencia, las dos últimas columnas de "Por labio" dan el fondo tomado del tejido sin señal a la misma distancia del centro del campo que la ROI (en anillos de 13 µm) y la MFI que da con él. Con ese fondo, la MFI sí sigue a la cantidad de DCX.
+D. Planilla por imagen con las variables pedidas y promedio por animal (el animal es la unidad experimental).
+
+IMÁGENES ELEGIDAS
+Por animal, las 5 imágenes a 20x más claras: con los labios visibles, enfocadas y sin pliegues, desgarros ni restos sobre el corte. Adultos 5, Adultos 6 y C3R2 tienen solo 4 imágenes útiles a 20x. La hoja "Imágenes revisadas" dice cuáles se descartaron y por qué.
+
+LABIOS
+Regla de Sol: el labio de la izquierda de la imagen es el inferior. Con dos labios, el hilus queda entre ellos, así que el labio izquierdo tiene la capa molecular a su izquierda. Por eso se usó: capa molecular a la izquierda = inferior; a la derecha = superior. Esto vale también cuando hay un solo labio en la imagen.
+Cuando los labios están uno arriba del otro (la capa molecular queda más arriba o abajo que al costado), la regla no se aplica y la columna dice "a confirmar". Revisar esos casos en la superposición y corregir la columna (en amarillo); la hoja "Por animal y labio" se actualiza sola.
+Si un labio está cortado por el borde del campo circular, se midió la parte visible ("Labio cortado").
+
+COMPARACIÓN CON LA TESIS
+Las fotos de la tesis son del mismo microscopio y con el mismo objetivo de 20x (campo circular). El DCX se ve igual: somas en la SGZ con dendritas hacia la capa molecular. El PCNA no: en la tesis aparecen células sueltas brillantes sobre la GCL oscura; acá todos los núcleos granulares están marcados, con algunos mucho más intensos encima.
+En la tesis el conteo fue manual, en un área fija alrededor de la SGZ (todos los valores son múltiplos de 105, lo que corresponde a ~0,0095 mm²). Acá el área es toda la GCL/SGZ, así que las densidades por mm² no son comparables directamente; la hoja "Comparación con la tesis" compara también el número de células por imagen.
+
+DE LA IMAGEN AL ANIMAL
+Por imagen se suman los dos labios:
+- PCNA+ / mm² = núcleos totales / área total.
+- DCX (%, media y MFI) se pondera por el área de cada labio.
+Por animal se promedian sus imágenes.
+
+TINCIÓN Y ADQUISICIÓN
+Thiago confirmó (2 nov. 2026) que todos los cortes (controles, juveniles y adultos) se tiñeron y se fotografiaron igual. Por eso las intensidades (media, densidad integrada, MFI) se pueden comparar entre grupos.
+Los controles igual se ven distintos: tienen más fondo en el canal DCX y el canal PCNA más débil. Si la tinción y la adquisición fueron iguales, la diferencia viene de los cortes. Los criterios de conteo y de área positiva son relativos al fondo o al ruido de cada imagen, así que esa diferencia los afecta poco. En cambio, sí se ve en las intensidades: la DCX media es más alta en los controles por su mayor fondo, no necesariamente por más señal DCX.

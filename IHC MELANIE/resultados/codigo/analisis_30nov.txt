@@ -1,0 +1,111 @@
+MFI corregida negativa en 143 de 165 labios
+
+== MFI corregida, negativos = 0: F(2, 17) = 4.49; p = 0.0272
+  Control: n = 7, media = 40.7, SEM = 39.8, animales en 0 = 5
+  Stevia juvenil: n = 6, media = 323.6, SEM = 147.8, animales en 0 = 1
+  Stevia adulta: n = 7, media = 6.5, SEM = 6.3, animales en 0 = 5
+  Tukey Control vs Stevia adulta: p = 0.9486
+  Tukey Control vs Stevia juvenil: p = 0.0608
+  Tukey Stevia adulta vs Stevia juvenil: p = 0.0338
+  Shapiro-Wilk p = 0.001; Brown-Forsythe p = 0.005; Kruskal-Wallis p = 0.0195
+
+== MFI corregida, sin cambiar los negativos (lo que se mandó antes): F(2, 17) = 7.64; p = 0.0043
+  Control: n = 7, media = -1969.9, SEM = 433.1, animales en 0 = 0
+  Stevia juvenil: n = 6, media = -336.4, SEM = 202.4, animales en 0 = 0
+  Stevia adulta: n = 7, media = -1574.2, SEM = 164.5, animales en 0 = 0
+  Tukey Control vs Stevia adulta: p = 0.6149
+  Tukey Control vs Stevia juvenil: p = 0.0040
+  Tukey Stevia adulta vs Stevia juvenil: p = 0.0275
+  Shapiro-Wilk p = 0.422; Brown-Forsythe p = 0.203; Kruskal-Wallis p = 0.0089
+
+== Ki67+ por mm², zona del recuento de Sol (GCL + SGZ): F(2, 17) = 0.99; p = 0.3918
+  Control: n = 7, media = 16.1, SEM = 6.5, animales en 0 = 1
+  Stevia juvenil: n = 6, media = 7.4, SEM = 2.1, animales en 0 = 1
+  Stevia adulta: n = 7, media = 11.3, SEM = 2.4, animales en 0 = 0
+  Tukey Control vs Stevia adulta: p = 0.7084
+  Tukey Control vs Stevia juvenil: p = 0.3629
+  Tukey Stevia adulta vs Stevia juvenil: p = 0.8047
+  Shapiro-Wilk p = 0.026; Brown-Forsythe p = 0.267; Kruskal-Wallis p = 0.6296
+
+== DCX+ por mm², zona del recuento de Sol (GCL + SGZ): F(2, 17) = 12.90; p = 0.0004
+  Control: n = 7, media = 387.2, SEM = 37.2, animales en 0 = 0
+  Stevia juvenil: n = 6, media = 601.1, SEM = 32.5, animales en 0 = 0
+  Stevia adulta: n = 7, media = 354.7, SEM = 37.5, animales en 0 = 0
+  Tukey Control vs Stevia adulta: p = 0.7956
+  Tukey Control vs Stevia juvenil: p = 0.0020
+  Tukey Stevia adulta vs Stevia juvenil: p = 0.0005
+  Shapiro-Wilk p = 0.823; Brown-Forsythe p = 0.730; Kruskal-Wallis p = 0.0041
+
+== Ki67+/DCX+ por mm², zona del recuento de Sol (GCL + SGZ): F(2, 17) = 1.32; p = 0.2938
+  Control: n = 7, media = 2.5, SEM = 1.3, animales en 0 = 4
+  Stevia juvenil: n = 6, media = 2.7, SEM = 1.0, animales en 0 = 2
+  Stevia adulta: n = 7, media = 5.2, SEM = 1.5, animales en 0 = 1
+  Tukey Control vs Stevia adulta: p = 0.3268
+  Tukey Control vs Stevia juvenil: p = 0.9926
+  Tukey Stevia adulta vs Stevia juvenil: p = 0.4133
+  Shapiro-Wilk p = 0.147; Brown-Forsythe p = 0.777; Kruskal-Wallis p = 0.4048
+
+== Ki67+/DCX+ por imagen y labio (número), zona del recuento de Sol (GCL + SGZ): F(2, 17) = 1.85; p = 0.1877
+  Control: n = 7, media = 0.11, SEM = 0.06, animales en 0 = 4
+  Stevia juvenil: n = 6, media = 0.12, SEM = 0.05, animales en 0 = 2
+  Stevia adulta: n = 7, media = 0.26, SEM = 0.07, animales en 0 = 1
+  Tukey Control vs Stevia adulta: p = 0.2340
+  Tukey Control vs Stevia juvenil: p = 0.9996
+  Tukey Stevia adulta vs Stevia juvenil: p = 0.2704
+  Shapiro-Wilk p = 0.301; Brown-Forsythe p = 0.807; Kruskal-Wallis p = 0.2568
+
+== % de las DCX+ que son Ki67+, zona del recuento de Sol (GCL + SGZ): F(2, 17) = 2.08; p = 0.1558
+  Control: n = 7, media = 0.48, SEM = 0.24, animales en 0 = 4
+  Stevia juvenil: n = 6, media = 0.54, SEM = 0.21, animales en 0 = 2
+  Stevia adulta: n = 7, media = 1.53, SEM = 0.61, animales en 0 = 1
+  Tukey Control vs Stevia adulta: p = 0.1896
+  Tukey Control vs Stevia juvenil: p = 0.9952
+  Tukey Stevia adulta vs Stevia juvenil: p = 0.2467
+  Shapiro-Wilk p = 0.026; Brown-Forsythe p = 0.312; Kruskal-Wallis p = 0.2823
+
+== Ki67+ por mm², solo SGZ: F(2, 17) = 0.96; p = 0.4032
+  Control: n = 7, media = 22.7, SEM = 9.0, animales en 0 = 1
+  Stevia juvenil: n = 6, media = 11.9, SEM = 3.7, animales en 0 = 1
+  Stevia adulta: n = 7, media = 13.6, SEM = 2.2, animales en 0 = 0
+  Tukey Control vs Stevia adulta: p = 0.5249
+  Tukey Control vs Stevia juvenil: p = 0.4338
+  Tukey Stevia adulta vs Stevia juvenil: p = 0.9774
+  Shapiro-Wilk p = 0.019; Brown-Forsythe p = 0.239; Kruskal-Wallis p = 0.9218
+
+== DCX+ por mm², solo SGZ: F(2, 17) = 8.09; p = 0.0034
+  Control: n = 7, media = 602.0, SEM = 59.5, animales en 0 = 0
+  Stevia juvenil: n = 6, media = 890.6, SEM = 49.0, animales en 0 = 0
+  Stevia adulta: n = 7, media = 564.1, SEM = 69.3, animales en 0 = 0
+  Tukey Control vs Stevia adulta: p = 0.8948
+  Tukey Control vs Stevia juvenil: p = 0.0114
+  Tukey Stevia adulta vs Stevia juvenil: p = 0.0046
+  Shapiro-Wilk p = 0.773; Brown-Forsythe p = 0.707; Kruskal-Wallis p = 0.0089
+
+== Ki67+/DCX+ por mm², solo SGZ: F(2, 17) = 1.03; p = 0.3783
+  Control: n = 7, media = 4.0, SEM = 1.9, animales en 0 = 4
+  Stevia juvenil: n = 6, media = 4.3, SEM = 1.8, animales en 0 = 2
+  Stevia adulta: n = 7, media = 7.8, SEM = 2.5, animales en 0 = 1
+  Tukey Control vs Stevia adulta: p = 0.4102
+  Tukey Control vs Stevia juvenil: p = 0.9934
+  Tukey Stevia adulta vs Stevia juvenil: p = 0.4995
+  Shapiro-Wilk p = 0.077; Brown-Forsythe p = 0.828; Kruskal-Wallis p = 0.4522
+
+== Ki67+/DCX+ por imagen y labio (número), solo SGZ: F(2, 17) = 1.24; p = 0.3143
+  Control: n = 7, media = 0.11, SEM = 0.06, animales en 0 = 4
+  Stevia juvenil: n = 6, media = 0.12, SEM = 0.05, animales en 0 = 2
+  Stevia adulta: n = 7, media = 0.23, SEM = 0.07, animales en 0 = 1
+  Tukey Control vs Stevia adulta: p = 0.3659
+  Tukey Control vs Stevia juvenil: p = 0.9996
+  Tukey Stevia adulta vs Stevia juvenil: p = 0.4078
+  Shapiro-Wilk p = 0.061; Brown-Forsythe p = 0.720; Kruskal-Wallis p = 0.3297
+
+== % de las DCX+ que son Ki67+, solo SGZ: F(2, 17) = 1.81; p = 0.1938
+  Control: n = 7, media = 0.49, SEM = 0.24, animales en 0 = 4
+  Stevia juvenil: n = 6, media = 0.58, SEM = 0.22, animales en 0 = 2
+  Stevia adulta: n = 7, media = 1.45, SEM = 0.58, animales en 0 = 1
+  Tukey Control vs Stevia adulta: p = 0.2211
+  Tukey Control vs Stevia juvenil: p = 0.9876
+  Tukey Stevia adulta vs Stevia juvenil: p = 0.3079
+  Shapiro-Wilk p = 0.004; Brown-Forsythe p = 0.467; Kruskal-Wallis p = 0.2715
+
+Totales (todas las imágenes): {'roi': {'ki67': 91, 'dcx': 3963, 'dobles': 28}, 'sgz': {'ki67': 78, 'dcx': 3589, 'dobles': 27}}
