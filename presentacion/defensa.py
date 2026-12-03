@@ -803,8 +803,8 @@ for k, (f, t) in enumerate((("gd_pcna", "Células proliferativas (Ki67)"), ("gd_
     figura(s, f, x, 1.6, 3.4, 3.4)
     texto(s, x, 5.08, 3.4, 0.4, [(t, {"negrita": True})], 15, interlinea=1.05)
 texto(s, 0.7, 5.55, 7.0, 0.7, "El mismo campo del giro dentado en cada canal. Imagen ilustrativa.", 14, color=GRIS, interlinea=1.1)
-apuntes(s, (("Área DCX+", None, "porcentaje del área de la capa granular ocupado por la marca de DCX, que incluye sus prolongaciones, "
-            "por encima de un umbral automático de Fiji."),), x=0.7, y=5.95, w=7.0, tam=14, sep=4)
+apuntes(s, (("Área DCX+", None, "porcentaje del área de la capa granular, sin la SGZ, ocupado por la marca de DCX (umbral automático "
+            "de Fiji): refleja las prolongaciones y las neuronas que migran hacia la capa granular."),), x=0.7, y=5.95, w=7.0, tam=14, sep=4)
 apuntes(s, (("Tejido", None, "cortes coronales de 70 µm del hipocampo dorsal; 5 por animal, separados por 280 µm."),
             ("Marcación", None, "anticuerpos contra PCNA o Ki67 (verde) y DCX (rojo); núcleos con DAPI."),
             ("Imágenes", None, "los cortes histológicos se examinaron mediante un microscopio confocal de disco giratorio (Olympus IX81-DSU), "
@@ -833,13 +833,13 @@ for k, (f, t) in enumerate((("ihc_pcna_sinY", "PCNA+: proliferación"), ("ihc_pc
 pie(s, "ANOVA de dos vías, diferencia por tratamiento. Media ± SEM; 5 secciones por animal.")
 
 s = base("Neurogénesis: control y stevia", "En esta etapa se evaluaron los efectos de la stevia: su consumo en la etapa juvenil aumenta el número "
-         "de neuronas inmaduras (DCX+) y el área ocupada por la marca de DCX, que incluye sus prolongaciones.",
+         "de neuronas inmaduras (DCX+), sus prolongaciones y las neuronas migratorias.",
          "Neurogénesis", "En esta etapa quisimos saber qué sucede con la stevia. Se promediaron las 5 secciones de cada animal. La proliferación se midió con Ki67. "
          "Hay un solo grupo control, por eso es un ANOVA de una vía con tres grupos, y no de dos vías como con la sacarosa. "
          "A: Ki67, sin diferencias. B: DCX, la stevia juvenil tiene más células DCX+ que el control y que la stevia adulta. "
          "C: el porcentaje del área de la capa granular ocupado por la marca de DCX, otra forma de medir lo mismo sin contar células: "
-         "da el mismo resultado, mayor en la stevia juvenil; como la marca de DCX llena también las prolongaciones dendríticas, el área refleja las "
-         "neuronas inmaduras y sus prolongaciones. D: células Ki67+/DCX+ en la zona subgranular, los neuroblastos que todavía se dividen: "
+         "mayor en la stevia juvenil. Se midió en la capa granular, sin la zona subgranular donde están los somas, así que refleja más prolongaciones "
+         "y más neuronas que migran hacia la capa granular: esas neuronas inmaduras están madurando y serían funcionales. D: células Ki67+/DCX+ en la zona subgranular, los neuroblastos que todavía se dividen: "
          "sin diferencias; son muy pocas células, así que esta medida tiene poca potencia. "
          "Es lo contrario de la sacarosa: la sacarosa bajó la proliferación y los neuroblastos en división; la stevia no los cambió, pero dejó más "
          "neuronas inmaduras. Eso sugiere un efecto en etapas posteriores a la proliferación: diferenciación, supervivencia o maduración.", tam_idea=19)
@@ -851,7 +851,7 @@ for k, (f, t) in enumerate((("ihc_stevia4_ki67", "Ki67+: proliferación"), ("ihc
     texto(s, x, 2.3, 2.9, 0.55, [(chr(65 + k) + "  ", {"negrita": True}), (t, {})], 15, interlinea=1.0)
     figura(s, f, x, 2.85, 2.9, 3.05)
 texto(s, 0.7, 5.98, 11.93, 0.6, [("Stevia juvenil: ", {"negrita": True, "color": VERDE}),
-                                 ("mayor densidad de células DCX+ (p = 0,002) y mayor área DCX+ en la capa granular (p = 0,004) que el control.", {})],
+                                 ("mayor densidad de células DCX+ (p = 0,002) y mayor área DCX+ en la capa granular (p = 0,004) que el control: más prolongaciones y neuronas migratorias, lo que sugiere que esas neuronas inmaduras están madurando y son funcionales.", {})],
       16, interlinea=1.05)
 pie(s, "ANOVA de una vía, diferencia por tratamiento. Media ± SEM; 5 secciones por animal.")
 
@@ -859,14 +859,14 @@ s = base("Neurogénesis hipocampal: conclusiones", "", "Neurogénesis",
          "Leer de izquierda a derecha, siguiendo las etapas de la neurogénesis. Texto de la Dra. Kruse: "
          "1. La exposición a sacarosa, tanto durante la etapa juvenil como adulta, disminuye de manera persistente la proliferación celular y el número "
          "de neuroblastos en proliferación, sin modificar la población total de células DCX+. "
-         "2. La exposición juvenil a stevia incrementa el número de neuroblastos y neuronas inmaduras (DCX+), así como el área ocupada por la marca de "
-         "DCX, que incluye sus prolongaciones dendríticas, sin modificar la proliferación celular. "
+         "2. La exposición juvenil a stevia incrementa el número de neuroblastos y neuronas inmaduras (DCX+), así como sus prolongaciones y las "
+         "neuronas migratorias en la capa granular, lo que sugiere que están madurando y son funcionales, sin modificar la proliferación celular. "
          "3. Ambos endulzantes modulan diferencialmente la neurogénesis hipocampal: mientras que la sacarosa afecta etapas proliferativas, la stevia "
          "podría modular etapas posteriores, asociadas con la diferenciación, maduración y/o supervivencia neuronal. "
          "4. La etapa juvenil podría constituir una ventana de particular susceptibilidad a los efectos de la stevia sobre la plasticidad hipocampal. "
          "Transición: hasta acá, cada medida por separado; ahora, todas juntas.", tam_titulo=34)
 eje_fichas(s, (("Proliferación celular", "PCNA+ o Ki67+"), ("Neuroblastos en proliferación", "PCNA+ / DCX+ o Ki67+ / DCX+"),
-               ("Neuroblastos y neuronas inmaduras", "DCX+ y área DCX+")),
+               ("Neuronas inmaduras", "DCX+, prolongaciones y migración")),
            "etapas de la neurogénesis",
            ((("↓", "Sacarosa", ROJO, "juvenil y adulta: p = 0,0004"), ("=", "Stevia", VERDE, "sin diferencias (p = 0,39)")),
             (("↓", "Sacarosa", ROJO, "juvenil y adulta: p ≤ 0,0005"), ("=", "Stevia", VERDE, "sin diferencias (p = 0,38)")),
@@ -969,8 +969,8 @@ s = base("Discusión: SLR y neurogénesis hipocampal", "La separación de patron
          "en condiciones de alta demanda cognitiva. Sacarosa: la exposición durante ambas etapas de la vida compromete la discriminación espacial en "
          "condiciones de alta demanda cognitiva (s-SLR), acompañada de una disminución del número de neuroblastos en proliferación. Stevia: no se detectan "
          "alteraciones significativas en la separación de patrones espaciales, independientemente de la edad de exposición y de la demanda cognitiva; "
-         "asimismo, la exposición juvenil incrementa el número de neuronas inmaduras (DCX+) y el área ocupada por la marca de DCX, que incluye sus "
-         "prolongaciones dendríticas, sin modificar la proliferación celular "
+         "asimismo, la exposición juvenil incrementa el número de neuronas inmaduras (DCX+), sus prolongaciones y las neuronas migratorias, "
+         "sin modificar la proliferación celular "
          "ni el número de neuroblastos en proliferación (Ki67+/DCX+). Antecedentes: los resultados obtenidos con sacarosa concuerdan parcialmente con los "
          "de Reichelt et al. (2016), quienes describieron alteraciones en la separación de patrones espaciales en condiciones de alta demanda cognitiva. "
          "Especificidad funcional: la diferente participación de la neurogénesis hipocampal en la SLR y la NOR podría explicar, al menos en parte, la "
@@ -985,7 +985,7 @@ for i, (nombre, col, a, b) in enumerate((
         ("Sacarosa", ROJO, [("↓  ", {"negrita": True, "color": ROJO}), ("discriminación en la s-SLR, en las dos edades", {})],
          [("↓  ", {"negrita": True, "color": ROJO}), ("proliferación y neuroblastos en proliferación", {})]),
         ("Stevia", VERDE, [("=  ", {"negrita": True, "color": GRIS}), ("sin alteraciones, en ninguna edad ni demanda", {})],
-         [("↑  ", {"negrita": True, "color": VERDE}), ("neuronas inmaduras y área DCX+ (juvenil); proliferación sin cambios", {})]))):
+         [("↑  ", {"negrita": True, "color": VERDE}), ("neuronas inmaduras y prolongaciones (juvenil)", {})]))):
     y = 2.72 + i * 1.0
     texto(s, 0.7, y, 2.3, 0.9, [(nombre, {"negrita": True})], 24, color=col, ancla=MSO_ANCHOR.MIDDLE)
     texto(s, XA, y, WC, 0.9, a, 20, ancla=MSO_ANCHOR.MIDDLE, interlinea=1.05, mayus=False)
@@ -1007,7 +1007,7 @@ s = base("Discusión general: efectos a largo plazo de la stevia y la sacarosa",
          "espaciales: la sacarosa compromete la discriminación espacial, particularmente en condiciones de alta demanda cognitiva, mientras que la stevia "
          "no produce alteraciones significativas. Plasticidad hipocampal: ambos endulzantes modulan distintas etapas de la neurogénesis: la sacarosa "
          "afecta las células progenitoras y los neuroblastos en proliferación, mientras que la stevia aumenta el número de neuronas inmaduras y el "
-         "área ocupada por la marca de DCX, que incluye sus prolongaciones, tras la exposición juvenil.", tam_titulo=28)
+         "sus prolongaciones tras la exposición juvenil.", tam_titulo=28)
 puntos(s, (("Conducta de tipo ansioso", "stevia, efecto de tipo ansiolítico; sacarosa juvenil, de tipo ansiogénico.", ""),
            ("Memoria de reconocimiento", "stevia, alteraciones acotadas; sacarosa juvenil, todas las etapas de la memoria.", ""),
            ("Separación de patrones espaciales", "la sacarosa la compromete, sobre todo con alta demanda cognitiva; la stevia, no.", ""),
