@@ -39,7 +39,7 @@ No. En la fase de muestreo del NOR el tratamiento no cambió el tiempo de explor
 Es la fase en la que el animal adquiere la memoria de los objetos: explora dos objetos idénticos, así que no se espera preferencia por ninguno. Además sirve de control: si todos los grupos exploraron lo mismo y sin preferencia por un lado, una diferencia en los ensayos de elección refleja la memoria y no cuánto exploró el animal. (Diapositiva 24)
 
 **8. ¿Por qué la stevia afecta el NOR y no la SLR?**
-La SLR depende de la neurogénesis del giro dentado; el NOR depende menos. Además, durante la exposición juvenil la stevia aumenta la calretinina en la corteza prefrontal medial (Marchena-Rey et al., en prensa, IJMS). Resta saber si ese cambio persiste a largo plazo. (Diapositivas 47 y 48)
+La SLR depende de la neurogénesis del giro dentado; el NOR depende menos. Además, durante la exposición juvenil la stevia aumenta la calretinina en la corteza prefrontal medial (Marchena-Rey et al., en prensa, IJMS). Resta saber si ese cambio persiste a largo plazo. (Diapositivas 48 y 49)
 
 **9. ¿Qué significa un índice de discriminación negativo?**
 Que el animal exploró más la posición familiar que la nueva. Es un valor válido y no se corrige.
@@ -82,7 +82,7 @@ Sí: normalidad con Shapiro-Wilk y homogeneidad de varianzas con Brown-Forsythe.
 Son dos experimentos independientes con el mismo diseño, analizados juntos. En el análisis multivariado las dos componentes no difirieron entre cohortes (p = 0,37 y p = 0,32). La distancia recorrida el día 1 de la SLR sí permitía identificar la cohorte, y por eso se la sacó del modelo.
 
 **17. Una exactitud de 0,30, ¿no es muy baja?**
-El azar con seis grupos es 0,17, y la prueba de permutación da p = 0,006. El objetivo no era clasificar bien, sino saber si las medidas juntas llevan información del tratamiento. Entre control y cada endulzante la exactitud es 0,67. Es lo esperable para una intervención nutricional, con efectos sutiles. (Diapositivas 44 y 45)
+El azar con seis grupos es 0,17, y la prueba de permutación da p = 0,006. El objetivo no era clasificar bien, sino saber si las medidas juntas llevan información del tratamiento. Entre control y cada endulzante la exactitud es 0,67. Es lo esperable para una intervención nutricional, con efectos sutiles. (Diapositivas 45 y 46)
 
 **18. ¿Por qué el análisis multivariado es solo de la SLR?**
 Es la única prueba con todas las medidas de cada animal. Extenderlo al *open field* y al NOR es una perspectiva.
@@ -91,4 +91,4 @@ Es la única prueba con todas las medidas de cada animal. Extenderlo al *open fi
 La cuantificación de la conducta con ANY-maze, el recuento sobre imágenes en Fiji y el análisis multivariado en Python: PCA, clustering jerárquico y Random Forest, con validación cruzada y pruebas de permutación.
 
 **20. ¿Se cumplió la hipótesis?**
-Sí: la stevia induce efectos a largo plazo que difieren de los de la sacarosa y dependen de la edad. No reprodujo los efectos de la sacarosa sobre la memoria consolidada ni sobre la separación de patrones, pero no fue inocua: produjo un efecto de tipo ansiolítico y alteraciones acotadas de la memoria de reconocimiento, y en la etapa juvenil aumentó las neuronas inmaduras. (Diapositivas 8 y 51)
+Sí: la stevia induce efectos a largo plazo que difieren de los de la sacarosa y dependen de la edad. No reprodujo los efectos de la sacarosa sobre la memoria consolidada ni sobre la separación de patrones, pero no fue inocua: produjo un efecto de tipo ansiolítico y alteraciones acotadas de la memoria de reconocimiento, y en la etapa juvenil aumentó las neuronas inmaduras. (Diapositivas 8 y 52)

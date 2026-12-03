@@ -898,16 +898,33 @@ for i, it in enumerate((("PCA", None, "resume las medidas que varían juntas en 
                         ("Random Forest", None, "muchos árboles de decisión votan el grupo de un animal que no vieron al entrenarse."))):
     apuntes(s, (it,), x=0.7 + i * 4.05, y=4.95, w=3.75, tam=17)
 
-resultado("PCA: dos dimensiones", "CP1 y CP2 son independientes  →  explorar más no implica discriminar mejor.", "Multivariado", "ml_pca",
-          (("Eje horizontal, CP1", None, "cuánto explora los objetos (49,7% de la varianza)."),
-           ("Eje vertical, CP2", None, "cuánto discrimina la posición nueva (19,6%)."),
-           ("Cada punto", None, "un animal. Los símbolos grandes son la media de cada grupo.")),
-          "Panel B: peso de cada medida en cada componente.", caja_fig=(0.7, 2.2, 7.3, 4.0), n="n = 18–20 por grupo (d-SLR + s-SLR)")
-resultado("PCA: dónde queda cada grupo", "La sacarosa queda abajo; la stevia, junto a los controles.", "Multivariado", "ml_pca",
-          (("Sacarosa", ROJO, "los valores más bajos de CP2, en las dos edades (p = 0,0024): discrimina menos."),
-           ("Stevia", VERDE, "en CP2, junto a los controles. Se separa por exploración, no por discriminación."),
-           ("Clustering", None, "los animales no se agrupan solos por tratamiento (ARI ≤ 0,10).")),
-          "ANOVA de dos vías sobre cada componente. Sin diferencias entre cohortes (CP1: p = 0,37; CP2: p = 0,32).", caja_fig=(0.7, 2.2, 7.3, 4.0))
+resultado("PCA: dos dimensiones", "Las cinco medidas se resumen en dos ejes: cuánto explora el animal y cuánto discrimina.", "Multivariado", "ml_receta",
+          (("Eje 1: cuánto explora", None, "reúne las cuatro medidas de exploración (49,7% de la variación)."),
+           ("Eje 2: cuánto discrimina", None, "es el índice de discriminación (19,6%)."),
+           ("Son independientes", None, "explorar más no implica discriminar mejor.")),
+          "Análisis de componentes principales sobre las 5 medidas estandarizadas. El grosor de cada línea indica cuánto pesa la medida en su eje.",
+          ley=None, caja_fig=(0.7, 2.1, 7.2, 4.1), n="n = 18–20 por grupo (d-SLR + s-SLR)",
+          notas_orador="El PCA busca qué medidas varían juntas. Las cuatro medidas de exploración van juntas y forman el eje 1: cuánto explora el animal. "
+          "El índice de discriminación va por su cuenta y forma el eje 2: cuánto discrimina. Entre los dos resumen el 69% de la variación. Y son "
+          "independientes: un animal que explora mucho no necesariamente discrimina mejor.")
+resultado("PCA: dónde queda cada grupo", "La sacarosa queda en la zona de los que discriminan menos; la stevia, con los controles.", "Multivariado", "ml_mapa",
+          (("Sacarosa", ROJO, "abajo, en las dos edades: discrimina menos (eje 2, p = 0,0024)."),
+           ("Stevia", VERDE, "arriba, con los controles. La adulta se corre a la derecha: explora más, pero discrimina igual.")),
+          "Media ± SEM de cada grupo en los dos ejes. ANOVA de dos vías sobre cada eje; sin diferencias entre cohortes (eje 1: p = 0,37; eje 2: p = 0,32).",
+          caja_fig=(0.7, 2.1, 7.2, 4.1), n="n = 18–20 por grupo",
+          notas_orador="Cada símbolo es la media de un grupo: círculos, juveniles; triángulos, adultos. Arriba, en verde, los que discriminan; abajo, "
+          "en rojo, los que discriminan menos. Los dos grupos sacarosa quedan abajo, en las dos edades. La stevia queda arriba, con los controles: "
+          "la adulta explora más, pero discrimina igual que el control.")
+resultado("Clustering jerárquico", "Sin conocer el tratamiento, el método armó dos grupos de animales, y los dos mezclan los tres tratamientos.",
+          "Multivariado", "ml_clusters",
+          (("Cómo se armó", None, "une a los animales más parecidos, sin saber su tratamiento; la mejor división es en dos clusters."),
+           ("Resultado", None, "los dos mezclan los tres tratamientos (ARI ≤ 0,10)."),
+           ("Qué significa", None, "los efectos son sutiles: no forman perfiles separados.")),
+          "Clustering jerárquico de Ward sobre las 5 medidas estandarizadas; número de clusters elegido por el coeficiente de silueta.",
+          caja_fig=(0.7, 2.4, 7.2, 3.4), n="n = 117 animales",
+          notas_orador="El clustering agrupa a los animales por parecido, sin saber qué tomó cada uno. La mejor división fue en dos grupos. Si el "
+          "tratamiento definiera perfiles bien distintos, cada cluster tendría sobre todo un color. Pero los dos mezclan los tres tratamientos. "
+          "Los efectos existen, como mostró el PCA, pero son sutiles: no alcanzan para separar a los animales en grupos propios.")
 resultado("Random Forest", "Un clasificador reconoce el grupo por encima del azar, y la medida que más pesa es el DI.", "Multivariado", "ml_rf_aciertos",
           (("Seis grupos", None, "exactitud de 0,30; el azar es 0,17 (p = 0,006)."),
            ("Con perfil reconocible", None, "sacarosa juvenil (54%) y control juvenil (50%)."),

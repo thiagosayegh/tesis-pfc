@@ -38,7 +38,7 @@
 
 {\LARGE\bfseries Guion oral de la defensa}\par\vspace{4pt}
 {\large Efectos neurobiológicos a largo plazo de la exposición a \textit{Stevia rebaudiana} durante la etapa juvenil y la adultez}\par\vspace{4pt}
-{\color{tiempo}Versión de 53 diapositivas + 8 de respaldo. Duración prevista: unos 40 minutos (31--32 de texto hablado más pausas, cambios de diapositiva y el video).}
+{\color{tiempo}Versión de 54 diapositivas + 8 de respaldo. Duración prevista: unos 42 minutos (31--32 de texto hablado más pausas, cambios de diapositiva y el video).}
 
 \section*{Cómo usar este guion}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
@@ -387,7 +387,7 @@ Es decir, los dos endulzantes modulan de manera diferente la neurogénesis: la s
 \end{decir}
 
 %=====================================================================
-\section*{Análisis multivariado (diapositivas 40 a 45, unos 3 minutos)}
+\section*{Análisis multivariado (diapositivas 40 a 46, unos 4 minutos)}
 
 \diapo{40}{Análisis multivariado}{min 32:30}
 \senalar{``117 animales $\times$ 5 medidas''; los tres métodos con su pregunta.}
@@ -400,69 +400,75 @@ Hasta acá analizamos cada medida por separado. El aporte de bioingeniería es m
 El PCA resume las medidas que varían juntas en pocos ejes. El clustering agrupa a los animales por parecido, sin saber su tratamiento. Y el Random Forest aprende con unos animales y predice el grupo de otros que nunca vio: si acierta más que el azar, las medidas llevan información del tratamiento.
 \end{decir}
 
-\diapo{42}{PCA: dos dimensiones}{min 33:15}
-\senalar{el eje horizontal (CP1) y el vertical (CP2); en el panel B, la barra larga del DI en CP2.}
+\diapo{42}{PCA: dos dimensiones}{min 33:30}
+\senalar{las cinco medidas, a la izquierda; las cuatro líneas que van al eje 1; la línea gruesa del índice que va al eje 2.}
 \begin{decir}
-El PCA muestra que las cinco medidas se resumen en dos dimensiones. El eje horizontal es cuánto explora el animal; el vertical, cuánto discrimina la posición nueva. Y son independientes: explorar más no implica discriminar mejor.
+El PCA busca qué medidas varían juntas. Las cuatro medidas de exploración, los tres objetos del día 1 y la exploración del día 2, van juntas y forman un eje: cuánto explora el animal. El índice de discriminación va por su cuenta y forma el segundo eje: cuánto discrimina. Entre los dos resumen casi el 70\% de la variación. Y son independientes: explorar más no implica discriminar mejor.
 \end{decir}
 
-\diapo{43}{PCA: dónde queda cada grupo}{min 33:45}
-\senalar{los símbolos grandes rojos, abajo; los verdes, a la altura de los azules.}
+\diapo{43}{PCA: dónde queda cada grupo}{min 34:15}
+\senalar{la franja verde de arriba y la roja de abajo; los dos rojos, abajo; los verdes, arriba con los azules.}
 \begin{decir}
-Los grupos sacarosa quedan abajo, en el eje de la discriminación: discriminan menos. La stevia queda a la altura de los controles: se separa por cuánto explora, no por cuánto discrimina. Y el clustering no agrupa a los animales por tratamiento: los efectos existen, pero no definen grupos separados.
+Con esos dos ejes armamos un mapa. Cada símbolo es la media de un grupo: los círculos son juveniles y los triángulos, adultos. Arriba, en verde, están los que discriminan; abajo, en rojo, los que discriminan menos. Los dos grupos sacarosa quedan abajo, en las dos edades, con una diferencia significativa en el eje de la discriminación. La stevia queda arriba, con los controles: la adulta se corre a la derecha, explora más, pero discrimina igual que el control.
 \end{decir}
 
-\diapo{44}{Random Forest}{min 34:45}
+\diapo{44}{Clustering jerárquico}{min 34:45}
+\senalar{las dos barras: cada una tiene los tres colores.}
+\begin{decir}
+El clustering agrupa a los animales por parecido, sin saber qué tomó cada uno, y la mejor división fue en dos grupos. Si el tratamiento definiera perfiles bien distintos, cada barra tendría sobre todo un color. Pero las dos mezclan los tres tratamientos. Los efectos existen, como acabamos de ver en el PCA, pero son sutiles: no alcanzan para separar a los animales en grupos propios.
+\end{decir}
+
+\diapo{45}{Random Forest}{min 35:45}
 \senalar{panel A: las barras contra la línea punteada del azar; la barra verde de juveniles, la más baja. Panel B: la barra negra del índice de discriminación.}
 \begin{decir}
 El Random Forest reconoce el grupo por encima del azar: acierta un 30\%, cuando el azar con seis grupos es 17\%, y una prueba de permutación confirma que es significativo. En el panel A está cuántos animales de cada grupo reconoce. A la sacarosa juvenil y al control juvenil los reconoce la mitad de las veces, muy por encima de la línea del azar. A la stevia juvenil, casi nunca: no tiene un perfil propio y se confunde con los demás. Y en el panel B, la medida que más pesa es el índice de discriminación.
 \end{decir}
 
-\diapo{45}{Random Forest: de a dos tratamientos}{min 35:15}
+\diapo{46}{Random Forest: de a dos tratamientos}{min 36:15}
 \senalar{los dos 0,67; después, el recaudo de abajo.}
 \begin{decir}
 Comparando de a dos, el modelo distingue cada endulzante del control con una exactitud de 0,67, frente a 0,50 del azar. Son efectos reales, pero sutiles, como se espera de una intervención nutricional. Un recaudo metodológico: saqué del modelo la distancia del día 1, porque permitía identificar la cohorte del animal, no su tratamiento.
 \end{decir}
 
 %=====================================================================
-\section*{Discusión y conclusiones (diapositivas 46 a 53, unos 5 minutos)}
+\section*{Discusión y conclusiones (diapositivas 47 a 54, unos 5 minutos)}
 
-\diapo{46}{Discusión: conducta de tipo ansioso}{min 36:00}
+\diapo{47}{Discusión: conducta de tipo ansioso}{min 37:00}
 \begin{decir}
 Para discutir, me quedo con lo central. En la conducta de tipo ansioso, lo interesante es el perfil temporal. Mientras consumen stevia, los machos juveniles no cambian su conducta de tipo ansioso; el efecto de tipo ansiolítico aparece a largo plazo. En hembras, el mismo extracto ya es ansiolítico durante la exposición. Y la sacarosa hace lo inverso: es ansiolítica mientras se consume y ansiogénica a largo plazo. Estos efectos diferenciales sugieren que los dos endulzantes podrían modular de manera distinta los circuitos neuronales de la regulación emocional.
 \end{decir}
 
-\diapo{47}{Discusión: memoria de reconocimiento}{min 36:30}
+\diapo{48}{Discusión: memoria de reconocimiento}{min 37:45}
 \senalar{los tres puntos, de arriba hacia abajo; la frase de abajo.}
 \begin{decir}
 En la memoria de reconocimiento, tres ideas. Casi todos los trabajos la miden mientras el animal todavía consume; nosotros, a largo plazo. Las alteraciones de la stevia son más acotadas que las de la sacarosa: una sola demora, y la memoria consolidada se conserva, en las dos edades de exposición. Y una pista para el mecanismo: durante la exposición juvenil, la stevia aumenta la calretinina en la corteza prefrontal medial, en interneuronas que modulan los circuitos de memoria.
 \end{decir}
 
-\diapo{48}{Discusión: SLR y neurogénesis}{min 37:15}
+\diapo{49}{Discusión: SLR y neurogénesis}{min 38:30}
 \senalar{la fila de la sacarosa (dos flechas hacia abajo); la fila de la stevia; la frase del NOR.}
 \begin{decir}
 Acá está la historia más coherente, y la leo por filas. Sacarosa: baja la discriminación en la s-SLR y bajan la proliferación y los neuroblastos en proliferación; conducta y células van juntas, en línea con lo descripto por Reichelt y colaboradores. Stevia: no altera la separación de patrones y, en juveniles, aumenta las neuronas inmaduras y sus prolongaciones, sin cambiar la proliferación. Y como el NOR depende menos de la neurogénesis, eso explicaría, al menos en parte, por qué la stevia altera el NOR y no la SLR.
 \end{decir}
 
-\diapo{49}{Discusión general}{min 38:15}
+\diapo{50}{Discusión general}{min 39:15}
 \senalar{los cuatro dominios, uno por uno; la frase de abajo.}
 \begin{decir}
 En conjunto, conducta por conducta. En la conducta de tipo ansioso, la stevia tiene un efecto de tipo ansiolítico y la sacarosa juvenil, de tipo ansiogénico. En la memoria de reconocimiento, alteraciones acotadas contra todas las etapas de la memoria. En la separación de patrones, la sacarosa la compromete y la stevia no. Y en la plasticidad hipocampal, los dos modulan etapas distintas de la neurogénesis: la sacarosa afecta las células progenitoras y los neuroblastos en proliferación; la stevia juvenil aumenta las neuronas inmaduras. Los efectos de los dos endulzantes trascienden el período de consumo.
 \end{decir}
 
-\diapo{50}{Discusión general: la etapa juvenil}{min 38:45}
+\diapo{51}{Discusión general: la etapa juvenil}{min 40:00}
 \senalar{las tres columnas; después, la frase con la flecha.}
 \begin{decir}
 Y la idea que integra todo: la etapa juvenil es una ventana de particular susceptibilidad. Lo vimos tres veces: en el consumo de agua, que queda alterado después de retirar los endulzantes; en la sacarosa, con alteraciones más amplias; y en la stevia, con el aumento de las neuronas inmaduras. En parte puede deberse a que los juveniles consumen más por gramo de peso. Por eso es importante considerar la edad de exposición.
 \end{decir}
 
-\diapo{51}{Conclusiones}{min 39:30}
+\diapo{52}{Conclusiones}{min 40:45}
 \senalar{las cuatro conclusiones, una por una.}
 \begin{decir}
 Vuelvo a las preguntas del principio, con cuatro conclusiones. Uno: la stevia no reproduce la magnitud de las alteraciones de la sacarosa sobre la conducta de tipo ansioso, la memoria de reconocimiento y la separación de patrones. Dos: aun así, produce modificaciones persistentes: un efecto de tipo ansiolítico y alteraciones acotadas de la memoria de reconocimiento. Tres: la etapa juvenil es una ventana de particular susceptibilidad. Y cuatro: los dos endulzantes modulan etapas distintas de la neurogénesis: la sacarosa baja la proliferación; la stevia juvenil aumenta las neuronas inmaduras.
 \end{decir}
 
-\diapo{52}{Lo que falta investigar}{min 40:15}
+\diapo{53}{Lo que falta investigar}{min 41:15}
 \senalar{Hembras, Dosis, Mecanismos; después, la frase con la flecha.}
 \begin{decir}
 Estos resultados abren preguntas que este trabajo no responde. Falta estudiar los efectos a largo plazo en hembras, probar distintas dosis y entender los mecanismos: si los cambios del sistema GABAérgico persisten, y qué pasa con la maduración y la supervivencia de las neuronas nuevas.
@@ -470,7 +476,7 @@ Estos resultados abren preguntas que este trabajo no responde. Falta estudiar lo
 Que la stevia sea natural y no aporte calorías no alcanza para decir que es segura. Su seguridad como alternativa al azúcar, sobre todo durante el desarrollo, necesita una evaluación más profunda.
 \end{decir}
 
-\diapo{53}{En síntesis}{min 40:45}
+\diapo{54}{En síntesis}{min 42:00}
 \senalar{la tabla, primero la columna de stevia y después la de sacarosa.}
 \begin{decir}
 En síntesis, la stevia no es equivalente al azúcar, pero tampoco es neutra para el cerebro en desarrollo. Esto muestra la importancia de considerar la edad de exposición al evaluar los efectos a largo plazo de lo que comemos.
@@ -482,18 +488,18 @@ Quiero agradecer a la Dra. Sol Kruse, al Laboratorio de Neurobiología del IByME
 \section*{Dudas para Sol}
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
 \item \textbf{Inmunohistoquímica de la stevia (diapositiva 38).} ¿Se dice en voz alta que estos resultados no están en el escrito? Recomendación: sí, en una frase, porque el jurado tiene la tesina y va a notar la diferencia (ver el recuadro de la diapositiva 38).
-\item \textbf{``Lo que falta investigar'' (diapositiva 52).} Es una diapositiva nueva, armada con la de respaldo ``Perspectivas''. ¿Está de acuerdo con que vaya antes de la síntesis?
-\item \textbf{Discusión y conclusiones (diapositivas 47 a 51).} Se acortó el texto de las diapositivas para que sirva de ayuda de memoria; su redacción completa quedó en las notas del orador. ¿Le parece bien?
+\item \textbf{``Lo que falta investigar'' (diapositiva 53).} Es una diapositiva nueva, armada con la de respaldo ``Perspectivas''. ¿Está de acuerdo con que vaya antes de la síntesis?
+\item \textbf{Discusión y conclusiones (diapositivas 48 a 52).} Se acortó el texto de las diapositivas para que sirva de ayuda de memoria; su redacción completa quedó en las notas del orador. ¿Le parece bien?
 \item \textbf{n de la inmunohistoquímica de sacarosa (diapositiva 37).} La diapositiva dice 5 animales por grupo; la tesina, 4 animales y 5 cortes. ¿Cuál se dice?
 \end{enumerate}
 
 \section*{Si vas largo de tiempo}
-Los minutos marcados suman unos 40: el texto hablado son 31 a 32 minutos y el resto son pausas, cambios de diapositiva y el video. Cronometralo en un ensayo en voz alta. Si pasás de 42, recortá así, sin tocar los resultados de memoria:
+Los minutos marcados suman unos 42: el texto hablado son 31 a 32 minutos y el resto son pausas, cambios de diapositiva y el video. Cronometralo en un ensayo en voz alta. Si pasás de 44, recortá así, sin tocar los resultados de memoria:
 \begin{itemize}[leftmargin=*,itemsep=2pt]
 \item Diapositivas 10 y 11: una sola frase cada una (``extracto preparado en el laboratorio, caracterizado químicamente'').
 \item Diapositiva 15: saltearla con una frase dicha en la 14.
-\item Diapositivas 41 y 42: decir los métodos solo en la 40 y pasar directo a dónde queda cada grupo.
-\item Diapositivas 46 a 48: elegir dos ideas y nombrar la tercera.
+\item Diapositivas 41 y 42: decir los métodos solo en la 40 y pasar directo a dónde queda cada grupo; el clustering (44), en una frase.
+\item Diapositivas 47 a 49: elegir dos ideas y nombrar la tercera.
 \end{itemize}
 
 \section*{Respuestas cortas para las preguntas más probables}
@@ -507,6 +513,6 @@ Los minutos marcados suman unos 40: el texto hablado son 31 a 32 minutos y el re
 \item[¿Una exactitud de 0,30 no es baja?] El azar con seis grupos es 0,17 y la permutación da p = 0,006. El objetivo no era clasificar bien, sino saber si las medidas llevan información del tratamiento.
 \item[¿Cuál es tu aporte de bioingeniería?] La cuantificación de la conducta con ANY-maze y el registro a ciegas, el recuento en Fiji y el análisis multivariado en Python, con validación cruzada y pruebas de permutación.
 \end{description}
-Las respuestas completas están en \textit{Preguntas probables del jurado}. Las limitaciones, la hipótesis, los objetivos y las perspectivas están en las diapositivas de respaldo (55 a 59).
+Las respuestas completas están en \textit{Preguntas probables del jurado}. Las limitaciones, la hipótesis, los objetivos y las perspectivas están en las diapositivas de respaldo (56 a 60).
 
 \end{document}
