@@ -33,13 +33,13 @@ No. En relación con su peso, los juveniles consumieron 2,4 veces más sacarosa 
 No. Es una alteración de la conducta respecto del control. La distancia total no cambió, así que no es hiperactividad: cambió dónde exploran. Además el *rearing* fue menor. Por eso se habla de "efecto de tipo ansiolítico" y no de un beneficio.
 
 **7. ¿El déficit de memoria no será falta de exploración o de motivación?**
-No. En la fase de muestreo del NOR el tratamiento no cambió el tiempo de exploración (p = 0,96). En el día 1 de la SLR los grupos con endulzantes exploraron igual o más que los controles, y recorrieron igual o más distancia. (Diapositivas 24, 30 y 31)
+No. En la fase de muestreo del NOR el tratamiento no cambió el tiempo de exploración (p = 0,96). En el día 1 de la SLR (las dos tareas juntas) ningún grupo con endulzantes exploró menos que su control: la sacarosa juvenil y la stevia adulta exploraron más. (Diapositivas 24 y 30) La distancia recorrida el día 1 no se muestra: su diferencia entre grupos se explica sobre todo por la cohorte (los animales de 2026 recorrieron más que los de 2025, y los controles son de cohortes anteriores).
 
 **7b. ¿Para qué sirve la fase de muestreo del NOR?** (Sol lo preguntó en su corrección)
 Es la fase en la que el animal adquiere la memoria de los objetos: explora dos objetos idénticos, así que no se espera preferencia por ninguno. Además sirve de control: si todos los grupos exploraron lo mismo y sin preferencia por un lado, una diferencia en los ensayos de elección refleja la memoria y no cuánto exploró el animal. (Diapositiva 24)
 
 **8. ¿Por qué la stevia afecta el NOR y no la SLR?**
-La SLR depende de la neurogénesis del giro dentado; el NOR depende menos. Además, durante la exposición juvenil la stevia aumenta la calretinina en la corteza prefrontal medial (Marchena-Rey et al., en prensa, IJMS). Resta saber si ese cambio persiste a largo plazo. (Diapositivas 48 y 49)
+La SLR depende de la neurogénesis del giro dentado; el NOR depende menos. Además, durante la exposición juvenil la stevia aumenta la calretinina en la corteza prefrontal medial (Marchena-Rey et al., en prensa, IJMS). Resta saber si ese cambio persiste a largo plazo. (Diapositivas 47 y 48)
 
 **9. ¿Qué significa un índice de discriminación negativo?**
 Que el animal exploró más la posición familiar que la nueva. Es un valor válido y no se corrige.
@@ -59,7 +59,7 @@ Respuesta de Sol: durante el último estudio se detectó que en los recuentos an
 Miden lo mismo: células en proliferación. El anticuerpo de PCNA se venció y no daba señal; se probaron otros y el único que funcionó fue uno de Ki67 que les prestaron.
 
 **12. ¿Cómo se analizó la stevia en la inmunohistoquímica?**
-En esta etapa quisimos saber qué sucede con la stevia (diapositiva 39). Se promediaron las 5 secciones de cada animal (ambos labios). Como hay un solo grupo control, se usó un ANOVA de una vía con Tukey. La stevia juvenil aumentó las células DCX+ respecto del control (p = 0,002) y de la stevia adulta (p = 0,0005). La adulta no difirió del control (p = 0,80). La proliferación (Ki67) no cambió (p = 0,39).
+En esta etapa quisimos saber qué sucede con la stevia (diapositiva 38). Se promediaron las 5 secciones de cada animal (ambos labios). Como hay un solo grupo control, se usó un ANOVA de una vía con Tukey. La stevia juvenil aumentó las células DCX+ respecto del control (p = 0,002) y de la stevia adulta (p = 0,0005). La adulta no difirió del control (p = 0,80). La proliferación (Ki67) no cambió (p = 0,39).
 
 **12b. ¿Por qué la stevia aumenta las neuronas inmaduras sin aumentar la proliferación?**
 Sugiere que actúa sobre etapas posteriores a la división: diferenciación, supervivencia o maduración de las neuronas nuevas. Es lo contrario de la sacarosa, que bajó la proliferación sin cambiar el total de DCX+. Habría que estudiarlo con marcadores de supervivencia o de maduración.
@@ -71,7 +71,7 @@ Lo que bajó es la etapa proliferativa: las células PCNA+ y los neuroblastos qu
 PCNA y Ki67 marcan células en proliferación y DCX marca neuroblastos y neuronas inmaduras. La doble marca identifica a los neuroblastos que todavía se dividen. Son marcadores endógenos: no hace falta inyectar un trazador.
 
 **14b. ¿Qué es "uno de cada cuatro cortes"?**
-Los cortes seriados son de 70 µm; se toma uno de cada cuatro, así que los 5 cortes de cada animal están separados por 280 µm. Así se recorre el hipocampo dorsal sin contar dos veces la misma célula. (Diapositiva 36)
+Los cortes seriados son de 70 µm; se toma uno de cada cuatro, así que los 5 cortes de cada animal están separados por 280 µm. Así se recorre el hipocampo dorsal sin contar dos veces la misma célula. (Diapositiva 35)
 
 ## Estadística y análisis multivariado
 
@@ -82,7 +82,7 @@ Sí: normalidad con Shapiro-Wilk y homogeneidad de varianzas con Brown-Forsythe.
 Son dos experimentos independientes con el mismo diseño, analizados juntos. En el análisis multivariado las dos componentes no difirieron entre cohortes (p = 0,37 y p = 0,32). La distancia recorrida el día 1 de la SLR sí permitía identificar la cohorte, y por eso se la sacó del modelo.
 
 **17. Una exactitud de 0,30, ¿no es muy baja?**
-El azar con seis grupos es 0,17, y la prueba de permutación da p = 0,006. El objetivo no era clasificar bien, sino saber si las medidas juntas llevan información del tratamiento. Entre control y cada endulzante la exactitud es 0,67. Es lo esperable para una intervención nutricional, con efectos sutiles. (Diapositivas 45 y 46)
+El azar con seis grupos es 0,17, y la prueba de permutación da p = 0,006. El objetivo no era clasificar bien, sino saber si las medidas juntas llevan información del tratamiento. Entre control y cada endulzante la exactitud es 0,67. Es lo esperable para una intervención nutricional, con efectos sutiles. (Diapositivas 44 y 45)
 
 **18. ¿Por qué el análisis multivariado es solo de la SLR?**
 Es la única prueba con todas las medidas de cada animal. Extenderlo al *open field* y al NOR es una perspectiva.
@@ -91,4 +91,4 @@ Es la única prueba con todas las medidas de cada animal. Extenderlo al *open fi
 La cuantificación de la conducta con ANY-maze, el recuento sobre imágenes en Fiji y el análisis multivariado en Python: PCA, clustering jerárquico y Random Forest, con validación cruzada y pruebas de permutación.
 
 **20. ¿Se cumplió la hipótesis?**
-Sí: la stevia induce efectos a largo plazo que difieren de los de la sacarosa y dependen de la edad. No reprodujo los efectos de la sacarosa sobre la memoria consolidada ni sobre la separación de patrones, pero no fue inocua: produjo un efecto de tipo ansiolítico y alteraciones acotadas de la memoria de reconocimiento, y en la etapa juvenil aumentó las neuronas inmaduras. (Diapositivas 8 y 52)
+Sí: la stevia induce efectos a largo plazo que difieren de los de la sacarosa y dependen de la edad. No reprodujo los efectos de la sacarosa sobre la memoria consolidada ni sobre la separación de patrones, pero no fue inocua: produjo un efecto de tipo ansiolítico y alteraciones acotadas de la memoria de reconocimiento, y en la etapa juvenil aumentó las neuronas inmaduras. (Diapositivas 8 y 51)
