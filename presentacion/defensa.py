@@ -473,6 +473,7 @@ for i, (c, t) in enumerate(((AZUL, "Agua (control)"), (ROJO, "Sacarosa 10% + agu
     caja(s, xl, 6.12, 0.18, 0.18, relleno=c)
     texto(s, xl + 0.27, 6.06, 3.2, 0.3, t, 15)
 s.shapes.add_picture(os.path.join(IMG, "botellas_control.png"), Inches(0.75), Inches(3.82), height=Inches(0.78))
+texto(s, XM, 4.12, X1 - XM, 0.35, "→ se mide lo que persiste", 16, color=GRIS, alin=PP_ALIGN.CENTER)
 texto(s, 1.5, 3.95, 1.1, 0.6, "dos botellas,\nacceso libre", 12, color=GRIS)
 linea(s, X1, 3.05 + 1.5 * ALTO, 8.85, 3.05 + 1.5 * ALTO, color=GRIS)
 linea(s, X1, 4.75 + 1.5 * ALTO, 8.85, 4.75 + 1.5 * ALTO, color=GRIS)
@@ -506,19 +507,8 @@ for i, t in enumerate(("20 g de hojas secas en 1 L de agua; hervor de 10 min", "
     texto(s, x + 0.35, 4.27, 1.91, 1.1, t, 16, interlinea=1.08)
     if i:
         linea(s, x - 0.14, 3.54, x - 0.04, 3.54, color=GRIS, flecha=True)
+texto(s, 0.7, 5.55, 11.9, 0.7, [("Extracto caracterizado químicamente: ", {"negrita": True}), ("5,5 mg/mL de glucósidos de esteviol, además de fenoles y flavonoides con actividad antioxidante.", {})], 18)
 pie(s, "Hojas secas de Caña Dulce (San Ignacio, Misiones). Fotos: Laboratorio de Neurobiología, IByME-CONICET.")
-
-s = base("El extracto de stevia: composición", "Glucósidos de esteviol por HPLC; fenoles, flavonoides y taninos por espectrofotometría; actividad antioxidante por DPPH.", "Diseño",
-         "El extracto está caracterizado químicamente. Además de los glucósidos de esteviol, que dan el dulzor, tiene fenoles y flavonoides con "
-         "actividad antioxidante. Por eso los efectos no se pueden atribuir solo a los glucósidos.")
-for i, (a, b) in enumerate((("Esteviósido", "3,80 ± 0,29 mg/mL"), ("Rebaudiósido A", "1,47 ± 0,10 mg/mL"), ("Rebaudiósido C", "0,25 ± 0,02 mg/mL"),
-                            ("Glucósidos de esteviol totales", "5,52 ± 0,42 mg/mL"), ("Fenoles", "2,99 ± 0,38 mg GAE/mL"), ("Flavonoides", "1,49 ± 0,17 mg QE/mL"),
-                            ("Taninos", "1,73 ± 0,11 mg GAE/mL"), ("Actividad antioxidante (DPPH), IC50", "14,04 ± 0,56 µg/mL"))):
-    y = 2.2 + i * 0.46
-    texto(s, 0.7, y, 6.0, 0.42, [(a, {"negrita": i == 3})], 18, fuente=SERIF)
-    texto(s, 7.0, y + 0.03, 5.6, 0.42, [(b, {"negrita": i == 3})], 17, mayus=False)
-    linea(s, 0.7, y + 0.41, 12.63, y + 0.41, color=CLARO)
-pie(s, "Laboratorio Central de la FCEQyN, Universidad Nacional de Misiones. Extracto sin diluir; media ± SEM, n = 3. La bebida es este extracto al 4% (v/v).")
 
 # =============================================================== 3. consumo
 s = base("Consumo de bebidas", "Prefieren lo dulce: los animales eligen beber la solución endulzada.", "Consumo",
@@ -548,8 +538,9 @@ resultado("Dosis según la edad", "Los juveniles consumieron entre 2,4 y 2,8 vec
           "consumieron entre 2,4 y 2,8 veces más. Para llevarlo a una persona se usa la conversión por superficie corporal de la FDA (dosis en rata "
           "por 6/37). Sacarosa: 54 g/kg por día en juveniles y 23 en adultos, que en una persona equivalen a unas 12 y 5 veces el máximo de azúcares "
           "libres de la OMS. Stevia: 20 y 7 mg/kg por día de equivalentes de esteviol, que en una persona equivalen a 0,8 y 0,3 veces la IDA.")
-resultado("Preferencia", "El índice de preferencia no varió entre las edades.", "Consumo", "preferencia",
-          (("Sacarosa", ROJO, "0,96 en juveniles y 0,95 en adultos."),
+resultado("Preferencia", "Los juveniles no toman más por preferencia, sino por su edad.", "Consumo", "preferencia",
+          (("Índice", None, "endulzada / (endulzada + agua). 1 = solo endulzada; 0,5 = le da igual."),
+           ("Sacarosa", ROJO, "0,96 en juveniles y 0,95 en adultos."),
            ("Stevia", VERDE, "0,75 en juveniles y 0,79 en adultos."),
            ("Edad", None, "sin efecto (p = 0,57).")),
           "Índice de preferencia: solución endulzada dividida por el líquido total. ANOVA de dos vías, diferencias por tratamiento: F(1, 24) = 37,80; p < 0,0001.",
@@ -688,9 +679,11 @@ texto(s, 0.7, 5.8, 2.75, 0.6, "Tasa de exploración  =", 19, fuente=SERIF, ancla
 texto(s, 3.4, 5.55, 3.7, 0.4, "tiempo en el objeto nuevo", 14, fuente=SERIF, alin=PP_ALIGN.CENTER, ancla=MSO_ANCHOR.BOTTOM)
 linea(s, 3.42, 6.08, 7.08, 6.08, grosor=1)
 texto(s, 3.4, 6.14, 3.7, 0.4, "tiempo en el nuevo + tiempo en el familiar", 14, fuente=SERIF, alin=PP_ALIGN.CENTER)
+texto(s, 0.7, 6.6, 6.4, 0.35, "0,5 = no distingue  ·  > 0,5 = reconoce el nuevo", 16, color=GRIS, mayus=False)
 
 resultado("NOR: fase de muestreo", "En T1, el tratamiento no cambió cuánto exploraron los objetos.", "NOR", "nor_t1",
-          (("Tratamiento", None, "sin efecto (p = 0,96)."), ("Edad", None, "los juveniles exploraron más que los adultos (p < 0,0001).")),
+          (("Tratamiento", None, "sin efecto (p = 0,96)."), ("Edad", None, "los juveniles exploraron más que los adultos (p < 0,0001)."),
+           ("Control de la prueba", None, "exploran igual → la diferencia posterior es de memoria.")),
           "Barras llenas: objeto izquierdo; rayadas: objeto derecho. ANOVA de tres vías (edad × tratamiento × posición).",
           icono="nor_foto_t1", n="n = 9–10 por grupo",
           notas_orador="En T1 el animal explora dos objetos idénticos, así que no se espera preferencia por ninguno: es la fase en la que adquiere "
@@ -728,27 +721,23 @@ eje_fichas(s, (("2 h", "memoria a corto plazo"), ("24 h", "memoria a largo plazo
 pie(s, "↓ Tasa de exploración menor que la del control de su edad (Tukey).")
 
 # ==================================================================== 6. SLR
-s = base("Prueba de reconocimiento espontáneo de posición (SLR)", "", "SLR",
+s = base("Prueba de reconocimiento espontáneo de posición (SLR)", "Evalúa la separación de patrones espaciales: distinguir dos lugares parecidos, una función del giro dentado.", "SLR",
          "Día 1, fase de muestreo: tres objetos iguales durante 10 minutos. Día 2, 24 horas después: dos objetos, uno en la posición familiar y "
          "otro en una posición nueva. En la d-SLR los objetos están separados: baja demanda cognitiva. En la s-SLR están cerca: alta demanda, más "
          "dependiente de la neurogénesis. Cada animal hizo una sola configuración. Decir en voz alta: un índice de 0 indica que explora las dos "
          "posiciones por igual, no distingue la novedad; mayor que 0, reconoce la novedad.", tam_titulo=31)
-figura(s, "slr_esquema_sol", 0.7, 1.35, 7.5, 4.1)
-apuntes(s, (("Permite evaluar", None, ""),
-            ("La separación de patrones espaciales", None, "capacidad de discriminar entre recuerdos o experiencias similares que tienen lugar en entornos familiares."),
-            ("La función del giro dentado", None, "particularmente en condiciones de alta demanda de discriminación espacial, en las que la neurogénesis "
-             "hipocampal desempeña un papel fundamental."),
-            ("Día 2", None, "dos objetos: uno en la posición familiar y otro en una posición nueva. d-SLR: objetos separados, baja demanda cognitiva. "
-             "s-SLR: objetos cercanos, alta demanda cognitiva.")), x=8.45, y=1.35, w=4.18, tam=15, sep=6)
-texto(s, 0.7, 5.8, 3.4, 0.6, "Índice de discriminación  =", 19, fuente=SERIF, ancla=MSO_ANCHOR.MIDDLE)
-texto(s, 4.15, 5.55, 4.2, 0.4, "T posición nueva − T posición familiar", 16, fuente=SERIF, alin=PP_ALIGN.CENTER, ancla=MSO_ANCHOR.BOTTOM)
-linea(s, 4.15, 6.08, 8.3, 6.08, grosor=1)
-texto(s, 4.15, 6.14, 4.2, 0.4, "T posición nueva + T posición familiar", 16, fuente=SERIF, alin=PP_ALIGN.CENTER)
-texto(s, 0.7, 6.45, 3.4, 0.3, "T: tiempo de exploración", 14, color=GRIS)
+figura(s, "slr_esquema_grande", 0.7, 1.95, 11.93, 3.95)
+texto(s, 0.7, 6.05, 3.4, 0.6, "Índice de discriminación  =", 19, fuente=SERIF, ancla=MSO_ANCHOR.MIDDLE)
+texto(s, 4.15, 5.8, 4.2, 0.4, "T posición nueva − T posición familiar", 16, fuente=SERIF, alin=PP_ALIGN.CENTER, ancla=MSO_ANCHOR.BOTTOM)
+linea(s, 4.15, 6.33, 8.3, 6.33, grosor=1)
+texto(s, 4.15, 6.39, 4.2, 0.4, "T posición nueva + T posición familiar", 16, fuente=SERIF, alin=PP_ALIGN.CENTER)
+texto(s, 8.6, 5.75, 4.03, 1.1, [("0 = no distingue\n> 0 = reconoce el cambio", {"color": GRIS, "tam": 16}),
+                               ("\nT: tiempo de exploración", {"color": GRIS, "tam": 14})], 16, ancla=MSO_ANCHOR.MIDDLE, mayus=False)
 
 resultado("SLR: fase de muestreo", "El día 1, los grupos con endulzantes no exploraron menos que los controles.", "SLR", "slr_dia1_explor_todos",
           (("Juveniles", None, "la sacarosa exploró más que el control (p = 0,0003); la stevia, igual (p = 0,14)."),
-           ("Adultos", None, "la stevia exploró más que el control (p = 0,003); la sacarosa, igual (p = 0,99).")),
+           ("Adultos", None, "la stevia exploró más que el control (p = 0,003); la sacarosa, igual (p = 0,99)."),
+           ("Control de la prueba", None, "exploran igual o más → la diferencia posterior es de memoria.")),
           "Tiempo total de exploración de los tres objetos el día 1; la fase de muestreo es la misma en la d-SLR y en la s-SLR. ANOVA de dos vías, "
           "interacción edad × tratamiento: F(2, 111) = 7,78; p = 0,0007. Media ± SEM.",
           caja_fig=(1.2, 2.1, 6.3, 4.1), n="n = 18–20 por grupo", icono="icono_slr_ambas",
@@ -782,13 +771,13 @@ eje_fichas(s, (("d-SLR", "objetos separados: baja demanda cognitiva"), ("s-SLR",
 pie(s, "↓ Índice de discriminación menor que el del control de su edad (Tukey).")
 
 # =========================================================== 7. neurogénesis
-s = base("Neurogénesis en el giro dentado (GD) hipocampal", "", "Neurogénesis",
+s = base("Neurogénesis en el giro dentado (GD) hipocampal", "Puerta de entrada del hipocampo: ahí nacen neuronas nuevas durante toda la vida.", "Neurogénesis",
          "Primero, qué es la neurogénesis: en el GD se generan neuronas nuevas a lo largo de la vida. Las células madre de la zona subgranular "
          "proliferan, se diferencian en neuronas inmaduras y maduran hasta integrarse al circuito. PCNA y Ki67 marcan las células en proliferación; "
          "DCX, las neuronas inmaduras. Después, el antecedente: el efecto de la sacarosa. Y por último la pregunta de esta etapa: qué sucede con "
          "la stevia. Con la stevia, la proliferación se midió con Ki67, porque el anticuerpo de PCNA se venció y el único que funcionó fue uno de Ki67.",
          tam_titulo=34)
-figura(s, "gd_neurogenesis_sol", 0.7, 1.45, 11.93, 4.0)
+figura(s, "gd_neurogenesis_sol", 0.7, 1.8, 11.93, 3.75)
 texto(s, 0.7, 5.65, 11.93, 0.9, [("Neurogénesis: ", {"negrita": True}),
                                  ("generación de neuronas nuevas a partir de células progenitoras. En el hipocampo adulto ocurre en la zona subgranular "
                                   "del GD: las células proliferan, se diferencian en neuronas inmaduras y maduran hasta integrarse al circuito.", {})],
@@ -815,10 +804,18 @@ apuntes(s, (("Tejido", None, "cortes coronales de 70 µm del hipocampo dorsal; 5
             ), x=7.95, y=1.6, w=4.68, tam=14, sep=7)
 
 s = base("Inmunofluorescencia", "PCNA en verde y DCX en rojo, en el giro dentado.", "Neurogénesis", "Las flechas marcan células con las dos marcas.")
-figura(s, "ihc_fotos", 0.7, 2.0, 8.0, 4.7)
+from PIL import Image as _Im
+_iw, _ih = _Im.open(os.path.join(IMG, "ihc_fotos_grande.png")).size
+_h = 4.55; _w = _iw * _h / _ih; _x = 1.25; _y = 2.15
+s.shapes.add_picture(os.path.join(IMG, "ihc_fotos_grande.png"), Inches(_x), Inches(_y), height=Inches(_h))
+for i, t in enumerate(("Control juvenil", "Sacarosa juvenil", "Control adulto", "Sacarosa adulto")):
+    texto(s, _x + i * _w / 4, _y - 0.4, _w / 4, 0.35, [(t, {"negrita": True})], 16, alin=PP_ALIGN.CENTER, mayus=False)
+for j, t in enumerate(("PCNA", "DCX")):
+    texto(s, 0.55, _y + j * _h / 2 + _h / 4 - 0.2, 0.65, 0.4, [(t, {"negrita": True})], 16, alin=PP_ALIGN.CENTER, mayus=False)
 apuntes(s, (("Flechas", None, "células PCNA+ / DCX+."), ("Círculos", None, "ampliación de la zona marcada."),
-            ("Escala", None, "barra de 100 µm; objetivo de 20×.")), x=9.1, y=2.2, w=3.5)
+            ("Escala", None, "barra de 100 µm; objetivo de 20×.")), x=_x + _w + 0.3, y=2.2, w=12.63 - (_x + _w + 0.3))
 L2 = ((AZUL, "Control"), (ROJO, "Sacarosa"))
+
 s = base("Neurogénesis: control y sacarosa", "Resultados previos demostraron que el consumo de sacarosa reduce la proliferación celular y el número de "
          "neuroblastos en proliferación, sin modificar el número total de células DCX+.",
          "Neurogénesis", "Presentarlo como antecedente: resultados previos demostraron que el consumo de sacarosa reduce la neurogénesis. A: PCNA, menos "
@@ -878,27 +875,18 @@ eje_fichas(s, (("Proliferación celular", "PCNA+ o Ki67+"), ("Neuroblastos en pr
 
 # =========================================================== 8. multivariado
 s = base("Análisis multivariado", "¿Es posible identificar el grupo experimental al que pertenece cada animal a partir de su perfil neurobiológico?", "Multivariado",
-         "Este es el aporte de bioingeniería. Tres métodos, tres preguntas. Se hizo con la SLR, que es la prueba con datos de cada animal.")
-texto(s, 0.7, 2.2, 11.5, 0.5, "117 animales  ×  5 medidas de la SLR", 28, fuente=SERIF)
-texto(s, 0.7, 2.85, 11.5, 0.4, "Exploración de A1, A2 y A3 el día 1, exploración total el día 2 e índice de discriminación.", 18, color=GRIS)
-for i, (a, b) in enumerate((("PCA", "¿En cuántas dimensiones se resumen las cinco medidas?"),
-                            ("Clustering jerárquico", "¿Los animales se agrupan solos según su tratamiento?"),
-                            ("Random Forest", "¿Se puede predecir el grupo de un animal a partir de sus medidas?"))):
-    y = 3.75 + i * 0.85
-    linea(s, 0.7, y - 0.12, 12.63, y - 0.12, color=CLARO)
-    texto(s, 0.7, y, 3.7, 0.5, a, 24, fuente=SERIF)
-    texto(s, 4.5, y + 0.05, 8.1, 0.5, b, 20)
-
-s = base("Qué hace cada método", "Tres herramientas, de la más descriptiva a la más exigente.", "Multivariado",
+         "Este es el aporte de bioingeniería. Se hizo con la SLR, que es la prueba con todas las medidas de cada animal: 117 animales y 5 medidas. "
          "PCA: junta las medidas que varían juntas en pocos ejes. Clustering: arma grupos por parecido, sin saber el tratamiento. "
          "Random Forest: aprende con unos animales y adivina el grupo de otros que nunca vio; si acierta más que el azar, las medidas llevan información del tratamiento.")
-figura(s, "metodos_ml", 0.7, 2.0, 11.9, 2.75)
-for i, it in enumerate((("PCA", None, "resume las medidas que varían juntas en pocos ejes nuevos. Cada animal pasa a ser un punto."),
-                        ("Clustering jerárquico", None, "une a los animales más parecidos, sin saber su grupo. ¿Coincide con los tratamientos?"),
-                        ("Random Forest", None, "muchos árboles de decisión votan el grupo de un animal que no vieron al entrenarse."))):
-    apuntes(s, (it,), x=0.7 + i * 4.05, y=4.95, w=3.75, tam=17)
+texto(s, 0.7, 2.05, 11.9, 0.5, "117 animales  ×  5 medidas de la SLR", 26, fuente=SERIF)
+texto(s, 0.7, 2.6, 11.9, 0.4, "Exploración de A1, A2 y A3 el día 1, exploración total el día 2 e índice de discriminación.", 16, color=GRIS)
+figura(s, "metodos_ml", 0.7, 3.1, 11.9, 2.2)
+for i, it in enumerate((("PCA: resume", None, "¿En cuántas dimensiones se resumen las cinco medidas?"),
+                        ("Clustering: agrupa a ciegas", None, "¿Los animales se agrupan solos según su tratamiento?"),
+                        ("Random Forest: aprende y predice", None, "¿Se puede predecir el grupo de un animal que el modelo no vio?"))):
+    apuntes(s, (it,), x=0.7 + i * 4.05, y=5.35, w=3.95, tam=16)
 
-resultado("PCA: dos dimensiones", "Las cinco medidas se resumen en dos ejes: cuánto explora el animal y cuánto discrimina.", "Multivariado", "ml_receta",
+resultado("PCA: dos dimensiones", "La exploración y la discriminación son independientes: discriminar peor no se explica por explorar menos.", "Multivariado", "ml_receta",
           (("Eje 1: cuánto explora", None, "reúne las cuatro medidas de exploración (49,7% de la variación)."),
            ("Eje 2: cuánto discrimina", None, "es el índice de discriminación (19,6%)."),
            ("Son independientes", None, "explorar más no implica discriminar mejor.")),
@@ -914,17 +902,7 @@ resultado("PCA: dónde queda cada grupo", "La sacarosa queda en la zona de los q
           caja_fig=(0.7, 2.1, 7.2, 4.1), n="n = 18–20 por grupo",
           notas_orador="Cada símbolo es la media de un grupo: círculos, juveniles; triángulos, adultos. Arriba, en verde, los que discriminan; abajo, "
           "en rojo, los que discriminan menos. Los dos grupos sacarosa quedan abajo, en las dos edades. La stevia queda arriba, con los controles: "
-          "la adulta explora más, pero discrimina igual que el control.")
-resultado("Clustering jerárquico", "Sin conocer el tratamiento, el método armó dos grupos de animales, y los dos mezclan los tres tratamientos.",
-          "Multivariado", "ml_clusters",
-          (("Cómo se armó", None, "une a los animales más parecidos, sin saber su tratamiento; la mejor división es en dos clusters."),
-           ("Resultado", None, "los dos mezclan los tres tratamientos (ARI ≤ 0,10)."),
-           ("Qué significa", None, "los efectos son sutiles: no forman perfiles separados.")),
-          "Clustering jerárquico de Ward sobre las 5 medidas estandarizadas; número de clusters elegido por el coeficiente de silueta.",
-          caja_fig=(0.7, 2.4, 7.2, 3.4), n="n = 117 animales",
-          notas_orador="El clustering agrupa a los animales por parecido, sin saber qué tomó cada uno. La mejor división fue en dos grupos. Si el "
-          "tratamiento definiera perfiles bien distintos, cada cluster tendría sobre todo un color. Pero los dos mezclan los tres tratamientos. "
-          "Los efectos existen, como mostró el PCA, pero son sutiles: no alcanzan para separar a los animales en grupos propios.")
+          "la adulta explora más, pero discrimina igual que el control. El clustering, en cambio, no separa a los animales por tratamiento: los efectos son sutiles (diapositiva de respaldo).")
 resultado("Random Forest", "Un clasificador reconoce el grupo por encima del azar, y la medida que más pesa es el DI.", "Multivariado", "ml_rf_aciertos",
           (("Seis grupos", None, "exactitud de 0,30; el azar es 0,17 (p = 0,006)."),
            ("Con perfil reconocible", None, "sacarosa juvenil (54%) y control juvenil (50%)."),
@@ -1016,22 +994,6 @@ linea(s, 0.7, 5.85, 3.2, 5.85)
 texto(s, 0.7, 5.97, 11.93, 0.9, [("→  ", {}), ("La sacarosa y la stevia modulan etapas distintas de la neurogénesis hipocampal.", {"negrita": True})], 22,
       interlinea=1.1)
 
-s = base("Discusión general: efectos a largo plazo de la stevia y la sacarosa", "", "Conclusiones",
-         "Los efectos neurobiológicos de ambos endulzantes trascienden el período de consumo y presentan perfiles diferenciales en función de la edad de "
-         "exposición y de la conducta evaluada. Conducta de tipo ansioso: la stevia ejerce un efecto de tipo ansiolítico a largo plazo, en "
-         "contraste con el efecto de tipo ansiogénico asociado a la exposición juvenil a sacarosa. Memoria de reconocimiento: las alteraciones asociadas "
-         "a la stevia son acotadas, mientras que la exposición juvenil a sacarosa compromete diferentes etapas de la memoria. Separación de patrones "
-         "espaciales: la sacarosa compromete la discriminación espacial, particularmente en condiciones de alta demanda cognitiva, mientras que la stevia "
-         "no produce alteraciones significativas. Plasticidad hipocampal: ambos endulzantes modulan distintas etapas de la neurogénesis: la sacarosa "
-         "afecta las células progenitoras y los neuroblastos en proliferación, mientras que la stevia aumenta el número de neuronas inmaduras y el "
-         "sus prolongaciones tras la exposición juvenil.", tam_titulo=28)
-puntos(s, (("Conducta de tipo ansioso", "stevia, efecto de tipo ansiolítico; sacarosa juvenil, de tipo ansiogénico.", ""),
-           ("Memoria de reconocimiento", "stevia, alteraciones acotadas; sacarosa juvenil, todas las etapas de la memoria.", ""),
-           ("Separación de patrones espaciales", "la sacarosa la compromete, sobre todo con alta demanda cognitiva; la stevia, no.", ""),
-           ("Plasticidad hipocampal", "modulan etapas distintas: la sacarosa afecta las células progenitoras; la stevia juvenil aumenta las neuronas inmaduras.", "")), y=1.6, tam=20, sep=16,
-       cierre="Los efectos de ambos endulzantes trascienden el período de consumo, con perfiles distintos según la edad de exposición y la conducta evaluada.",
-       tam_cierre=21)
-
 s = base("Discusión general: la etapa juvenil", "La etapa juvenil constituye una ventana de particular susceptibilidad a los efectos de los endulzantes.",
          "Conclusiones",
          "Reflexión integradora. Los resultados sugieren que la etapa juvenil constituye una ventana de particular susceptibilidad a los efectos de los "
@@ -1094,21 +1056,21 @@ linea(s, 0.7, 5.3, 3.2, 5.3)
 texto(s, 0.7, 5.42, 11.93, 1.1, [("→  ", {}), ("La seguridad de la stevia como alternativa al azúcar, sobre todo durante el desarrollo, necesita una "
                                              "evaluación más profunda.", {"negrita": True})], 22, interlinea=1.1)
 
-s = base("En síntesis", "", "Conclusiones", "Dejar esta diapositiva en pantalla durante las preguntas.")
+s = base("En síntesis", "La stevia no es equivalente al azúcar, pero tampoco es neutra.", "Conclusiones", "Dejar esta diapositiva en pantalla durante las preguntas.")
 for j, (t, c) in enumerate((("Stevia", VERDE), ("Sacarosa", ROJO))):
-    texto(s, 4.3 + j * 4.25, 1.55, 4.0, 0.5, [(t, {"negrita": True})], 24, color=c)
-linea(s, 0.7, 2.1, 12.63, 2.1, grosor=1)
+    texto(s, 4.3 + j * 4.25, 1.85, 4.0, 0.5, [(t, {"negrita": True})], 24, color=c)
+linea(s, 0.7, 2.4, 12.63, 2.4, grosor=1)
 for i, (a, b, c) in enumerate((("Conducta tipo ansiosa", "Menor, en las dos edades", "Mayor, solo con exposición juvenil"),
                                ("Memoria de reconocimiento", "Alterada en una demora: 24 h (juvenil) o 2 h (adulta)", "Alterada en las tres demoras, solo con exposición juvenil"),
                                ("Separación de patrones", "Conservada", "Alterada: juvenil, en las dos tareas; adulta, en la difícil"),
                                ("Neurogénesis", "Más neuronas inmaduras (juvenil); proliferación sin cambios", "Menos proliferación, en las dos edades"))):
-    y = 2.22 + i * 0.92
-    texto(s, 0.7, y, 3.5, 0.85, a, 22, fuente=SERIF, ancla=MSO_ANCHOR.MIDDLE)
-    texto(s, 4.3, y, 4.0, 0.85, b, 19, ancla=MSO_ANCHOR.MIDDLE)
-    texto(s, 8.55, y, 4.08, 0.85, c, 19, ancla=MSO_ANCHOR.MIDDLE)
-    linea(s, 0.7, y + 0.88, 12.63, y + 0.88, color=CLARO)
-texto(s, 0.7, 6.1, 6, 0.6, "Muchas gracias", 32, fuente=SERIF)
-texto(s, 6.6, 6.2, 6.03, 0.6, "Dra. María Sol Kruse · Laboratorio de Neurobiología, IByME-CONICET · ITBA", 14, color=GRIS, alin=PP_ALIGN.RIGHT)
+    y = 2.48 + i * 0.86
+    texto(s, 0.7, y, 3.5, 0.8, a, 22, fuente=SERIF, ancla=MSO_ANCHOR.MIDDLE)
+    texto(s, 4.3, y, 4.0, 0.8, b, 19, ancla=MSO_ANCHOR.MIDDLE)
+    texto(s, 8.55, y, 4.08, 0.8, c, 19, ancla=MSO_ANCHOR.MIDDLE)
+    linea(s, 0.7, y + 0.83, 12.63, y + 0.83, color=CLARO)
+texto(s, 0.7, 6.2, 6, 0.6, "Muchas gracias", 32, fuente=SERIF)
+texto(s, 6.6, 6.3, 6.03, 0.6, "Dra. María Sol Kruse · Laboratorio de Neurobiología, IByME-CONICET · ITBA", 14, color=GRIS, alin=PP_ALIGN.RIGHT)
 
 
 # ================================================================= respaldo
@@ -1172,6 +1134,30 @@ resultado("SLR: tasa de exploración", "El mismo resultado que el DI, expresado 
           caja_fig=(0.7, 2.1, 11.9, 4.4))
 resultado("SLR: diferencias entre grupos", "Diferencias de medias del DI con su intervalo de confianza del 95% (Tukey).", "Respaldo", "slr_tukey", (), ley=None,
           caja_fig=(0.7, 2.1, 11.9, 4.4))
+
+s = base("El extracto de stevia: composición", "Glucósidos de esteviol por HPLC; fenoles, flavonoides y taninos por espectrofotometría; actividad antioxidante por DPPH.", "Respaldo",
+         "El extracto está caracterizado químicamente. Además de los glucósidos de esteviol, que dan el dulzor, tiene fenoles y flavonoides con "
+         "actividad antioxidante. Por eso los efectos no se pueden atribuir solo a los glucósidos.")
+for i, (a, b) in enumerate((("Esteviósido", "3,80 ± 0,29 mg/mL"), ("Rebaudiósido A", "1,47 ± 0,10 mg/mL"), ("Rebaudiósido C", "0,25 ± 0,02 mg/mL"),
+                            ("Glucósidos de esteviol totales", "5,52 ± 0,42 mg/mL"), ("Fenoles", "2,99 ± 0,38 mg GAE/mL"), ("Flavonoides", "1,49 ± 0,17 mg QE/mL"),
+                            ("Taninos", "1,73 ± 0,11 mg GAE/mL"), ("Actividad antioxidante (DPPH), IC50", "14,04 ± 0,56 µg/mL"))):
+    y = 2.2 + i * 0.46
+    texto(s, 0.7, y, 6.0, 0.42, [(a, {"negrita": i == 3})], 18, fuente=SERIF)
+    texto(s, 7.0, y + 0.03, 5.6, 0.42, [(b, {"negrita": i == 3})], 17, mayus=False)
+    linea(s, 0.7, y + 0.41, 12.63, y + 0.41, color=CLARO)
+pie(s, "Laboratorio Central de la FCEQyN, Universidad Nacional de Misiones. Extracto sin diluir; media ± SEM, n = 3. La bebida es este extracto al 4% (v/v).")
+
+
+resultado("Clustering jerárquico", "Sin conocer el tratamiento, el método armó dos grupos de animales, y los dos mezclan los tres tratamientos.",
+          "Respaldo", "ml_clusters",
+          (("Cómo se armó", None, "une a los animales más parecidos, sin saber su tratamiento; la mejor división es en dos clusters."),
+           ("Resultado", None, "los dos mezclan los tres tratamientos (ARI ≤ 0,10)."),
+           ("Qué significa", None, "los efectos son sutiles: no forman perfiles separados.")),
+          "Clustering jerárquico de Ward sobre las 5 medidas estandarizadas; número de clusters elegido por el coeficiente de silueta.",
+          caja_fig=(0.7, 2.4, 7.2, 3.4), n="n = 117 animales",
+          notas_orador="El clustering agrupa a los animales por parecido, sin saber qué tomó cada uno. La mejor división fue en dos grupos. Si el "
+          "tratamiento definiera perfiles bien distintos, cada cluster tendría sobre todo un color. Pero los dos mezclan los tres tratamientos. "
+          "Los efectos existen, como mostró el PCA, pero son sutiles: no alcanzan para separar a los animales en grupos propios.")
 
 SALIDA = os.path.join(AQUI, "Defensa PFC - Thiago Sayegh.pptx")
 prs.save(SALIDA)

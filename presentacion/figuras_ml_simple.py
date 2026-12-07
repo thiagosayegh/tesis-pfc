@@ -45,16 +45,16 @@ ys = [5.3, 4.3, 3.3, 2.3, 0.8]
 ejes = {0: (4.0, "Eje 1: cuánto explora", "%d%% de la variación" % round(var[0])),
         1: (0.8, "Eje 2: cuánto discrimina", "%d%% de la variación" % round(var[1]))}
 for m, y in zip(MEDIDAS, ys):
-    ax.add_patch(FancyBboxPatch((0.05, y - 0.33), 3.55, 0.66, boxstyle="round,pad=0,rounding_size=0.12", fc=FONDO, ec="none"))
+    ax.add_patch(FancyBboxPatch((0.05, y - 0.33), 3.95, 0.66, boxstyle="round,pad=0,rounding_size=0.12", fc=FONDO, ec="none"))
     ax.text(0.2, y, ROT[m], va="center", fontsize=13.5)
     k = int(np.argmax(np.abs(cargas[m])))               # eje en el que más pesa
     ye = ejes[k][0]
-    v = Path([(3.6, y), (4.6, y), (4.6, ye), (5.55, ye)], [Path.MOVETO, Path.CURVE4, Path.CURVE4, Path.CURVE4])
+    v = Path([(4.0, y), (4.85, y), (4.85, ye), (5.7, ye)], [Path.MOVETO, Path.CURVE4, Path.CURVE4, Path.CURVE4])
     ax.add_patch(PathPatch(v, fc="none", ec=GRIS, lw=1.2 + 4 * abs(cargas[m][k])))
 for k, (ye, t1, t2) in ejes.items():
-    ax.add_patch(FancyBboxPatch((5.55, ye - 0.6), 4.42, 1.2, boxstyle="round,pad=0,rounding_size=0.15", fc=FONDO, ec="none"))
-    ax.text(5.72, ye + 0.2, t1, va="center", fontsize=15, fontweight="bold")
-    ax.text(5.72, ye - 0.28, t2, va="center", fontsize=13.5, color=GRIS)
+    ax.add_patch(FancyBboxPatch((5.7, ye - 0.6), 4.27, 1.2, boxstyle="round,pad=0,rounding_size=0.15", fc=FONDO, ec="none"))
+    ax.text(5.87, ye + 0.2, t1, va="center", fontsize=15, fontweight="bold")
+    ax.text(5.87, ye - 0.28, t2, va="center", fontsize=13.5, color=GRIS)
 fig.tight_layout(pad=0.2)
 fig.savefig(os.path.join(AQUI, "img", "ml_receta.png"), facecolor="white")
 plt.close(fig)
@@ -90,9 +90,9 @@ for lado in ("top", "right"):
 ax.spines["left"].set_linewidth(1.6); ax.spines["bottom"].set_linewidth(1.6)
 ax.set_xlabel("Eje 1: explora más  →", fontsize=14, fontweight="bold", loc="right")
 ax.set_ylabel("Eje 2: discrimina mejor  →", fontsize=14, fontweight="bold", loc="top")
-ax.scatter([], [], s=90, marker="o", color="white", edgecolor="black", label="Juvenil")
-ax.scatter([], [], s=90, marker="^", color="white", edgecolor="black", label="Adulto")
-ax.legend(loc="upper left", frameon=False, fontsize=12.5, handletextpad=0.3)
+ax.scatter([], [], s=150, marker="o", color="white", edgecolor="black", label="juvenil")
+ax.scatter([], [], s=150, marker="^", color="white", edgecolor="black", label="adulto")
+ax.legend(loc="lower left", bbox_to_anchor=(0.0, 0.1), frameon=False, fontsize=16, handletextpad=0.3, labelspacing=0.3)
 fig.tight_layout(pad=0.3)
 fig.savefig(os.path.join(AQUI, "img", "ml_mapa.png"), facecolor="white")
 plt.close(fig)
