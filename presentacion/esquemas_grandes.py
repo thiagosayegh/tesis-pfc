@@ -57,3 +57,13 @@ d.text((1520, 588), "neurogénesis", font=R(27), fill=NG)
 centrado(1263, 660, "N: nuevo · F: familiar", B(34))
 im.save(os.path.join(IMG, "slr_esquema_grande.png"))
 print("listo")
+
+# --- esquema de los métodos del multivariado: un recorte por método, ajustado a su dibujo, para centrarlo sobre su columna
+import numpy as np
+m = Image.open(os.path.join(IMG, "metodos_ml.png")).convert("RGB")
+a = np.asarray(m).min(axis=2) < 235
+W = m.size[0]
+for k in range(3):
+    x0, x1 = k * W // 3, (k + 1) * W // 3
+    cols = np.where(a[:, x0:x1].any(axis=0))[0]; filas = np.where(a[:, x0:x1].any(axis=1))[0]
+    m.crop((x0 + cols[0] - 10, filas[0] - 10, x0 + cols[-1] + 10, filas[-1] + 10)).save(os.path.join(IMG, "metodos_ml_%d.png" % (k + 1)))
