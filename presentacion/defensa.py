@@ -1035,6 +1035,36 @@ texto(s, 0.7, 5.57, 11.93, 1.1, [("→  ", {}), ("Es importante considerar la ed
                                              "de los componentes de la dieta.", {"negrita": True})], 22, interlinea=1.1)
 
 # ============================================================ 9. conclusiones
+s = base("En síntesis", "La stevia no es equivalente al azúcar, pero tampoco es neutra.", "Conclusiones", "Resumir los resultados con la frase de arriba.")
+for j, (t, c) in enumerate((("Stevia", VERDE), ("Sacarosa", ROJO))):
+    texto(s, 4.3 + j * 4.25, 1.85, 4.0, 0.5, [(t, {"negrita": True})], 24, color=c)
+linea(s, 0.7, 2.4, 12.63, 2.4, grosor=1)
+for i, (a, b, c) in enumerate((("Conducta tipo ansiosa", "Menor, en las dos edades", "Mayor, solo con exposición juvenil"),
+                               ("Memoria de reconocimiento", "Alterada en una demora: 24 h (juvenil) o 2 h (adulta)", "Alterada en las tres demoras, solo con exposición juvenil"),
+                               ("Separación de patrones", "Conservada", "Alterada: juvenil, en las dos tareas; adulta, en la difícil"),
+                               ("Neurogénesis", "Más neuronas inmaduras (juvenil); proliferación sin cambios", "Menos proliferación, en las dos edades"))):
+    y = 2.48 + i * 0.86
+    texto(s, 0.7, y, 3.5, 0.8, a, 22, fuente=SERIF, ancla=MSO_ANCHOR.MIDDLE)
+    texto(s, 4.3, y, 4.0, 0.8, b, 19, ancla=MSO_ANCHOR.MIDDLE)
+    texto(s, 8.55, y, 4.08, 0.8, c, 19, ancla=MSO_ANCHOR.MIDDLE)
+    linea(s, 0.7, y + 0.83, 12.63, y + 0.83, color=CLARO)
+
+s = base("Perspectivas", "Este trabajo abre nuevas preguntas para seguir investigando.", "Conclusiones",
+         "Hace falta más investigación. Que la stevia sea natural y no aporte calorías no alcanza para decir que es segura, sobre todo durante el "
+         "desarrollo, que es cuando más se consume por unidad de peso. Falta estudiarla en hembras a largo plazo, a distintas dosis, y entender los "
+         "mecanismos. El detalle está en la diapositiva de respaldo «Perspectivas: detalle».")
+for i, (a, b) in enumerate((("Hembras", "efectos neurobiológicos a largo plazo y comparación con los machos"),
+                            ("Dosis", "distintas dosis de stevia y su contribución a la mayor susceptibilidad de la etapa juvenil"),
+                            ("Mecanismos", "sistema GABAérgico a largo plazo; diferenciación, maduración y supervivencia de las neuronas nuevas"))):
+    x = 0.7 + i * 4.1
+    if i:
+        linea(s, x - 0.35, 2.45, x - 0.35, 4.75, color=CLARO)
+    texto(s, x, 2.4, 3.6, 0.6, a, 30, fuente=SERIF)
+    texto(s, x, 3.15, 3.5, 1.7, b, 20, interlinea=1.15)
+linea(s, 0.7, 5.3, 3.2, 5.3)
+texto(s, 0.7, 5.42, 11.93, 1.1, [("→  ", {}), ("Próximo paso: evaluar en profundidad la seguridad de la stevia como alternativa al azúcar, sobre todo durante "
+                                             "el desarrollo.", {"negrita": True})], 22, interlinea=1.1)
+
 s = base("Conclusiones", "", "Conclusiones",
          "Cuatro ideas para llevarse. 1. La exposición a stevia no reproduce la magnitud de las alteraciones a largo plazo inducidas por la sacarosa "
          "sobre el comportamiento de tipo ansioso, la memoria de reconocimiento ni la capacidad de separación de patrones espaciales. 2. Sin embargo, la exposición a stevia produce "
@@ -1060,35 +1090,6 @@ for k, (a, b) in enumerate(CONCLUSIONES):
     if k:
         linea(s, 0.7, y - 0.1, 12.63, y - 0.1, color=CLARO)
 
-s = base("Perspectivas", "Este trabajo abre nuevas preguntas para seguir investigando.", "Conclusiones",
-         "Hace falta más investigación. Que la stevia sea natural y no aporte calorías no alcanza para decir que es segura, sobre todo durante el "
-         "desarrollo, que es cuando más se consume por unidad de peso. Falta estudiarla en hembras a largo plazo, a distintas dosis, y entender los "
-         "mecanismos. El detalle está en la diapositiva de respaldo «Perspectivas: detalle».")
-for i, (a, b) in enumerate((("Hembras", "efectos neurobiológicos a largo plazo y comparación con los machos"),
-                            ("Dosis", "distintas dosis de stevia y su contribución a la mayor susceptibilidad de la etapa juvenil"),
-                            ("Mecanismos", "sistema GABAérgico a largo plazo; diferenciación, maduración y supervivencia de las neuronas nuevas"))):
-    x = 0.7 + i * 4.1
-    if i:
-        linea(s, x - 0.35, 2.45, x - 0.35, 4.75, color=CLARO)
-    texto(s, x, 2.4, 3.6, 0.6, a, 30, fuente=SERIF)
-    texto(s, x, 3.15, 3.5, 1.7, b, 20, interlinea=1.15)
-linea(s, 0.7, 5.3, 3.2, 5.3)
-texto(s, 0.7, 5.42, 11.93, 1.1, [("→  ", {}), ("Próximo paso: evaluar en profundidad la seguridad de la stevia como alternativa al azúcar, sobre todo durante "
-                                             "el desarrollo.", {"negrita": True})], 22, interlinea=1.1)
-
-s = base("En síntesis", "La stevia no es equivalente al azúcar, pero tampoco es neutra.", "Conclusiones", "Cerrar con la frase de arriba.")
-for j, (t, c) in enumerate((("Stevia", VERDE), ("Sacarosa", ROJO))):
-    texto(s, 4.3 + j * 4.25, 1.85, 4.0, 0.5, [(t, {"negrita": True})], 24, color=c)
-linea(s, 0.7, 2.4, 12.63, 2.4, grosor=1)
-for i, (a, b, c) in enumerate((("Conducta tipo ansiosa", "Menor, en las dos edades", "Mayor, solo con exposición juvenil"),
-                               ("Memoria de reconocimiento", "Alterada en una demora: 24 h (juvenil) o 2 h (adulta)", "Alterada en las tres demoras, solo con exposición juvenil"),
-                               ("Separación de patrones", "Conservada", "Alterada: juvenil, en las dos tareas; adulta, en la difícil"),
-                               ("Neurogénesis", "Más neuronas inmaduras (juvenil); proliferación sin cambios", "Menos proliferación, en las dos edades"))):
-    y = 2.48 + i * 0.86
-    texto(s, 0.7, y, 3.5, 0.8, a, 22, fuente=SERIF, ancla=MSO_ANCHOR.MIDDLE)
-    texto(s, 4.3, y, 4.0, 0.8, b, 19, ancla=MSO_ANCHOR.MIDDLE)
-    texto(s, 8.55, y, 4.08, 0.8, c, 19, ancla=MSO_ANCHOR.MIDDLE)
-    linea(s, 0.7, y + 0.83, 12.63, y + 0.83, color=CLARO)
 s = prs.slides.add_slide(prs.slide_layouts[6])
 N[0] += 1
 texto(s, 0.9, 2.2, 11.5, 1.2, "Muchas gracias", 54, fuente=SERIF)
