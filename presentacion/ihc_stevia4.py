@@ -89,7 +89,7 @@ for m, d in datos.items():
 # --- gráficos (mismo estilo que ihc_stevia.py, un poco más chicos para que entren cuatro en fila)
 plt.rcParams.update({"font.family": "Arial", "font.weight": "bold", "axes.linewidth": 2.2})
 COLOR = {"Control": (0, 0, 1), "Stevia juvenil": (0, 150 / 255, 0), "Stevia adulta": (0, 150 / 255, 0)}
-ROT = {"Control": "Control", "Stevia juvenil": "Stevia\njuvenil", "Stevia adulta": "Stevia\nadulta"}
+ROT = {"Control": "Control", "Stevia juvenil": "Stevia\njuvenil", "Stevia adulta": "Stevia\nadulto"}
 IDX = {g: i for i, g in enumerate(ORDEN)}
 for m, d in datos.items():
     ylab, _, dec = INFO[m]
