@@ -507,7 +507,7 @@ for i, t in enumerate(("20 g de hojas secas en 1 L de agua; hervor de 10 min", "
     texto(s, x + 0.35, 4.27, 1.91, 1.1, t, 16, interlinea=1.08)
     if i:
         linea(s, x - 0.14, 3.54, x - 0.04, 3.54, color=GRIS, flecha=True)
-texto(s, 0.7, 5.55, 11.9, 0.7, [("Extracto caracterizado químicamente: ", {"negrita": True}), ("5,5 mg/mL de glucósidos de esteviol, además de fenoles y flavonoides con actividad antioxidante.", {})], 18)
+texto(s, 0.7, 5.55, 11.9, 0.7, [("El extracto acuoso de ", {"negrita": True}), ("Stevia rebaudiana", {"negrita": True, "cursiva": True}), (" es rico en glucósidos de esteviol, principalmente esteviósido y rebaudiósido A, contiene compuestos fenólicos, entre ellos flavonoides y taninos, y presenta una elevada actividad antioxidante.", {})], 18)
 pie(s, "Hojas secas de Caña Dulce (San Ignacio, Misiones). Fotos: Laboratorio de Neurobiología, IByME-CONICET.")
 
 # =============================================================== 3. consumo
@@ -519,7 +519,7 @@ apuntes(s, (("Registro", None, "volumen consumido de cada botella, por caja, en 
         x=3.9, y=2.2, w=8.7, tam=20, sep=16)
 pie(s, "Video: Laboratorio de Neurobiología, IByME-CONICET.")
 
-s = base("Consumo durante el tratamiento", "Los animales expuestos a sacarosa la consumieron en gran cantidad durante todo el período.", "Consumo",
+s = base("Consumo durante el tratamiento", "Los animales prefirieron las bebidas endulzadas por sobre el agua.", "Consumo",
          "Leer primero los ejes: días postnatales y consumo por gramo de peso. Izquierda juveniles, derecha adultos. "
          "Ojo con la escala: la de los juveniles llega a 1 y la de los adultos a 0,3.")
 figura(s, "consumo_curso", 0.7, 1.85, 11.9, 3.3)
@@ -529,8 +529,10 @@ for i, it in enumerate((("Sacarosa", ROJO, "muy por encima del agua del control,
 pie(s, "ANOVA de medidas repetidas de dos vías, interacción tratamiento × tiempo: juvenil F(44, 288) = 5,341; adulto F(44, 330) = 2,339; p < 0,0001. Media ± SEM.")
 ene(s, "n = 7 cajas por grupo", 10.2, 0.62)
 resultado("Dosis según la edad", "Los juveniles consumieron entre 2,4 y 2,8 veces más solución de sacarosa o de stevia por unidad de peso corporal.", "Consumo", "consumo_promedio",
-          (("Sacarosa", ROJO, "2,4 veces más en juveniles. En una persona equivale a 12 veces (juvenil) y 5 veces (adulto) el máximo de azúcares libres que recomienda la OMS."),
-           ("Stevia", VERDE, "2,8 veces más en juveniles. En una persona equivale a 0,8 veces (juvenil) y 0,3 veces (adulto) la ingesta diaria admisible (IDA).")),
+          (("Sacarosa", ROJO, "54 g/kg por día (juvenil) y 23 (adulto). Supera el máximo recomendado: en una persona, 12 veces (juvenil) y 5 veces (adulto)."),
+           ("Stevia", VERDE, "20 mg/kg por día de esteviol (juvenil) y 7 (adulto). No supera la IDA: en una persona, 0,8 veces (juvenil) y 0,3 veces (adulto)."),
+           ("Valores de referencia", None, "Azúcares libres (OMS): menos del 10% de la energía, unos 50 g por día (0,7 g/kg). "
+            "IDA de la stevia (EFSA): 4 mg de esteviol/kg por día.")),
           "Promedio del período de tratamiento. ANOVA de dos vías, interacción edad × tratamiento: F(1, 64) = 63,19; p < 0,0001. "
           "Dosis humana equivalente: dosis en rata × 6/37 (FDA, 2005). IDA de glucósidos de esteviol: 4 mg/kg por día (EFSA, 2010); OMS: azúcares libres < 10% de la energía (2015), adulto de 70 kg.",
           ley=None, n="n = 7 cajas por grupo",
