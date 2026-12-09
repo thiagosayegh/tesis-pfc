@@ -1189,6 +1189,79 @@ resultado("Clustering jerárquico", "Sin conocer el tratamiento, el método arm�
           "tratamiento definiera perfiles bien distintos, cada cluster tendría sobre todo un color. Pero los dos mezclan los tres tratamientos. "
           "Los efectos existen, como mostró el PCA, pero son sutiles: no alcanzan para separar a los animales en grupos propios.")
 
+# ===================================================== guion en las notas del orador
+# Pedido de Thiago (9 dic. 2026): cada diapositiva principal lleva en sus notas el texto del guion (guion_oral.tex):
+# primero qué señalar y después qué decir. La nota que ya tenía la diapositiva queda debajo, como "Nota".
+# Las dudas para Sol (\duda) no se copian.
+import re
+
+
+def _llave(s, i):
+    """Devuelve (contenido, fin) del grupo {…} que abre en s[i]."""
+    assert s[i] == "{"
+    n = 0
+    for j in range(i, len(s)):
+        n += {"{": 1, "}": -1}.get(s[j], 0)
+        if n == 0:
+            return s[i + 1:j], j + 1
+    raise ValueError("llave sin cerrar")
+
+
+def _plano(t):
+    t = t.replace("``", "“").replace("''", "”").replace("---", "—").replace("--", "–")
+    t = t.replace("\\ldots", "…").replace("\\pausa", "[pausa]").replace("\\%", "%").replace("\\,", " ").replace("~", " ")
+    t = t.replace("\\&", "&").replace("\\\\", "\n")
+    t = re.sub(r"\$([^$]*)\$", r"\1", t)
+    for _ in range(3):
+        t = re.sub(r"\\(?:textbf|textit|emph|text|mathrm|textsuperscript|textsubscript)\{([^{}]*)\}", r"\1", t)
+    t = t.replace("^{+}", "+").replace("^+", "+").replace("_{", "").replace("\\times", "×").replace("\\geq", "≥").replace("\\leq", "≤")
+    t = re.sub(r"[ \t]*\n[ \t]*", "\n", t)
+    t = re.sub(r"(?<!\n)\n(?!\n)", " ", t)          # saltos simples de LaTeX → espacio
+    t = re.sub(r"\n{2,}", "\n\n", t)
+    t = re.sub(r" {2,}", " ", t)
+    return t.strip()
+
+
+def guion_por_diapositiva(ruta):
+    g = open(ruta, encoding="utf-8").read()
+    fin = g.index("\\section*{Dudas")
+    pos = [m.start() for m in re.finditer(r"\\diapo\{", g)]
+    out = {}
+    for k, a in enumerate(pos):
+        b = pos[k + 1] if k + 1 < len(pos) else fin
+        num, i = _llave(g, a + len("\\diapo"))
+        _, i = _llave(g, i)
+        _, i = _llave(g, i)
+        cuerpo = g[i:b]
+        cuerpo = re.split(r"\\section\*", cuerpo)[0]
+        partes = []
+        j = 0
+        while True:
+            m = re.compile(r"\\senalar\{|\\begin\{decir\}|\\duda\{").search(cuerpo, j)
+            if not m:
+                break
+            if m.group(0) == "\\begin{decir}":
+                e = cuerpo.index("\\end{decir}", m.end())
+                partes.append(_plano(cuerpo[m.end():e]))
+                j = e + len("\\end{decir}")
+            else:
+                contenido, j = _llave(cuerpo, m.end() - 1)
+                if m.group(0) == "\\senalar{":
+                    partes.append("[Señalar: " + _plano(contenido) + "]")
+        out[int(num)] = "\n\n".join(p for p in partes if p)
+    return out
+
+
+GUION = guion_por_diapositiva(os.path.join(AQUI, "guion_oral.tex"))
+assert sorted(GUION) == list(range(1, PRINCIPALES + 1)), "el guion no tiene una entrada por diapositiva principal"
+for k, sl in enumerate(list(prs.slides)[:PRINCIPALES], start=1):
+    anterior = sl.notes_slide.notes_text_frame.text.strip() if sl.has_notes_slide else ""
+    texto_notas = GUION[k]
+    if anterior and anterior not in texto_notas:
+        texto_notas += "\n\n———\nNota: " + anterior
+    sl.notes_slide.notes_text_frame.text = texto_notas
+    assert "\\" not in texto_notas, (k, texto_notas[:200])
+
 SALIDA = os.path.join(AQUI, "Defensa PFC - Thiago Sayegh.pptx")
 prs.save(SALIDA)
 print(PRINCIPALES, "diapositivas principales;", len(prs.slides), "en total")
